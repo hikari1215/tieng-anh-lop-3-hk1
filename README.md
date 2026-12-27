@@ -94,3 +94,19 @@ Sau khi chạy xong, các file `./audio/de-01-p1.mp3`, `de-01-p2.mp3`, `de-01-p3
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` (hoặc nhánh mặc định), chọn thư mục `/` (nếu bạn đặt nội dung `web-quiz/` ở gốc repo) hoặc dùng GitHub Actions xuất riêng thư mục `web-quiz/`.
 4. Mọi đường dẫn `fetch` và `<audio>` đều là **đường dẫn tương đối** (`./data/...`, `./audio/...`) nên hoạt động chuẩn trên `https://<username>.github.io/<repo>/`.
+
+## 6. Hướng dẫn kết nối Google Sheets + Google Drive để chấm bài từ máy khác (3 phút)
+
+1. Tạo một **Google Sheet** mới.
+2. Vào **Tiện ích mở rộng → Apps Script**, xóa đoạn code mẫu rồi dán toàn bộ nội dung file [`google_apps_script.gs`](./google_apps_script.gs).
+3. Đổi hằng số `TEACHER_PIN` (mặc định `"123456"`) thành mã PIN riêng của bạn, rồi bấm **Lưu**.
+4. Bấm **Triển khai (Deploy) → Tùy chọn triển khai mới → Ứng dụng web (Web app)**:
+   - Thực thi dưới dạng (*Execute as*): **Tôi (Me)**
+   - Người có quyền truy cập (*Who has access*): **Bất kỳ ai (Anyone)**
+   - Bấm **Triển khai**, cấp quyền truy cập Sheets + Drive, sau đó sao chép **URL Ứng dụng web** (có đuôi `/exec`).
+5. Dán URL đó vào hằng số `DEFAULT_SYNC_URL` ở đầu thẻ `<script>` trong `index.html` rồi `git push` (hoặc chia sẻ link kèm `?api=<URL>`, hoặc dán trực tiếp trong mục **Chấm bài (Giáo viên)** trên web).
+
+Sau khi kết nối:
+- **Học sinh** nhập Họ tên + Lớp và bấm **Nộp bài**: web tự gửi bài làm lên tab `BaiNop` trong Google Sheet và lưu file ghi âm Speaking vào thư mục `TiengAnh3_HK1_Speaking_Audio` trên Google Drive.
+- **Giáo viên** mở nút **Chấm bài (Giáo viên)** từ bất kỳ máy nào, nhập mã PIN, nghe lại ghi âm Speaking, tích **Đạt / Chưa đạt** cho câu mở và bấm **Lưu điểm lên Google Sheets**.
+- Ngoài ra, web luôn có nút **Tải file bài làm dự phòng (.json)** để lưu offline hoặc gửi qua Zalo nếu mất mạng.

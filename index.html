@@ -999,6 +999,188 @@
     color: #7f1822;
   }
 
+  /* -------------------------------------------------------------
+     Student Info Bar, Sync Banner, Modal & Teacher Portal
+  ------------------------------------------------------------- */
+  .student-bar {
+    background: var(--paper);
+    border: 2px solid var(--rule-strong);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 0 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 170px;
+    flex: 1;
+  }
+
+  .field-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .field-input {
+    border: 2px solid var(--rule-strong);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 15px;
+    background: var(--paper);
+    min-height: 42px;
+    width: 100%;
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--pen);
+    box-shadow: 0 0 0 3px rgba(30, 79, 214, 0.14);
+  }
+
+  .sync-status-bar {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 35, 32, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-card {
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 22px;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .modal-card h2 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    color: var(--board);
+  }
+
+  .teacher-bar {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 3px 3px 0 var(--ink);
+    margin: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .teacher-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .setup-details {
+    background: var(--paper-tint);
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .setup-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--board);
+  }
+
+  .setup-details ol {
+    margin: 8px 0 2px;
+    padding-left: 20px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 rgba(22, 35, 32, 0.14);
+  }
+
+  .sub-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .sub-table th, .sub-table td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1.5px solid var(--rule);
+    vertical-align: middle;
+  }
+
+  .sub-table th {
+    background: var(--paper-tint);
+    font-weight: 700;
+    color: var(--board);
+    white-space: nowrap;
+  }
+
+  .sub-table tr:last-child td { border-bottom: none; }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0 12px;
+  }
+
+  .filter-chip {
+    border: 1.5px solid var(--rule-strong);
+    background: var(--paper);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 38px;
+  }
+
+  .filter-chip.active {
+    background: var(--pen);
+    border-color: var(--pen);
+    color: #fff;
+  }
+
+  .hidden { display: none !important; }
+
   /* Responsive */
   @media (max-width: 960px) {
     .workspace {
@@ -1037,6 +1219,12 @@
   "use strict";
 
   const STORAGE_PREFIX = "g3_hk1_exam_v1_";
+  const STUDENT_INFO_KEY = "g3_hk1_student_info";
+  const SYNC_URL_KEY = "g3_hk1_sync_url";
+  const TEACHER_PIN_KEY = "g3_hk1_teacher_pin";
+  // Dán URL Web App của Google Apps Script (đuôi /exec) vào đây để kết nối mặc định cho mọi máy:
+  const DEFAULT_SYNC_URL = "";
+
   const SPINE_COLORS = ["#1b4d3e", "#1e4fd6", "#c96a1b", "#6d3ec2", "#0e7c7b", "#b83a5e"];
   const COLOUR_HEX = {
     red: "#dc2626",
@@ -1068,6 +1256,76 @@
   let activeRecorder = null;
   let speechState = { key: null, playing: false };
   let audioEls = {};
+  let viewMode = "home"; // "home" | "exam" | "teacher" | "teacher_grade"
+  let studentInfo = loadStudentInfo();
+  let syncStatus = null; // null | { kind: "uploading"|"ok"|"err", text, submissionId }
+  let showSubmitModal = false;
+  let teacherSubmissions = [];
+  let teacherStatus = "";
+  let teacherFilterExam = "all";
+  let teacherFilterStatus = "all";
+  let teacherGradingSub = null;
+  let teacherGradingExam = null;
+  let teacherOnlyManual = true;
+  let teacherAudioCache = {}; // qId -> { blobUrl, loading, error }
+  let teacherSaveMsg = "";
+
+  function getSyncUrl() {
+    try {
+      const saved = (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+      if (saved) return saved;
+    } catch {}
+    return DEFAULT_SYNC_URL.trim();
+  }
+
+  function setSyncUrl(url) {
+    try {
+      const clean = String(url || "").trim();
+      if (clean) localStorage.setItem(SYNC_URL_KEY, clean);
+      else localStorage.removeItem(SYNC_URL_KEY);
+    } catch {}
+  }
+
+  function getTeacherPin() {
+    try { return (sessionStorage.getItem(TEACHER_PIN_KEY) || "").trim(); } catch { return ""; }
+  }
+
+  function setTeacherPin(pin) {
+    try { sessionStorage.setItem(TEACHER_PIN_KEY, String(pin || "").trim()); } catch {}
+  }
+
+  function loadStudentInfo() {
+    try {
+      const raw = localStorage.getItem(STUDENT_INFO_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return { name: "", cls: "" };
+  }
+
+  function saveStudentInfo() {
+    try { localStorage.setItem(STUDENT_INFO_KEY, JSON.stringify(studentInfo)); } catch {}
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf(",");
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = () => reject(new Error("Không đọc được file ghi âm."));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function base64ToBlobUrl(base64, mimeType) {
+    const bin = atob(base64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: mimeType || "audio/webm" });
+    return URL.createObjectURL(blob);
+  }
 
   const appEl = document.getElementById("app");
 
@@ -1700,14 +1958,20 @@
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const chunks = [];
-      const recorder = new MediaRecorder(stream);
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
+      } catch {
+        recorder = new MediaRecorder(stream);
+      }
       recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
       recorder.onstop = () => {
         clearInterval(activeRecorder?.timer);
         stream.getTracks().forEach(t => t.stop());
-        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        const mimeType = recorder.mimeType || "audio/webm";
+        const blob = new Blob(chunks, { type: mimeType });
         if (recordingMap[qId]?.blobUrl) URL.revokeObjectURL(recordingMap[qId].blobUrl);
-        recordingMap[qId] = { blobUrl: URL.createObjectURL(blob), error: null };
+        recordingMap[qId] = { blob, blobUrl: URL.createObjectURL(blob), mimeType, error: null };
         activeRecorder = null;
         renderCurrentView();
       };
@@ -1850,7 +2114,44 @@
     clearInterval(timerHandle);
     currentExam = null;
     state = null;
+    syncStatus = null;
+    showSubmitModal = false;
+    viewMode = "home";
     renderHome();
+  };
+
+  window.__updateStudentInfo = function(field, value) {
+    studentInfo[field] = String(value || "").trimStart();
+    saveStudentInfo();
+  };
+
+  window.__openTeacherPortal = function() {
+    stopAllAudio();
+    clearInterval(timerHandle);
+    viewMode = "teacher";
+    teacherSaveMsg = "";
+    renderTeacherPortal();
+  };
+
+  window.__closeSubmitModal = function() {
+    showSubmitModal = false;
+    renderCurrentView();
+  };
+
+  window.__confirmSubmitModal = function() {
+    const nEl = document.getElementById("modal-student-name");
+    const cEl = document.getElementById("modal-student-class");
+    const name = (nEl ? nEl.value : studentInfo.name).trim();
+    const cls = (cEl ? cEl.value : studentInfo.cls).trim();
+    if (!name) {
+      alert("Vui lòng nhập họ và tên học sinh để giáo viên nhận biết bài nộp.");
+      if (nEl) nEl.focus();
+      return;
+    }
+    studentInfo = { name, cls };
+    saveStudentInfo();
+    showSubmitModal = false;
+    finalizeSubmission();
   };
 
   window.__startExam = async function(examId, forceReset = false) {
@@ -1887,7 +2188,10 @@
     audioEls = {};
     showHintsMap = {};
     showSampleMap = {};
+    syncStatus = null;
+    showSubmitModal = false;
     currentSection = "listening";
+    viewMode = "exam";
     startTimer();
     renderCurrentView();
   };
@@ -1975,8 +2279,133 @@
     renderCurrentView();
   };
 
+  async function buildSpeakingAudioPayload() {
+    const speakingAudios = {};
+    for (const [qId, rec] of Object.entries(recordingMap)) {
+      if (rec && rec.blob) {
+        try {
+          speakingAudios[qId] = {
+            mimeType: rec.mimeType || rec.blob.type || "audio/webm",
+            base64: await blobToBase64(rec.blob)
+          };
+        } catch {}
+      }
+    }
+    return speakingAudios;
+  }
+
+  function computeAutoAndManualScores(totals) {
+    const autoScore = Math.round((totals.listening.earned + totals.reading.earned + totals.writing.earned) * 100) / 100;
+    const manualScore = Math.round(totals.speaking.earned * 100) / 100;
+    const totalScore = Math.round(totals.totalEarned * 100) / 100;
+    return { autoScore, manualScore, totalScore };
+  }
+
+  async function submitToGoogleSheets() {
+    const url = getSyncUrl();
+    if (!url || !currentExam || !state) return;
+    syncStatus = { kind: "uploading", text: "Đang gửi bài làm và file ghi âm Speaking lên Google Sheets..." };
+    renderCurrentView();
+    try {
+      const totals = computeTotals();
+      const { autoScore, manualScore, totalScore } = computeAutoAndManualScores(totals);
+      const speakingAudios = await buildSpeakingAudioPayload();
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "submit",
+          studentName: (studentInfo.name || "Không tên").trim(),
+          studentClass: (studentInfo.cls || "").trim(),
+          examId: currentExam.id,
+          examTitle: currentExam.title,
+          mode: state.mode,
+          autoScore,
+          manualScore,
+          totalScore,
+          pendingCount: totals.pendingCount,
+          answers: state.answers,
+          writingOverrides: state.writingOverrides,
+          speakingGrades: state.speakingGrades,
+          speakingAudios
+        })
+      });
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || "Phản hồi không hợp lệ từ Google Apps Script.");
+      syncStatus = {
+        kind: "ok",
+        submissionId: data.submissionId,
+        text: `Đã gửi bài cho giáo viên (mã: ${data.submissionId}, ghi âm đã lưu: ${data.savedAudioCount || 0}).`
+      };
+    } catch (err) {
+      syncStatus = {
+        kind: "err",
+        text: `Chưa gửi được lên Google Sheets: ${err.message}. Bài làm vẫn lưu trên máy này.`
+      };
+    }
+    renderCurrentView();
+  }
+
+  window.__retryUpload = function() {
+    submitToGoogleSheets();
+  };
+
+  window.__downloadBackupJson = async function() {
+    if (!currentExam || !state) return;
+    const totals = computeTotals();
+    const { autoScore, manualScore, totalScore } = computeAutoAndManualScores(totals);
+    const speakingAudios = await buildSpeakingAudioPayload();
+    const payload = {
+      format: "tieng-anh-3-hk1-submission-v1",
+      submissionId: (syncStatus && syncStatus.submissionId) || `LOCAL-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      studentName: (studentInfo.name || "Không tên").trim(),
+      studentClass: (studentInfo.cls || "").trim(),
+      examId: currentExam.id,
+      examTitle: currentExam.title,
+      mode: state.mode,
+      autoScore,
+      manualScore,
+      totalScore,
+      pendingCount: totals.pendingCount,
+      status: totals.pendingCount > 0 ? "Chờ chấm" : "Đã chấm",
+      answers: state.answers,
+      writingOverrides: state.writingOverrides,
+      speakingGrades: state.speakingGrades,
+      speakingAudios,
+      speakingAudioLinks: {},
+      teacherNote: ""
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    const slug = (payload.studentName || "hoc-sinh").replace(/\s+/g, "_");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${currentExam.id}_${slug}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  function finalizeSubmission() {
+    stopAllAudio();
+    clearInterval(timerHandle);
+    state.submitted = true;
+    saveState();
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (getSyncUrl()) {
+      submitToGoogleSheets();
+    }
+  }
+
   window.__submitExam = function(skipConfirm = false) {
     if (!skipConfirm) {
+      if (getSyncUrl() && !(studentInfo.name || "").trim()) {
+        showSubmitModal = true;
+        renderCurrentView();
+        return;
+      }
       const totals = computeTotals();
       const missing = (currentExam.totalQuestions || 36) - totals.answered;
       const msg = missing > 0
@@ -1984,12 +2413,7 @@
         : "Nộp bài và xem kết quả ngay?";
       if (!confirm(msg)) return;
     }
-    stopAllAudio();
-    clearInterval(timerHandle);
-    state.submitted = true;
-    saveState();
-    renderCurrentView();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    finalizeSubmission();
   };
 
   window.__resetCurrentExam = function() {
@@ -2044,6 +2468,8 @@
       `;
     }).join("");
 
+    const syncConnected = !!getSyncUrl();
+
     appEl.innerHTML = `
       <div class="view-enter">
         <header class="chalkboard-header">
@@ -2051,13 +2477,30 @@
             <h1>Phiếu luyện thi Tiếng Anh lớp 3 cuối học kì 1</h1>
             <p>Bộ đề bám sát sách Tiếng Anh 3 Global Success tập 1, đủ 4 kỹ năng nghe, đọc, viết và nói với bản thu MP3 và hình minh họa SVG.</p>
           </div>
-          <div class="mode-switch" role="group" aria-label="Chọn chế độ làm bài">
-            <button class="mode-opt ${currentMode === "practice" ? "active" : ""}" onclick="__setMode('practice')">Luyện tập</button>
-            <button class="mode-opt ${currentMode === "exam" ? "active" : ""}" onclick="__setMode('exam')">Thi thật</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div class="mode-switch" role="group" aria-label="Chọn chế độ làm bài">
+              <button class="mode-opt ${currentMode === "practice" ? "active" : ""}" onclick="__setMode('practice')">Luyện tập</button>
+              <button class="mode-opt ${currentMode === "exam" ? "active" : ""}" onclick="__setMode('exam')">Thi thật</button>
+            </div>
+            <button class="btn" onclick="__openTeacherPortal()">Chấm bài (Giáo viên)</button>
           </div>
         </header>
 
         <div class="mode-strip">${modeDesc}</div>
+
+        <div class="student-bar">
+          <div class="field-group">
+            <label for="st-name">Họ và tên học sinh</label>
+            <input id="st-name" class="field-input" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" value="${escapeHtml(studentInfo.name || "")}" oninput="__updateStudentInfo('name', this.value)">
+          </div>
+          <div class="field-group" style="max-width:200px;">
+            <label for="st-class">Lớp</label>
+            <input id="st-class" class="field-input" type="text" placeholder="Ví dụ: 3A" value="${escapeHtml(studentInfo.cls || "")}" oninput="__updateStudentInfo('cls', this.value)">
+          </div>
+          <div style="padding-bottom:6px;">
+            <span class="stamp ${syncConnected ? "stamp-ok" : "stamp-muted"}">${syncConnected ? "Đã kết nối Google Sheets" : "Chưa cấu hình Google Sheets"}</span>
+          </div>
+        </div>
 
         <div class="shelf-heading">
           <h2 style="margin:0;">Chọn đề để làm bài</h2>
@@ -2293,6 +2736,15 @@
   }
 
   function renderResultBanner(totals) {
+    let syncHtml = "";
+    if (syncStatus) {
+      syncHtml = `
+        <div class="sync-status-bar">
+          <span>${escapeHtml(syncStatus.text)}</span>
+          ${syncStatus.kind === "err" ? `<button class="btn btn-sm" onclick="__retryUpload()">Gửi lại lên Google Sheets</button>` : ""}
+        </div>
+      `;
+    }
     return `
       <div class="result-banner">
         <div class="result-top">
@@ -2304,10 +2756,12 @@
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn" onclick="__resetCurrentExam()">Làm lại đề này</button>
-            <button class="btn btn-quiet" onclick="__goHome()">Chọn đề khác</button>
+            <button class="btn btn-sm" onclick="__downloadBackupJson()">Tải file bài làm dự phòng (.json)</button>
+            <button class="btn btn-sm" onclick="__resetCurrentExam()">Làm lại đề này</button>
+            <button class="btn btn-quiet btn-sm" onclick="__goHome()">Chọn đề khác</button>
           </div>
         </div>
+        ${syncHtml}
         <div class="result-skills">
           ${SECTION_META.map(s => `
             <div class="result-skill">
@@ -2320,7 +2774,491 @@
     `;
   }
 
+  /* -------------------------------------------------------------
+     Teacher Grading Portal (Google Sheets + Drive + Offline JSON)
+  ------------------------------------------------------------- */
+  window.__saveTeacherConfig = function() {
+    const uEl = document.getElementById("tc-url");
+    const pEl = document.getElementById("tc-pin");
+    if (uEl) setSyncUrl(uEl.value);
+    if (pEl) setTeacherPin(pEl.value);
+  };
+
+  window.__pingSync = async function() {
+    window.__saveTeacherConfig();
+    const url = getSyncUrl();
+    if (!url) {
+      teacherStatus = "Hãy dán URL Google Apps Script (đuôi /exec) trước.";
+      renderTeacherPortal();
+      return;
+    }
+    teacherStatus = "Đang kiểm tra kết nối...";
+    renderTeacherPortal();
+    try {
+      const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}action=ping`);
+      const data = await res.json();
+      teacherStatus = data && data.ok ? "Kết nối Google Apps Script thành công." : `Lỗi: ${(data && data.error) || "Không xác định"}`;
+    } catch (err) {
+      teacherStatus = `Không kết nối được: ${err.message}`;
+    }
+    renderTeacherPortal();
+  };
+
+  window.__fetchSubmissions = async function() {
+    window.__saveTeacherConfig();
+    const url = getSyncUrl();
+    const pin = getTeacherPin();
+    if (!url) {
+      teacherStatus = "Hãy dán URL Google Apps Script (đuôi /exec) trước.";
+      renderTeacherPortal();
+      return;
+    }
+    if (!pin) {
+      teacherStatus = "Hãy nhập mã PIN giáo viên.";
+      renderTeacherPortal();
+      return;
+    }
+    teacherStatus = "Đang tải danh sách bài nộp từ Google Sheets...";
+    renderTeacherPortal();
+    try {
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(`${url}${sep}action=list&pin=${encodeURIComponent(pin)}`);
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || "Không tải được danh sách.");
+      teacherSubmissions = data.submissions || [];
+      teacherStatus = `Đã tải ${teacherSubmissions.length} bài nộp.`;
+    } catch (err) {
+      teacherStatus = `Lỗi tải danh sách: ${err.message}`;
+    }
+    renderTeacherPortal();
+  };
+
+  window.__setTeacherFilter = function(kind, val) {
+    if (kind === "exam") teacherFilterExam = val;
+    if (kind === "status") teacherFilterStatus = val;
+    renderTeacherPortal();
+  };
+
+  window.__importOfflineJson = async function(inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const sub = JSON.parse(text);
+      if (!sub || !sub.examId || !sub.answers) {
+        throw new Error("File JSON không đúng định dạng bài nộp.");
+      }
+      await openSubmissionForGrading(sub);
+    } catch (err) {
+      teacherStatus = `Không đọc được file JSON: ${err.message}`;
+      renderTeacherPortal();
+    }
+  };
+
+  async function openSubmissionForGrading(sub) {
+    const meta = manifest.find(m => m.id === sub.examId);
+    if (!meta) {
+      teacherStatus = `Không tìm thấy đề ${sub.examId} trong danh sách.`;
+      renderTeacherPortal();
+      return;
+    }
+    try {
+      const res = await fetch(meta.file);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      teacherGradingExam = await res.json();
+      teacherGradingSub = JSON.parse(JSON.stringify(sub));
+      teacherGradingSub.writingOverrides = teacherGradingSub.writingOverrides || {};
+      teacherGradingSub.speakingGrades = teacherGradingSub.speakingGrades || {};
+      teacherGradingSub.speakingAudioLinks = teacherGradingSub.speakingAudioLinks || {};
+      teacherGradingSub.speakingAudios = teacherGradingSub.speakingAudios || {};
+      teacherOnlyManual = true;
+      teacherAudioCache = {};
+      teacherSaveMsg = "";
+      viewMode = "teacher_grade";
+      renderTeacherGrading();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      teacherStatus = `Không tải được đề thi: ${err.message}`;
+      renderTeacherPortal();
+    }
+  }
+
+  window.__openSubById = function(subId) {
+    const found = teacherSubmissions.find(s => s.submissionId === subId);
+    if (found) openSubmissionForGrading(found);
+  };
+
+  window.__toggleTeacherOnlyManual = function() {
+    teacherOnlyManual = !teacherOnlyManual;
+    renderTeacherGrading();
+  };
+
+  window.__teacherBackToList = function() {
+    stopAllAudio();
+    Object.values(teacherAudioCache).forEach(v => { if (v && v.blobUrl) URL.revokeObjectURL(v.blobUrl); });
+    teacherAudioCache = {};
+    viewMode = "teacher";
+    renderTeacherPortal();
+  };
+
+  function gradeWithSub(sub, sectionKey, q) {
+    const val = (sub.answers || {})[q.id];
+    if (sectionKey === "listening" || sectionKey === "reading") {
+      const hasAns = val !== undefined && val !== null && String(val).trim() !== "";
+      const ok = hasAns && normalizeText(val) === normalizeText(q.answer);
+      return { status: ok ? "correct" : "wrong", earned: ok ? q.points : 0, max: q.points };
+    }
+    if (sectionKey === "writing") {
+      const m = (sub.writingOverrides || {})[q.id];
+      if (m === true) return { status: "correct", earned: q.points, max: q.points };
+      if (m === false) return { status: "wrong", earned: 0, max: q.points };
+      if (isWritingAutoCorrect(q, val)) return { status: "correct", earned: q.points, max: q.points };
+      if (q.isOpenEnded && String(val || "").trim().length > 0) return { status: "pending", earned: 0, max: q.points };
+      return { status: "wrong", earned: 0, max: q.points };
+    }
+    const g = (sub.speakingGrades || {})[q.id];
+    if (g === true) return { status: "correct", earned: q.points, max: q.points };
+    if (g === false) return { status: "wrong", earned: 0, max: q.points };
+    return { status: "pending", earned: 0, max: q.points };
+  }
+
+  function computeSubTotals(sub, exam) {
+    const t = { listening: 0, reading: 0, writing: 0, speaking: 0, total: 0, pending: 0 };
+    for (const item of getAllQuestions(exam)) {
+      const g = gradeWithSub(sub, item.section, item.question);
+      t[item.section] += g.earned;
+      t.total += g.earned;
+      if (g.status === "pending") t.pending++;
+    }
+    return t;
+  }
+
+  window.__teacherGradeWriting = function(qId, passed) {
+    if (!teacherGradingSub) return;
+    teacherGradingSub.writingOverrides[qId] = passed;
+    teacherSaveMsg = "";
+    renderTeacherGrading();
+  };
+
+  window.__teacherGradeSpeaking = function(qId, passed) {
+    if (!teacherGradingSub) return;
+    teacherGradingSub.speakingGrades[qId] = passed;
+    teacherSaveMsg = "";
+    renderTeacherGrading();
+  };
+
+  window.__updateTeacherNote = function(val) {
+    if (!teacherGradingSub) return;
+    teacherGradingSub.teacherNote = val;
+  };
+
+  window.__loadDriveAudio = async function(qId, fileId) {
+    const localEmbedded = teacherGradingSub.speakingAudios && teacherGradingSub.speakingAudios[qId];
+    if (localEmbedded && localEmbedded.base64) {
+      teacherAudioCache[qId] = { blobUrl: base64ToBlobUrl(localEmbedded.base64, localEmbedded.mimeType), loading: false, error: null };
+      renderTeacherGrading();
+      return;
+    }
+    const url = getSyncUrl();
+    const pin = getTeacherPin();
+    if (!url || !pin) {
+      teacherAudioCache[qId] = { blobUrl: null, loading: false, error: "Cần có URL Google Apps Script và mã PIN để phát ghi âm từ Drive." };
+      renderTeacherGrading();
+      return;
+    }
+    teacherAudioCache[qId] = { blobUrl: null, loading: true, error: null };
+    renderTeacherGrading();
+    try {
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(`${url}${sep}action=audio&pin=${encodeURIComponent(pin)}&fileId=${encodeURIComponent(fileId)}`);
+      const data = await res.json();
+      if (!data || !data.ok || !data.base64) throw new Error((data && data.error) || "Không tải được file ghi âm.");
+      teacherAudioCache[qId] = { blobUrl: base64ToBlobUrl(data.base64, data.mimeType), loading: false, error: null };
+    } catch (err) {
+      teacherAudioCache[qId] = { blobUrl: null, loading: false, error: err.message };
+    }
+    renderTeacherGrading();
+  };
+
+  window.__saveGradeToCloud = async function() {
+    if (!teacherGradingSub || !teacherGradingExam) return;
+    const url = getSyncUrl();
+    const pin = getTeacherPin();
+    if (!url || !pin) {
+      teacherSaveMsg = "Chưa có URL Google Apps Script hoặc mã PIN (chỉ đang chấm tạm trên máy).";
+      renderTeacherGrading();
+      return;
+    }
+    const t = computeSubTotals(teacherGradingSub, teacherGradingExam);
+    const manualScore = Math.round(t.speaking * 100) / 100;
+    const totalScore = Math.round(t.total * 100) / 100;
+    teacherSaveMsg = "Đang lưu điểm lên Google Sheets...";
+    renderTeacherGrading();
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "save_grade",
+          pin,
+          submissionId: teacherGradingSub.submissionId,
+          manualScore,
+          totalScore,
+          pendingCount: t.pending,
+          writingOverrides: teacherGradingSub.writingOverrides,
+          speakingGrades: teacherGradingSub.speakingGrades,
+          teacherNote: teacherGradingSub.teacherNote || ""
+        })
+      });
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || "Không lưu được điểm.");
+      teacherGradingSub.totalScore = totalScore;
+      teacherGradingSub.manualScore = manualScore;
+      teacherGradingSub.status = data.status || (t.pending > 0 ? "Chờ chấm" : "Đã chấm");
+      const idx = teacherSubmissions.findIndex(s => s.submissionId === teacherGradingSub.submissionId);
+      if (idx >= 0) teacherSubmissions[idx] = JSON.parse(JSON.stringify(teacherGradingSub));
+      teacherSaveMsg = "Đã lưu điểm lên Google Sheets.";
+    } catch (err) {
+      teacherSaveMsg = `Lỗi lưu điểm: ${err.message}`;
+    }
+    renderTeacherGrading();
+  };
+
+  function renderTeacherPortal() {
+    const syncUrl = getSyncUrl();
+    const pin = getTeacherPin();
+    const filtered = teacherSubmissions.filter(s => {
+      const okExam = teacherFilterExam === "all" || s.examId === teacherFilterExam;
+      const okStatus = teacherFilterStatus === "all" || s.status === teacherFilterStatus;
+      return okExam && okStatus;
+    });
+
+    appEl.innerHTML = `
+      <div class="view-enter">
+        <header class="chalkboard-header">
+          <div class="chalkboard-copy">
+            <h1>Trang chấm bài cho giáo viên</h1>
+            <p>Xem danh sách bài nộp từ Google Sheets, nghe ghi âm Speaking từ Google Drive hoặc mở file dự phòng (.json).</p>
+          </div>
+          <button class="btn" onclick="__goHome()">Quay lại trang học sinh</button>
+        </header>
+
+        <div class="teacher-bar">
+          <div class="teacher-bar-row">
+            <div class="field-group" style="flex:2;min-width:260px;">
+              <label for="tc-url">Link Google Apps Script (/exec)</label>
+              <input id="tc-url" class="field-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(syncUrl)}">
+            </div>
+            <div class="field-group" style="max-width:190px;">
+              <label for="tc-pin">Mã PIN giáo viên</label>
+              <input id="tc-pin" class="field-input" type="password" placeholder="Mặc định: 123456" value="${escapeHtml(pin)}">
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button class="btn btn-board btn-sm" onclick="__fetchSubmissions()">Tải danh sách bài nộp</button>
+            <button class="btn btn-quiet btn-sm" onclick="__pingSync()">Kiểm tra kết nối</button>
+            <label class="btn btn-pen btn-sm" style="cursor:pointer;">
+              Mở file dự phòng (.json)
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="__importOfflineJson(this)">
+            </label>
+            ${teacherStatus ? `<span class="stamp stamp-pen">${escapeHtml(teacherStatus)}</span>` : ""}
+          </div>
+          <details class="setup-details">
+            <summary>Hướng dẫn cài đặt Google Sheets + Drive nhanh trong 3 phút</summary>
+            <ol>
+              <li>Tạo một Google Sheet mới.</li>
+              <li>Mở Tiện ích mở rộng, chọn Apps Script, dán toàn bộ nội dung file <code>google_apps_script.gs</code>.</li>
+              <li>Đổi <code>TEACHER_PIN</code> thành mã riêng của bạn rồi bấm Lưu.</li>
+              <li>Bấm Triển khai, chọn Tùy chọn triển khai mới, loại Ứng dụng web (Execute as: Tôi, Who has access: Bất kỳ ai).</li>
+              <li>Copy URL đuôi <code>/exec</code> dán vào ô trên (hoặc vào <code>DEFAULT_SYNC_URL</code> trong <code>index.html</code>).</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="filter-row">
+          <select class="field-input" style="max-width:200px;" onchange="__setTeacherFilter('exam', this.value)">
+            <option value="all" ${teacherFilterExam === "all" ? "selected" : ""}>Tất cả đề</option>
+            ${manifest.map(m => `<option value="${escapeHtml(m.id)}" ${teacherFilterExam === m.id ? "selected" : ""}>${escapeHtml(m.title)}</option>`).join("")}
+          </select>
+          <button class="filter-chip ${teacherFilterStatus === "all" ? "active" : ""}" onclick="__setTeacherFilter('status','all')">Tất cả</button>
+          <button class="filter-chip ${teacherFilterStatus === "Chờ chấm" ? "active" : ""}" onclick="__setTeacherFilter('status','Chờ chấm')">Chờ chấm</button>
+          <button class="filter-chip ${teacherFilterStatus === "Đã chấm" ? "active" : ""}" onclick="__setTeacherFilter('status','Đã chấm')">Đã chấm</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sub-table">
+            <thead>
+              <tr>
+                <th>Học sinh</th>
+                <th>Lớp</th>
+                <th>Đề thi</th>
+                <th>Thời gian nộp</th>
+                <th>Điểm tự chấm</th>
+                <th>Tổng điểm</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.length === 0
+                ? `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Chưa có bài nộp nào. Bấm "Tải danh sách bài nộp" hoặc mở file dự phòng (.json).</td></tr>`
+                : filtered.map(s => `
+                  <tr>
+                    <td><strong>${escapeHtml(s.studentName)}</strong></td>
+                    <td>${escapeHtml(s.studentClass || "-")}</td>
+                    <td>${escapeHtml(s.examTitle || s.examId)}</td>
+                    <td>${escapeHtml((s.timestamp || "").replace("T", " ").slice(0, 16))}</td>
+                    <td>${fmtScore10(s.autoScore)}</td>
+                    <td><strong>${fmtScore10(s.totalScore)} / 10,0</strong></td>
+                    <td><span class="stamp ${s.status === "Đã chấm" ? "stamp-ok" : "stamp-progress"}">${escapeHtml(s.status || "Chờ chấm")}</span></td>
+                    <td><button class="btn btn-board btn-sm" onclick="__openSubById('${escapeHtml(s.submissionId)}')">Mở để chấm</button></td>
+                  </tr>
+                `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTeacherGrading() {
+    const sub = teacherGradingSub;
+    const exam = teacherGradingExam;
+    if (!sub || !exam) {
+      viewMode = "teacher";
+      renderTeacherPortal();
+      return;
+    }
+
+    const t = computeSubTotals(sub, exam);
+    const allItems = getAllQuestions(exam);
+    const visibleItems = teacherOnlyManual
+      ? allItems.filter(it => (it.section === "speaking") || (it.section === "writing" && it.question.isOpenEnded))
+      : allItems;
+
+    const rowsHtml = visibleItems.map(it => {
+      const q = it.question;
+      const g = gradeWithSub(sub, it.section, q);
+      const ans = (sub.answers || {})[q.id];
+      const driveLink = (sub.speakingAudioLinks || {})[q.id];
+      const embedded = (sub.speakingAudios || {})[q.id];
+      const cached = teacherAudioCache[q.id];
+
+      let extra = "";
+      if (it.section === "writing") {
+        extra = `
+          <div style="margin-top:8px;"><strong>Bài làm học sinh:</strong> ${escapeHtml(ans || "(bỏ trống)")}</div>
+          <div class="note-box note-sample">
+            <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+            <div><strong>Tiêu chí:</strong> ${escapeHtml(q.rubric || "")}</div>
+          </div>
+          ${q.isOpenEnded ? `
+            <div class="manual-grade">
+              <button class="btn btn-sm ${g.status === "correct" ? "btn-ok" : "btn-quiet"}" onclick="__teacherGradeWriting('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
+              <button class="btn btn-sm ${g.status === "wrong" ? "btn-err" : "btn-quiet"}" onclick="__teacherGradeWriting('${q.id}', false)">Chưa đạt (0 đ)</button>
+            </div>
+          ` : ""}
+        `;
+      } else if (it.section === "speaking") {
+        let audioHtml = `<div style="font-size:14px;color:var(--muted);margin-top:6px;">Học sinh chưa ghi âm câu này.</div>`;
+        if (cached && cached.blobUrl) {
+          audioHtml = `<div style="margin-top:8px;"><audio controls autoplay src="${cached.blobUrl}" style="width:100%;max-width:420px;"></audio></div>`;
+        } else if (cached && cached.loading) {
+          audioHtml = `<div style="font-size:14px;color:var(--pen);margin-top:6px;">Đang tải file ghi âm...</div>`;
+        } else if (cached && cached.error) {
+          audioHtml = `<div style="font-size:14px;color:var(--stamp-err);margin-top:6px;">${escapeHtml(cached.error)}</div>`;
+        } else if (driveLink && driveLink.fileId || (embedded && embedded.base64)) {
+          audioHtml = `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+              <button class="btn btn-pen btn-sm" onclick="__loadDriveAudio('${q.id}', '${escapeHtml((driveLink && driveLink.fileId) || "")}')">Nghe ghi âm của học sinh</button>
+              ${driveLink && driveLink.url ? `<a class="btn btn-quiet btn-sm" style="text-decoration:none;" href="${escapeHtml(driveLink.url)}" target="_blank" rel="noopener">Mở trên Google Drive</a>` : ""}
+            </div>
+          `;
+        }
+        extra = `
+          ${audioHtml}
+          <div class="note-box note-sample">
+            <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+            <div><strong>Tiêu chí:</strong> ${escapeHtml(q.rubric || "")}</div>
+          </div>
+          <div class="manual-grade">
+            <button class="btn btn-sm ${g.status === "correct" ? "btn-ok" : "btn-quiet"}" onclick="__teacherGradeSpeaking('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
+            <button class="btn btn-sm ${g.status === "wrong" ? "btn-err" : "btn-quiet"}" onclick="__teacherGradeSpeaking('${q.id}', false)">Chưa đạt (0 đ)</button>
+          </div>
+        `;
+      } else {
+        extra = `<div style="margin-top:6px;"><strong>Học sinh chọn:</strong> ${escapeHtml(ans || "(bỏ trống)")} | <strong>Đáp án đúng:</strong> ${escapeHtml(q.answer || "")}</div>`;
+      }
+
+      return `
+        <div class="q-row ${g.status}">
+          <div class="q-meta">
+            <span class="q-num">Câu ${q.number}</span>
+            <span class="stamp stamp-muted">${escapeHtml(it.section)}</span>
+            <span class="stamp stamp-muted">${fmtPts(q.points)} đ</span>
+            <span class="stamp ${g.status === "correct" ? "stamp-ok" : g.status === "wrong" ? "stamp-err" : "stamp-progress"}">${g.status === "correct" ? "Đúng" : g.status === "wrong" ? "Chưa đúng" : "Chờ chấm"}</span>
+          </div>
+          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+          ${q.illustration ? `<div class="svg-frame">${renderIllustration(q.illustration)}</div>` : ""}
+          ${extra}
+        </div>
+      `;
+    }).join("");
+
+    appEl.innerHTML = `
+      <div class="view-enter">
+        <div class="sheet">
+          <div class="result-banner">
+            <div class="result-top">
+              <div>
+                <div style="font-size:14px;color:rgba(255,255,255,0.88);">${escapeHtml(sub.studentName)} ${sub.studentClass ? `(${escapeHtml(sub.studentClass)})` : ""} — ${escapeHtml(exam.title)}</div>
+                <div class="result-score">${fmtScore10(t.total)} / 10,0</div>
+                <div style="font-size:14px;color:rgba(255,255,255,0.92);">
+                  ${t.pending > 0 ? `Còn ${t.pending} câu chờ chấm.` : "Đã chấm xong toàn bộ."}
+                  ${teacherSaveMsg ? ` — ${escapeHtml(teacherSaveMsg)}` : ""}
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-ok btn-sm" onclick="__saveGradeToCloud()">Lưu điểm lên Google Sheets</button>
+                <button class="btn btn-quiet btn-sm" onclick="__teacherBackToList()">Quay lại danh sách</button>
+              </div>
+            </div>
+            <div class="result-skills">
+              <div class="result-skill"><div class="result-skill-name">Listening</div><div class="result-skill-val">${fmtScore10(t.listening)} / 3,0</div></div>
+              <div class="result-skill"><div class="result-skill-name">Reading</div><div class="result-skill-val">${fmtScore10(t.reading)} / 2,5</div></div>
+              <div class="result-skill"><div class="result-skill-name">Writing</div><div class="result-skill-val">${fmtScore10(t.writing)} / 2,5</div></div>
+              <div class="result-skill"><div class="result-skill-name">Speaking</div><div class="result-skill-val">${fmtScore10(t.speaking)} / 2,0</div></div>
+            </div>
+          </div>
+
+          <div class="sheet-head">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button class="filter-chip ${teacherOnlyManual ? "active" : ""}" onclick="__toggleTeacherOnlyManual()">Chỉ câu cần chấm (Viết mở & Nói)</button>
+              <button class="filter-chip ${!teacherOnlyManual ? "active" : ""}" onclick="__toggleTeacherOnlyManual()">Toàn bộ 36 câu</button>
+            </div>
+            <div style="font-size:14px;color:var(--muted);">Mã bài: ${escapeHtml(sub.submissionId)}</div>
+          </div>
+
+          <div class="sheet-body">
+            ${rowsHtml}
+            <div class="part-block">
+              <label for="tc-note" style="font-weight:700;display:block;margin-bottom:6px;">Nhận xét của giáo viên</label>
+              <textarea id="tc-note" class="text-area" rows="2" placeholder="Ghi lời khen hoặc lưu ý cho học sinh..." oninput="__updateTeacherNote(this.value)">${escapeHtml(sub.teacherNote || "")}</textarea>
+            </div>
+          </div>
+
+          <div class="sheet-footer">
+            <button class="btn btn-quiet" onclick="__teacherBackToList()">Quay lại danh sách</button>
+            <button class="btn btn-ok" onclick="__saveGradeToCloud()">Lưu điểm lên Google Sheets</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderCurrentView() {
+    if (viewMode === "teacher") { renderTeacherPortal(); return; }
+    if (viewMode === "teacher_grade") { renderTeacherGrading(); return; }
     if (!currentExam || !state) {
       renderHome();
       return;
@@ -2442,6 +3380,26 @@
             : `<button class="btn btn-quiet" style="width:100%;" onclick="__resetCurrentExam()">Làm lại đề này</button>`}
         </aside>
       </div>
+      ${showSubmitModal ? `
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Thông tin học sinh nộp bài">
+          <div class="modal-card">
+            <h2>Nhập tên để nộp bài</h2>
+            <p style="margin:0 0 14px;font-size:15px;color:var(--muted);">Bài làm và ghi âm Speaking sẽ được gửi tự động tới giáo viên.</p>
+            <div class="field-group" style="margin-bottom:10px;">
+              <label for="modal-student-name">Họ và tên học sinh</label>
+              <input id="modal-student-name" class="field-input" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" value="${escapeHtml(studentInfo.name || "")}">
+            </div>
+            <div class="field-group" style="margin-bottom:16px;">
+              <label for="modal-student-class">Lớp</label>
+              <input id="modal-student-class" class="field-input" type="text" placeholder="Ví dụ: 3A" value="${escapeHtml(studentInfo.cls || "")}">
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <button class="btn btn-quiet" onclick="__closeSubmitModal()">Hủy</button>
+              <button class="btn btn-ok" onclick="__confirmSubmitModal()">Xác nhận nộp bài</button>
+            </div>
+          </div>
+        </div>
+      ` : ""}
     `;
   }
 
@@ -2450,6 +3408,10 @@
   ------------------------------------------------------------- */
   async function init() {
     try {
+      const apiParam = new URLSearchParams(window.location.search).get("api");
+      if (apiParam && /^https:\/\//i.test(apiParam)) {
+        setSyncUrl(apiParam);
+      }
       const res = await fetch("./data/manifest.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       manifest = await res.json();
