@@ -571,7 +571,7 @@
 
   .result-skills {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 10px;
     margin-top: 16px;
   }
@@ -1393,11 +1393,19 @@
     }
   }
 
+  function getActiveSections(exam) {
+    if (!exam || !exam.sections) return SECTION_META;
+    return SECTION_META.filter(s => exam.sections[s.key] && (exam.sections[s.key].parts || []).length > 0);
+  }
+
+  function examHasSpeaking(exam) {
+    return getActiveSections(exam).some(s => s.key === "speaking");
+  }
+
   function getAllQuestions(exam) {
     const list = [];
-    for (const s of SECTION_META) {
+    for (const s of getActiveSections(exam)) {
       const sec = exam.sections[s.key];
-      if (!sec) continue;
       for (const p of sec.parts) {
         for (const q of p.questions) {
           list.push({ section: s.key, part: p, question: q });
@@ -2295,6 +2303,7 @@
   }
 
   function computeAutoAndManualScores(totals) {
+    // autoScore = điểm Listening + Reading + Writing tự chấm; manualScore = Speaking (nếu có)
     const autoScore = Math.round((totals.listening.earned + totals.reading.earned + totals.writing.earned) * 100) / 100;
     const manualScore = Math.round(totals.speaking.earned * 100) / 100;
     const totalScore = Math.round(totals.totalEarned * 100) / 100;
@@ -2304,12 +2313,18 @@
   async function submitToGoogleSheets() {
     const url = getSyncUrl();
     if (!url || !currentExam || !state) return;
-    syncStatus = { kind: "uploading", text: "Đang gửi bài làm và file ghi âm Speaking lên Google Sheets..." };
+    const hasSp = examHasSpeaking(currentExam);
+    syncStatus = {
+      kind: "uploading",
+      text: hasSp
+        ? "Đang gửi bài làm và file ghi âm Speaking lên Google Sheets..."
+        : "Đang gửi bài làm lên Google Sheets..."
+    };
     renderCurrentView();
     try {
       const totals = computeTotals();
       const { autoScore, manualScore, totalScore } = computeAutoAndManualScores(totals);
-      const speakingAudios = await buildSpeakingAudioPayload();
+      const speakingAudios = hasSp ? await buildSpeakingAudioPayload() : {};
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -2332,10 +2347,11 @@
       });
       const data = await res.json();
       if (!data || !data.ok) throw new Error((data && data.error) || "Phản hồi không hợp lệ từ Google Apps Script.");
+      const audioNote = (data.savedAudioCount || 0) > 0 ? `, ghi âm đã lưu: ${data.savedAudioCount}` : "";
       syncStatus = {
         kind: "ok",
         submissionId: data.submissionId,
-        text: `Đã gửi bài cho giáo viên (mã: ${data.submissionId}, ghi âm đã lưu: ${data.savedAudioCount || 0}).`
+        text: `Đã gửi bài cho giáo viên (mã: ${data.submissionId}${audioNote}).`
       };
     } catch (err) {
       syncStatus = {
@@ -2409,7 +2425,9 @@
       const totals = computeTotals();
       const missing = (currentExam.totalQuestions || 36) - totals.answered;
       const msg = missing > 0
-        ? `Còn ${missing} câu chưa làm hoặc chưa chấm phần Speaking. Vẫn nộp bài?`
+        ? (examHasSpeaking(currentExam)
+            ? `Còn ${missing} câu chưa làm hoặc chưa chấm phần Speaking. Vẫn nộp bài?`
+            : `Còn ${missing} câu chưa làm. Vẫn nộp bài?`)
         : "Nộp bài và xem kết quả ngay?";
       if (!confirm(msg)) return;
     }
@@ -2736,6 +2754,8 @@
   }
 
   function renderResultBanner(totals) {
+    const activeSecs = getActiveSections(currentExam);
+    const hasSp = activeSecs.some(s => s.key === "speaking");
     let syncHtml = "";
     if (syncStatus) {
       syncHtml = `
@@ -2752,7 +2772,7 @@
             <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.88);">Điểm tổng kết trên thang 10,0</div>
             <div class="result-score">${fmtScore10(totals.totalEarned)} / 10,0</div>
             <div style="font-size:15px;color:rgba(255,255,255,0.92);">
-              ${totals.pendingCount > 0 ? `Còn ${totals.pendingCount} câu mở hoặc Speaking chờ chấm Đạt hoặc Chưa đạt.` : "Tất cả các câu đã được tính điểm."}
+              ${totals.pendingCount > 0 ? (hasSp ? `Còn ${totals.pendingCount} câu mở hoặc Speaking chờ chấm Đạt hoặc Chưa đạt.` : `Còn ${totals.pendingCount} câu viết mở chờ chấm Đạt hoặc Chưa đạt.`) : "Tất cả các câu đã được tính điểm."}
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -2763,7 +2783,7 @@
         </div>
         ${syncHtml}
         <div class="result-skills">
-          ${SECTION_META.map(s => `
+          ${activeSecs.map(s => `
             <div class="result-skill">
               <div class="result-skill-name">${s.label} (${s.labelVi})</div>
               <div class="result-skill-val">${fmtScore10(totals[s.key].earned)} / ${fmtScore10(totals[s.key].max)}</div>
@@ -3224,16 +3244,18 @@
               </div>
             </div>
             <div class="result-skills">
-              <div class="result-skill"><div class="result-skill-name">Listening</div><div class="result-skill-val">${fmtScore10(t.listening)} / 3,0</div></div>
-              <div class="result-skill"><div class="result-skill-name">Reading</div><div class="result-skill-val">${fmtScore10(t.reading)} / 2,5</div></div>
-              <div class="result-skill"><div class="result-skill-name">Writing</div><div class="result-skill-val">${fmtScore10(t.writing)} / 2,5</div></div>
-              <div class="result-skill"><div class="result-skill-name">Speaking</div><div class="result-skill-val">${fmtScore10(t.speaking)} / 2,0</div></div>
+              ${getActiveSections(exam).map(s => `
+                <div class="result-skill">
+                  <div class="result-skill-name">${s.label}</div>
+                  <div class="result-skill-val">${fmtScore10(t[s.key])} / ${fmtScore10(exam.sections[s.key].totalPoints)}</div>
+                </div>
+              `).join("")}
             </div>
           </div>
 
           <div class="sheet-head">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button class="filter-chip ${teacherOnlyManual ? "active" : ""}" onclick="__toggleTeacherOnlyManual()">Chỉ câu cần chấm (Viết mở & Nói)</button>
+              <button class="filter-chip ${teacherOnlyManual ? "active" : ""}" onclick="__toggleTeacherOnlyManual()">Chỉ câu cần chấm</button>
               <button class="filter-chip ${!teacherOnlyManual ? "active" : ""}" onclick="__toggleTeacherOnlyManual()">Toàn bộ 36 câu</button>
             </div>
             <div style="font-size:14px;color:var(--muted);">Mã bài: ${escapeHtml(sub.submissionId)}</div>
@@ -3264,11 +3286,15 @@
       return;
     }
 
+    const activeSecs = getActiveSections(currentExam);
+    if (!activeSecs.some(s => s.key === currentSection)) {
+      currentSection = activeSecs[0].key;
+    }
     const totals = computeTotals();
-    const secIdx = SECTION_META.findIndex(s => s.key === currentSection);
+    const secIdx = activeSecs.findIndex(s => s.key === currentSection);
     const secObj = currentExam.sections[currentSection];
 
-    const railTabs = SECTION_META.map(s => {
+    const railTabs = activeSecs.map(s => {
       const qs = getAllQuestions(currentExam).filter(x => x.section === s.key);
       const done = qs.filter(x => isQuestionAnswered(x.section, x.question)).length;
       return `
@@ -3324,8 +3350,8 @@
       </section>
     `).join("");
 
-    const prevSec = secIdx > 0 ? SECTION_META[secIdx - 1] : null;
-    const nextSec = secIdx < SECTION_META.length - 1 ? SECTION_META[secIdx + 1] : null;
+    const prevSec = secIdx > 0 ? activeSecs[secIdx - 1] : null;
+    const nextSec = secIdx < activeSecs.length - 1 ? activeSecs[secIdx + 1] : null;
 
     appEl.innerHTML = `
       <div class="workspace view-enter">

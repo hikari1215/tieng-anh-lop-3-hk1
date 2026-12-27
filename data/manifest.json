@@ -2,7 +2,7 @@
   {
     "id": "de-01",
     "title": "Đề 1 — Ôn tập cuối học kì 1",
-    "subtitle": "Nghe Đúng hoặc Sai, đọc nối và đọc hiểu Đúng hoặc Sai",
+    "subtitle": "Đủ 4 kỹ năng (có Speaking): nghe Đúng hoặc Sai, đọc nối và đọc hiểu Đúng hoặc Sai",
     "file": "./data/de-01.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
@@ -11,7 +11,7 @@
   {
     "id": "de-02",
     "title": "Đề 2 — Ôn tập cuối học kì 1",
-    "subtitle": "Nghe khoanh A, B, C, đọc nối và điền từ vào đoạn văn",
+    "subtitle": "Đủ 4 kỹ năng (có Speaking): nghe khoanh A, B, C, đọc nối và điền từ vào đoạn văn",
     "file": "./data/de-02.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
@@ -20,7 +20,7 @@
   {
     "id": "de-03",
     "title": "Đề 3 — Ôn tập cuối học kì 1",
-    "subtitle": "Nghe chọn chi tiết, đọc nối và đọc hiểu khoanh A, B, C",
+    "subtitle": "Không có Speaking, tăng cường 14 câu Writing (4,5 điểm), nghe chọn chi tiết và đọc khoanh A, B, C",
     "file": "./data/de-03.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
@@ -29,7 +29,7 @@
   {
     "id": "de-04",
     "title": "Đề 4 — Ôn tập cuối học kì 1",
-    "subtitle": "Nghe Đúng hoặc Sai, đọc hiểu về giờ ra chơi và viết câu theo tranh",
+    "subtitle": "Không có Speaking, tăng cường 14 câu Writing (4,5 điểm), nghe Đúng hoặc Sai và đọc hiểu giờ ra chơi",
     "file": "./data/de-04.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
@@ -38,7 +38,7 @@
   {
     "id": "de-05",
     "title": "Đề 5 — Ôn tập cuối học kì 1",
-    "subtitle": "Nghe hội thoại lớp học, đọc điền từ ngân hàng từ và nói tình huống",
+    "subtitle": "Không có Speaking, tăng cường 14 câu Writing (4,5 điểm), nghe hội thoại lớp học và đọc điền từ",
     "file": "./data/de-05.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
@@ -47,7 +47,7 @@
   {
     "id": "de-06",
     "title": "Đề 6 — Ôn tập cuối học kì 1",
-    "subtitle": "Nghe chọn chi tiết, đọc Đúng hoặc Sai về lớp học và viết hai câu ngắn",
+    "subtitle": "Không có Speaking, tăng cường 14 câu Writing (4,5 điểm), nghe chọn chi tiết và đọc Đúng hoặc Sai",
     "file": "./data/de-06.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,

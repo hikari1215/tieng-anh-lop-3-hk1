@@ -107,7 +107,10 @@ Không đưa vào đề bất kỳ từ vựng hoặc cấu trúc nào thuộc H
 | :---: | :--- | :--- | :--- | :--- |
 | **Đề 1** | U2, U4, U5, U6, U7, U8, U9, U10 | U4, U6, U8, U9, U10 (+ U1/U3/U5/U7 trong match & đoạn văn) | U6 (`library`), U8 (`ruler`), U7, U9, U10 + tình huống cá nhân | U1/U2, U4, U6, U8, U9, U10 (2 ý: đồ dùng + màu sắc) |
 | **Đề 2** | U1, U3, U4, U5, U6, U7, U8, U9, U10 | U5, U6, U7, U8, U9, U10 (+ U2/U3/U4 trong match & đoạn văn) | U4 (`mouth`), U10 (`football`), U6, U8, U9, U10 + sở thích & giờ ra chơi | U1/U2, U5, U7, U8, U9, U10 (2 ý: phòng học + hoạt động) |
-| **Đề 3** | Starter/U2, U3, U4, U5, U6, U7, U8, U9, U10 | U4, U6, U7, U8, U9, U10 (+ U2/U5 trong match & đoạn văn) | U6 (`playground`), U8 (`eraser`), U7, U8, U9, U10 + giới thiệu bản thân/trường | U1/U2, U3, U6, U8, U9, U10 (2 ý: sở thích + giờ ra chơi) |
-| **Đề 4** | U1, U2, U4, U5, U6, U7, U8, U9, U10 | U4, U5, U6, U7, U8, U9, U10 | U8 (`pencil`), U10 (`badminton`), U6, U9, U2/U5 | U2, U4, U6, U8, U9, U10 (2 ý: cặp sách + hộp bút & màu) |
-| **Đề 5** | U3, U4, U5, U6, U7, U8, U9, U10 | Starter/U2, U3, U5, U6, U8, U9, U10 | U6 (`classroom`), U8 (`notebook`), U7, U9, U10 | U1, U4, U5, U6, U8, U9, U10 (2 ý: phòng thể chất + bóng rổ) |
-| **Đề 6** | Starter/U2, U3, U4, U5, U6, U7, U8, U9, U10 | U2, U3, U4, U6, U7, U8, U9, U10 | U4 (`hand`), U8 (`school bag`), U6, U9, U10 | U2, U4, U5, U6, U8, U9, U10 (2 ý: sở thích + bóng đá) |
+| **Đề 3** | Starter/U2, U3, U4, U5, U6, U7, U8, U9, U10 | U4, U6, U7, U8, U9, U10 (+ U2/U5) | **14 câu (4,5 đ — bỏ Speaking):** U4, U5, U6, U7, U8, U9, U10 | *(Đã bỏ, chuyển thành 7 câu Writing)* |
+| **Đề 4** | U1, U2, U4, U5, U6, U7, U8, U9, U10 | U4, U5, U6, U7, U8, U9, U10 | **14 câu (4,5 đ — bỏ Speaking):** U2/U5, U4, U6, U8, U9, U10 | *(Đã bỏ, chuyển thành 7 câu Writing)* |
+| **Đề 5** | U3, U4, U5, U6, U7, U8, U9, U10 | Starter/U2, U3, U5, U6, U8, U9, U10 | **14 câu (4,5 đ — bỏ Speaking):** U4, U5, U6, U7, U8, U9, U10 | *(Đã bỏ, chuyển thành 7 câu Writing)* |
+| **Đề 6** | Starter/U2, U3, U4, U5, U6, U7, U8, U9, U10 | U2, U3, U4, U6, U7, U8, U9, U10 | **14 câu (4,5 đ — bỏ Speaking):** U4, U5, U6, U8, U9, U10 | *(Đã bỏ, chuyển thành 7 câu Writing)* |
+
+> [!NOTE]
+> **Biến thể ma trận cho Đề 3–6 (36 câu · 10,0 điểm · không có Speaking):** Listening 12 câu (8 M1 + 4 M2 = 3,0 đ) · Reading 10 câu (4 M1 + 6 M2 = 2,5 đ) · Writing 14 câu (6 M1 + 4 M2 + 4 M3 = 4,5 đ). Đề 1 và Đề 2 giữ nguyên 4 kỹ năng có Speaking.

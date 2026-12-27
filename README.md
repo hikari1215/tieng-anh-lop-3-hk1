@@ -16,7 +16,7 @@ web-quiz/
 │   ├── de-04.json         # Đề 4 (36 câu · 10,0 điểm · 35 phút)
 │   ├── de-05.json         # Đề 5 (36 câu · 10,0 điểm · 35 phút)
 │   └── de-06.json         # Đề 6 (36 câu · 10,0 điểm · 35 phút)
-├── audio/                 # 60 file .mp3 (Listening + Speaking cho cả 6 đề)
+├── audio/                 # 32 file .mp3 (Listening cho cả 6 đề + Speaking cho Đề 1–2)
 ├── generate_audio.py      # Script Python dùng edge-tts + pydub/ffmpeg tạo audio
 └── README.md              # Hướng dẫn sử dụng và deploy GitHub Pages
 ```
