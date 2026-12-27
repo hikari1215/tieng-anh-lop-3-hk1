@@ -1,0 +1,29 @@
+[
+  {
+    "id": "de-01",
+    "title": "Đề 1 — Ôn tập cuối HK1",
+    "subtitle": "Global Success 3 Tập 1 · Đầy đủ 4 kỹ năng (Nghe: True/False · Đọc: Nối & True/False)",
+    "file": "./data/de-01.json",
+    "durationMinutes": 35,
+    "totalPoints": 10.0,
+    "totalQuestions": 36
+  },
+  {
+    "id": "de-02",
+    "title": "Đề 2 — Ôn tập cuối HK1",
+    "subtitle": "Global Success 3 Tập 1 · Đầy đủ 4 kỹ năng (Nghe: Khoanh A/B/C · Đọc: Nối & Điền từ)",
+    "file": "./data/de-02.json",
+    "durationMinutes": 35,
+    "totalPoints": 10.0,
+    "totalQuestions": 36
+  },
+  {
+    "id": "de-03",
+    "title": "Đề 3 — Ôn tập cuối HK1",
+    "subtitle": "Global Success 3 Tập 1 · Đầy đủ 4 kỹ năng (Nghe: Chọn chi tiết · Đọc: Nối & Khoanh A/B/C)",
+    "file": "./data/de-03.json",
+    "durationMinutes": 35,
+    "totalPoints": 10.0,
+    "totalQuestions": 36
+  }
+]

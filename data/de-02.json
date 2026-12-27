@@ -1,0 +1,733 @@
+{
+  "id": "de-02",
+  "title": "Đề 2 — Kiểm tra cuối học kì 1",
+  "subtitle": "Tiếng Anh 3 – Global Success (Tập 1) · Năm học 2026–2027",
+  "durationMinutes": 35,
+  "totalPoints": 10.0,
+  "totalQuestions": 36,
+  "sections": {
+    "listening": {
+      "title": "Listening",
+      "titleVi": "Nghe hiểu",
+      "totalPoints": 3.0,
+      "parts": [
+        {
+          "partId": "p1",
+          "title": "Part 1. Listen and tick (✓)",
+          "instructionVi": "Nghe và chọn tranh đúng A, B hoặc C cho mỗi câu (4 câu · 1,0 điểm).",
+          "audio": "./audio/de-02-p1.mp3",
+          "partType": "mcq",
+          "transcript": [
+            { "speaker": "Narrator", "voice": "narrator", "text": "Part 1. Listen and tick." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "One." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "That's my teacher, Ms Hoa." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Two." },
+            { "speaker": "Speaker A", "voice": "boy", "text": "What's this? It's an ear." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Three." },
+            { "speaker": "Speaker A", "voice": "female", "text": "What colour are the pencil cases? They're blue." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Four." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "What do you do at break time?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "I play basketball." }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 3",
+              "prompt": "Who is that?",
+              "hintVi": "Nghe danh xưng Mr hay Ms và từ \"teacher\".",
+              "explanationVi": "Bạn nữ nói \"That's my teacher, Ms Hoa.\" (cô giáo) nên chọn tranh A.",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "character", "name": "teacher_ms_hoa" } },
+                { "key": "B", "label": "B", "illustration": { "type": "character", "name": "teacher_mr_long" } },
+                { "key": "C", "label": "C", "illustration": { "type": "character", "name": "boy_wave" } }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 4",
+              "prompt": "What part of the body is it?",
+              "hintVi": "Nghe kỹ từ sau \"It's an ...\".",
+              "explanationVi": "Câu trả lời là \"It's an ear.\" (cái tai) nên chọn tranh C.",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "body", "name": "eye" } },
+                { "key": "B", "label": "B", "illustration": { "type": "body", "name": "nose" } },
+                { "key": "C", "label": "C", "illustration": { "type": "body", "name": "ear" } }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q3",
+              "number": 3,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "prompt": "Which picture matches the sentence?",
+              "hintVi": "Chú ý màu sắc được nhắc tới (blue).",
+              "explanationVi": "Cô giáo nói \"They're blue.\" (hộp bút màu xanh dương) nên chọn tranh B.",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "school_thing", "name": "pencil_case", "color": "red", "count": 2 } },
+                { "key": "B", "label": "B", "illustration": { "type": "school_thing", "name": "pencil_case", "color": "blue", "count": 2 } },
+                { "key": "C", "label": "C", "illustration": { "type": "school_thing", "name": "pencil_case", "color": "yellow", "count": 2 } }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "What does the boy do at break time?",
+              "hintVi": "Nghe tên môn thể thao có chữ \"ball\".",
+              "explanationVi": "Bạn nam nói \"I play basketball.\" (chơi bóng rổ) nên chọn tranh C.",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "break_time", "name": "chess" } },
+                { "key": "B", "label": "B", "illustration": { "type": "break_time", "name": "table_tennis" } },
+                { "key": "C", "label": "C", "illustration": { "type": "break_time", "name": "basketball" } }
+              ],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "partId": "p2",
+          "title": "Part 2. Listen and number (1–4)",
+          "instructionVi": "Nghe 4 câu ngắn và đánh số thứ tự 1, 2, 3, 4 đúng với mỗi tranh (4 câu · 1,0 điểm).",
+          "audio": "./audio/de-02-p2.mp3",
+          "partType": "number",
+          "transcript": [
+            { "speaker": "Narrator", "voice": "narrator", "text": "Part 2. Listen and number." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "One." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "Let's go to the gym." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Two." },
+            { "speaker": "Speaker A", "voice": "female", "text": "Open your book, please!" },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Three." },
+            { "speaker": "Speaker A", "voice": "boy", "text": "I like singing." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Four." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "I chat with my friends at break time." }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 5",
+              "prompt": "Picture A — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "hobby", "name": "singing" },
+              "hintVi": "Tranh minh họa sở thích hát (singing).",
+              "explanationVi": "Câu \"I like singing.\" được đọc ở lượt số 3.",
+              "options": ["1", "2", "3", "4"],
+              "answer": "3"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "Picture B — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "break_time", "name": "chat" },
+              "hintVi": "Tranh minh họa các bạn đang trò chuyện (chat).",
+              "explanationVi": "Câu \"I chat with my friends at break time.\" được đọc ở lượt số 4.",
+              "options": ["1", "2", "3", "4"],
+              "answer": "4"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "prompt": "Picture C — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "room", "name": "gym" },
+              "hintVi": "Tranh minh họa phòng thể chất (gym).",
+              "explanationVi": "Câu \"Let's go to the gym.\" được đọc đầu tiên (số 1).",
+              "options": ["1", "2", "3", "4"],
+              "answer": "1"
+            },
+            {
+              "id": "q8",
+              "number": 8,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 7",
+              "prompt": "Picture D — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "action", "name": "open_book" },
+              "hintVi": "Tranh minh họa hành động mở sách (open your book).",
+              "explanationVi": "Câu \"Open your book, please!\" được đọc ở lượt số 2.",
+              "options": ["1", "2", "3", "4"],
+              "answer": "2"
+            }
+          ]
+        },
+        {
+          "partId": "p3",
+          "title": "Part 3. Listen and circle the correct answer (A, B or C)",
+          "instructionVi": "Nghe đoạn hội thoại ngắn giữa Linh và Bill, rồi chọn đáp án đúng (4 câu · 1,0 điểm).",
+          "audio": "./audio/de-02-p3.mp3",
+          "partType": "mcq",
+          "transcript": [
+            { "speaker": "Narrator", "voice": "narrator", "text": "Part 3. Listen and circle the correct answer." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "Hello, Bill. How are you?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "Fine, thank you. Look, Linh! I have a new notebook." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "Oh, what colour is it?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "It's green. And I like drawing in it." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "Nice! May I go out to the playground?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "Yes, you can. Let's play volleyball." }
+          ],
+          "questions": [
+            {
+              "id": "q9",
+              "number": 9,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 1",
+              "prompt": "How is Bill?",
+              "hintVi": "Nghe câu trả lời ngay sau \"How are you?\".",
+              "explanationVi": "Bill trả lời \"Fine, thank you.\" nên chọn A.",
+              "options": [
+                { "key": "A", "label": "He is fine." },
+                { "key": "B", "label": "He is seven." },
+                { "key": "C", "label": "He is in the gym." }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 8 & Unit 9",
+              "prompt": "What colour is Bill's new notebook?",
+              "hintVi": "Chú ý từ chỉ màu sau \"It's ...\".",
+              "explanationVi": "Bill nói về quyển vở mới: \"It's green.\" nên chọn B.",
+              "options": [
+                { "key": "A", "label": "It's orange." },
+                { "key": "B", "label": "It's green." },
+                { "key": "C", "label": "It's brown." }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 5",
+              "prompt": "What does Bill like doing?",
+              "hintVi": "Nghe động từ sau \"I like ...\".",
+              "explanationVi": "Bill nói \"And I like drawing in it.\" nên chọn C.",
+              "options": [
+                { "key": "A", "label": "cooking" },
+                { "key": "B", "label": "walking" },
+                { "key": "C", "label": "drawing" }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q12",
+              "number": 12,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "Where do Linh and Bill go to play volleyball?",
+              "hintVi": "Nghe tên địa điểm ở trường mà Linh xin phép đi ra.",
+              "explanationVi": "Linh hỏi \"May I go out to the playground?\" và Bill đồng ý rồi rủ chơi bóng chuyền → A.",
+              "options": [
+                { "key": "A", "label": "the playground" },
+                { "key": "B", "label": "the library" },
+                { "key": "C", "label": "the computer room" }
+              ],
+              "answer": "A"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Reading",
+      "titleVi": "Đọc hiểu",
+      "totalPoints": 2.5,
+      "parts": [
+        {
+          "partId": "r1",
+          "title": "Part 1. Look, read and tick (✓)",
+          "instructionVi": "Nhìn tranh và chọn đáp án đúng A, B hoặc C (4 câu · 1,0 điểm).",
+          "partType": "mcq",
+          "questions": [
+            {
+              "id": "q13",
+              "number": 13,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 5",
+              "prompt": "What's your hobby?",
+              "illustration": { "type": "hobby", "name": "dancing" },
+              "hintVi": "Bạn nhỏ đang nhảy múa trong tranh.",
+              "explanationVi": "Tranh minh họa hoạt động nhảy múa (dancing) → C.",
+              "options": [
+                { "key": "A", "label": "I like running." },
+                { "key": "B", "label": "I like cooking." },
+                { "key": "C", "label": "I like dancing." }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 7",
+              "prompt": "Choose the matching classroom instruction.",
+              "illustration": { "type": "action", "name": "sit_down" },
+              "hintVi": "Nhìn bạn nhỏ trong tranh đang làm gì với ghế.",
+              "explanationVi": "Tranh vẽ hành động ngồi xuống → \"Sit down, please!\" (B).",
+              "options": [
+                { "key": "A", "label": "Stand up, please!" },
+                { "key": "B", "label": "Sit down, please!" },
+                { "key": "C", "label": "Close your book, please!" }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "prompt": "Look at the picture. What room is it?",
+              "illustration": { "type": "room", "name": "art_room" },
+              "hintVi": "Phòng học có giá vẽ và bảng màu.",
+              "explanationVi": "Tranh minh họa phòng mĩ thuật → \"It's an art room.\" (A).",
+              "options": [
+                { "key": "A", "label": "It's an art room." },
+                { "key": "B", "label": "It's a classroom." },
+                { "key": "C", "label": "It's a library." }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q16",
+              "number": 16,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "prompt": "Do you have a ___________?",
+              "illustration": { "type": "school_thing", "name": "pencil", "color": "yellow" },
+              "hintVi": "Đây là bút chì (không phải bút mực).",
+              "explanationVi": "Tranh vẽ cây bút chì màu vàng → \"pencil\" (B).",
+              "options": [
+                { "key": "A", "label": "pen" },
+                { "key": "B", "label": "pencil" },
+                { "key": "C", "label": "ruler" }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "partId": "r2",
+          "title": "Part 2. Read and match",
+          "instructionVi": "Chọn câu trả lời phù hợp từ hộp đáp án A–C cho mỗi câu hỏi (2 câu · 0,5 điểm).",
+          "partType": "match",
+          "matchBank": [
+            { "key": "A", "text": "No, I don't. I have a pen." },
+            { "key": "B", "text": "My name's Mary." },
+            { "key": "C", "text": "They're white." }
+          ],
+          "questions": [
+            {
+              "id": "q17",
+              "number": 17,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "prompt": "Do you have a pencil?",
+              "hintVi": "Câu hỏi \"Do you have ...?\" trả lời với \"Yes, I do.\" hoặc \"No, I don't.\".",
+              "explanationVi": "\"Do you have a pencil?\" → \"No, I don't. I have a pen.\" (A).",
+              "options": ["A", "B", "C"],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "prompt": "What colour are your erasers?",
+              "hintVi": "Số nhiều \"are your erasers\" nên câu trả lời bắt đầu bằng \"They're ...\".",
+              "explanationVi": "\"What colour are your erasers?\" → \"They're white.\" (C).",
+              "options": ["A", "B", "C"],
+              "answer": "C"
+            }
+          ]
+        },
+        {
+          "partId": "r3",
+          "title": "Part 3. Read and complete",
+          "instructionVi": "Đọc đoạn văn và chọn từ đúng trong ngân hàng từ để điền vào mỗi chỗ trống (4 câu · 1,0 điểm).",
+          "partType": "cloze",
+          "passageTitle": "At My School",
+          "wordBank": ["school bag", "badminton", "classroom", "orange"],
+          "passage": "Hello! I'm Ben. This is my (19) ___________. It is big and clean. I have a new (20) ___________. It is (21) ___________. At break time, I play (22) ___________ with my friends in the playground.",
+          "questions": [
+            {
+              "id": "q19",
+              "number": 19,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "prompt": "Chỗ trống (19): This is my ___________.",
+              "hintVi": "Từ chỉ phòng học có mô tả \"big and clean\".",
+              "explanationVi": "Chỉ có \"classroom\" (lớp học) phù hợp với \"big and clean\".",
+              "options": ["school bag", "badminton", "classroom", "orange"],
+              "answer": "classroom"
+            },
+            {
+              "id": "q20",
+              "number": 20,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "prompt": "Chỗ trống (20): I have a new ___________.",
+              "hintVi": "Từ chỉ đồ dùng học tập.",
+              "explanationVi": "Sau \"I have a new ...\" cần danh từ chỉ đồ dùng học tập → \"school bag\".",
+              "options": ["school bag", "badminton", "classroom", "orange"],
+              "answer": "school bag"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "prompt": "Chỗ trống (21): It is ___________.",
+              "hintVi": "Từ chỉ màu sắc của chiếc cặp sách.",
+              "explanationVi": "Trong ngân hàng từ, từ chỉ màu sắc là \"orange\" (màu cam).",
+              "options": ["school bag", "badminton", "classroom", "orange"],
+              "answer": "orange"
+            },
+            {
+              "id": "q22",
+              "number": 22,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "Chỗ trống (22): At break time, I play ___________ with my friends.",
+              "hintVi": "Sau \"play\" là tên một môn thể thao.",
+              "explanationVi": "Môn thể thao chơi ở sân trường giờ ra chơi → \"badminton\".",
+              "options": ["school bag", "badminton", "classroom", "orange"],
+              "answer": "badminton"
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "title": "Writing",
+      "titleVi": "Viết",
+      "totalPoints": 2.5,
+      "parts": [
+        {
+          "partId": "w1",
+          "title": "Part 1. Look at the picture and write the word",
+          "instructionVi": "Điền chữ cái thiếu hoặc sắp xếp chữ cái thành từ đúng (2 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q23",
+              "number": 23,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 4",
+              "subType": "missing_letters",
+              "prompt": "Fill in the missing letter:  m _ u t h",
+              "illustration": { "type": "body", "name": "mouth" },
+              "placeholder": "Gõ cả từ đầy đủ (VD: mouth)...",
+              "hintVi": "Bộ phận cơ thể để nói và mỉm cười.",
+              "explanationVi": "Chữ cái còn thiếu là o → \"mouth\" (cái miệng).",
+              "acceptedAnswers": ["mouth", "o"],
+              "sampleAnswer": "mouth",
+              "rubric": "Điền đúng chữ o hoặc viết đúng từ mouth (0,25 đ).",
+              "isOpenEnded": false
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "subType": "unscramble",
+              "prompt": "Reorder the letters:  o / f / o / t / a / b / l / l",
+              "illustration": { "type": "break_time", "name": "football" },
+              "placeholder": "Nhập từ đúng...",
+              "hintVi": "Môn đá bóng (8 chữ cái, bắt đầu bằng f).",
+              "explanationVi": "Từ đúng là \"football\".",
+              "acceptedAnswers": ["football"],
+              "sampleAnswer": "football",
+              "rubric": "Viết đúng chính tả: football (0,25 đ).",
+              "isOpenEnded": false
+            }
+          ]
+        },
+        {
+          "partId": "w2",
+          "title": "Part 2. Look and complete / Reorder the words",
+          "instructionVi": "Hoàn thành câu dựa vào tranh và sắp xếp từ thành câu đúng (2 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q25",
+              "number": 25,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "subType": "reorder",
+              "prompt": "Reorder the words to make a suggestion:",
+              "wordChips": ["go", "the", "Let's", "to", "classroom."],
+              "placeholder": "Viết câu hoàn chỉnh...",
+              "hintVi": "Câu rủ bắt đầu bằng \"Let's go to the ...\".",
+              "explanationVi": "Trật tự đúng: \"Let's go to the classroom.\".",
+              "acceptedAnswers": ["Let's go to the classroom.", "Let's go to the classroom", "Lets go to the classroom"],
+              "sampleAnswer": "Let's go to the classroom.",
+              "rubric": "Đúng trật tự từ: Let's go to the classroom. (0,25 đ).",
+              "isOpenEnded": false
+            },
+            {
+              "id": "q26",
+              "number": 26,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "subType": "reorder",
+              "prompt": "Reorder the words to ask about the colour:",
+              "wordChips": ["is", "the", "colour", "What", "ruler?"],
+              "placeholder": "Viết câu hoàn chỉnh...",
+              "hintVi": "Câu hỏi màu bắt đầu bằng \"What colour is ...?\".",
+              "explanationVi": "Trật tự đúng: \"What colour is the ruler?\".",
+              "acceptedAnswers": [
+                "What colour is the ruler?",
+                "What colour is the ruler",
+                "What color is the ruler?",
+                "What color is the ruler"
+              ],
+              "sampleAnswer": "What colour is the ruler?",
+              "rubric": "Đúng trật tự từ: What colour is the ruler? (chấp nhận color/colour) (0,25 đ).",
+              "isOpenEnded": false
+            }
+          ]
+        },
+        {
+          "partId": "w3",
+          "title": "Part 3. Write complete sentences",
+          "instructionVi": "Quan sát tranh hoặc trả lời câu hỏi đầy đủ ý (3 câu · 1,5 điểm).",
+          "questions": [
+            {
+              "id": "q27",
+              "number": 27,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 8 & Unit 9",
+              "subType": "open",
+              "prompt": "Look at the picture. Write ONE sentence about the pencils and their colour.",
+              "illustration": { "type": "school_thing", "name": "pencil", "color": "black", "count": 2 },
+              "placeholder": "VD: They are ... / I have two ...",
+              "hintVi": "Chú ý số lượng (2 cây bút chì: pencils) và màu sắc (black).",
+              "explanationVi": "Câu mẫu đúng: \"I have two black pencils.\" hoặc \"The pencils are black.\".",
+              "acceptedAnswers": [
+                "I have two black pencils",
+                "They are black pencils",
+                "They're black pencils",
+                "The pencils are black",
+                "My pencils are black"
+              ],
+              "sampleAnswer": "I have two black pencils.",
+              "rubric": "Đạt 0,5 đ khi viết đúng câu có ý số nhiều (two/pencils/they) và màu sắc (black).",
+              "isOpenEnded": true
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 6 & Unit 10",
+              "subType": "open",
+              "prompt": "Read the clue and write a sentence: Where do you go and what do you play at break time?",
+              "illustration": { "type": "break_time", "name": "table_tennis" },
+              "placeholder": "VD: I go to ... and I play ...",
+              "hintVi": "Gợi ý: Nơi chơi (playground/gym) và môn trong tranh (table tennis).",
+              "explanationVi": "Câu mẫu: \"I go to the playground and play table tennis at break time.\".",
+              "acceptedAnswers": [
+                "I play table tennis in the playground",
+                "I play table tennis at break time",
+                "I go to the playground and I play table tennis",
+                "I go to the gym and play table tennis",
+                "I play table tennis in the gym"
+              ],
+              "sampleAnswer": "I go to the playground and I play table tennis at break time.",
+              "rubric": "Đạt 0,5 đ khi viết câu hoàn chỉnh nêu đúng môn table tennis và có ý địa điểm hoặc giờ ra chơi.",
+              "isOpenEnded": true
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 5 & Unit 8",
+              "subType": "open",
+              "prompt": "Write about YOU: What is one school thing you have and what colour is it?",
+              "placeholder": "VD: I have a ... It is ...",
+              "hintVi": "Viết 1–2 câu về đồ dùng học tập của chính con (Unit 8) và màu sắc của nó (Unit 9).",
+              "explanationVi": "Câu trả lời mở cần đủ 2 ý: tên 1 đồ dùng học tập + màu sắc thuộc Unit 9.",
+              "acceptedAnswers": [
+                "I have a blue school bag",
+                "I have a red pen. It is red",
+                "I have a green ruler. It's green"
+              ],
+              "sampleAnswer": "I have a pencil case. It's blue.",
+              "rubric": "Câu mở: Đạt 0,5 đ khi viết đúng ngữ pháp 2 ý: (1) có đồ dùng học tập (Unit 8) + (2) màu sắc (Unit 9).",
+              "isOpenEnded": true
+            }
+          ]
+        }
+      ]
+    },
+    "speaking": {
+      "title": "Speaking",
+      "titleVi": "Nói",
+      "totalPoints": 2.0,
+      "parts": [
+        {
+          "partId": "sp1",
+          "title": "Part 1. Greeting & Point and say",
+          "instructionVi": "Nghe câu hỏi mẫu, ghi âm câu trả lời, nghe lại và tự chấm Đạt/Chưa đạt (4 câu · 1,0 điểm).",
+          "questions": [
+            {
+              "id": "q30",
+              "number": 30,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 1",
+              "audio": "./audio/de-02-sp1.mp3",
+              "prompt": "Hi! How are you today?",
+              "hintVi": "Trả lời lịch sự: \"I'm fine, thank you.\".",
+              "sampleAnswer": "Hi! I'm fine, thank you.",
+              "rubric": "Đạt nếu trả lời \"Fine, thank you.\" hoặc \"I'm fine, thank you.\".",
+              "explanationVi": "Mẫu câu giao tiếp Unit 1."
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 7",
+              "audio": "./audio/de-02-sp2.mp3",
+              "prompt": "Look at the picture. Say the classroom instruction.",
+              "illustration": { "type": "action", "name": "close_book" },
+              "hintVi": "Hành động đóng/gấp sách lại.",
+              "sampleAnswer": "Close your book, please!",
+              "rubric": "Đạt nếu nói \"Close your book (please)\".",
+              "explanationVi": "Tranh minh họa hành động gấp sách (close your book)."
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "audio": "./audio/de-02-sp3.mp3",
+              "prompt": "Look at the picture. What school thing is this?",
+              "illustration": { "type": "school_thing", "name": "notebook", "color": "yellow" },
+              "hintVi": "Đây là quyển vở viết (khác quyển sách giáo khoa).",
+              "sampleAnswer": "It's a notebook.",
+              "rubric": "Đạt nếu nói \"It's a notebook.\" hoặc \"notebook\".",
+              "explanationVi": "Tranh minh họa quyển vở (notebook)."
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "audio": "./audio/de-02-sp4.mp3",
+              "prompt": "Look at the picture. What colour is it?",
+              "illustration": { "type": "colour", "color": "red" },
+              "hintVi": "Gọi tên màu đỏ bằng tiếng Anh.",
+              "sampleAnswer": "It's red.",
+              "rubric": "Đạt nếu nói đúng \"It's red.\" hoặc \"red\".",
+              "explanationVi": "Màu đỏ là \"red\"."
+            }
+          ]
+        },
+        {
+          "partId": "sp2",
+          "title": "Part 2. Look at the picture and answer",
+          "instructionVi": "Quan sát tranh và trả lời câu hỏi đầy đủ (2 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q34",
+              "number": 34,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 5",
+              "audio": "./audio/de-02-sp5.mp3",
+              "prompt": "Look at the picture. What's your hobby?",
+              "illustration": { "type": "hobby", "name": "swimming" },
+              "hintVi": "Dùng mẫu \"I like ...\" hoặc \"It's ...\".",
+              "sampleAnswer": "I like swimming.",
+              "rubric": "Đạt nếu nói đúng \"I like swimming.\" hoặc \"It's swimming.\".",
+              "explanationVi": "Tranh minh họa sở thích bơi lội (swimming)."
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "audio": "./audio/de-02-sp6.mp3",
+              "prompt": "Look at the picture. Is this our library?",
+              "illustration": { "type": "room", "name": "classroom" },
+              "hintVi": "Nhìn kỹ xem đây là thư viện (library) hay lớp học (classroom).",
+              "sampleAnswer": "No, it isn't. It's our classroom.",
+              "rubric": "Đạt nếu trả lời đúng \"No, it isn't.\" (cộng điểm khen nếu thêm \"It's our classroom.\").",
+              "explanationVi": "Tranh vẽ lớp học, không phải thư viện → \"No, it isn't. It's our classroom.\"."
+            }
+          ]
+        },
+        {
+          "partId": "sp3",
+          "title": "Part 3. Situational speaking (2 connected ideas)",
+          "instructionVi": "Trả lời câu hỏi tình huống gồm 2 ý liên kết (1 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 6 & Unit 10",
+              "audio": "./audio/de-02-sp7.mp3",
+              "prompt": "Look at the picture. Tell me: What place at school is this and what do you do there at break time?",
+              "illustration": {
+                "type": "combo",
+                "items": [
+                  { "type": "room", "name": "playground" },
+                  { "type": "break_time", "name": "badminton" }
+                ]
+              },
+              "hintVi": "Nói 2 ý: (1) Đây là sân chơi (playground), (2) Con chơi cầu lông (play badminton) ở đây giờ ra chơi.",
+              "sampleAnswer": "This is our playground. I play badminton here at break time.",
+              "rubric": "Đạt 0,5 đ khi nói được cả 2 ý: phòng/khu vực (playground) và hoạt động (play badminton).",
+              "explanationVi": "Kết hợp Unit 6 (playground) và Unit 10 (play badminton)."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

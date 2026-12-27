@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện thi Tiếng Anh lớp 3 — Cuối học kì 1 (2026–2027)</title>
+<style>
+  :root {
+    --bg: #f3f9ff;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --primary-soft: #e0f2fe;
+    --accent: #f59e0b;
+    --accent-soft: #fef3c7;
+    --ok: #16a34a;
+    --ok-soft: #dcfce7;
+    --bad: #dc2626;
+    --bad-soft: #fee2e2;
+    --warn: #ea580c;
+    --warn-soft: #ffedd5;
+    --border: #dbeafe;
+    --shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Nunito", system-ui, -apple-system, Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+  }
+
+  /* Header / Home */
+  .hero {
+    background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 55%, #22c55e 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 28px 28px 26px;
+    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.25);
+    margin-bottom: 22px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.5vw, 34px);
+    line-height: 1.2;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 17px;
+    opacity: 0.96;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .mode-card {
+    border: 3px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+    background: #fff;
+    text-align: left;
+    transition: all 0.15s ease;
+    display: block;
+    width: 100%;
+  }
+  .mode-card:hover { border-color: #7dd3fc; transform: translateY(-1px); }
+  .mode-card.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.18);
+  }
+  .mode-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-desc {
+    font-size: 15px;
+    color: #334155;
+    margin: 0;
+  }
+
+  .exam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .exam-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .exam-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .exam-card h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--primary-dark);
+  }
+  .exam-card p {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .pill.blue { background: var(--primary-soft); color: var(--primary-dark); }
+  .pill.green { background: var(--ok-soft); color: var(--ok); }
+  .pill.amber { background: var(--accent-soft); color: #b45309; }
+  .pill.red { background: var(--bad-soft); color: var(--bad); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-success { background: var(--ok); color: #fff; }
+  .btn-success:hover:not(:disabled) { background: #15803d; }
+  .btn-danger { background: var(--bad); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+  .btn-soft { background: #e2e8f0; color: var(--ink); }
+  .btn-soft:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
+  .btn-outline:hover:not(:disabled) { background: var(--primary-soft); }
+  .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+
+  /* Sticky Top Bar in Exam */
+  .topbar {
+    position: sticky;
+    top: 8px;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    margin-bottom: 14px;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .topbar-title {
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--primary-dark);
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .timer-box {
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    min-width: 96px;
+    text-align: center;
+  }
+  .timer-box.warning {
+    background: var(--bad);
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  /* Section tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 680px) {
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-weight: 800;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 60px;
+    transition: all 0.14s ease;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+  }
+  .tab-sub { font-size: 13px; font-weight: 600; opacity: 0.88; }
+
+  /* Navigator Grid */
+  .nav-panel {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .q-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .q-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    color: #475569;
+    cursor: pointer;
+    position: relative;
+  }
+  .q-dot.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+  .q-dot.flagged { border-color: var(--accent); background: var(--accent-soft); color: #92400e; }
+  .q-dot.flagged::after {
+    content: "🚩";
+    position: absolute;
+    font-size: 10px;
+    top: -6px;
+    right: -5px;
+  }
+  .q-dot.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .q-dot.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  .q-dot.pending { background: var(--accent-soft); border-color: var(--accent); color: #b45309; }
+
+  /* Part & Question Cards */
+  .part-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .part-title {
+    margin: 0 0 4px;
+    font-size: 21px;
+    color: var(--primary-dark);
+  }
+  .part-inst {
+    margin: 0 0 14px;
+    color: #475569;
+    font-size: 15px;
+  }
+
+  /* Audio Player */
+  .audio-box {
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+    border: 2px solid #7dd3fc;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .audio-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .audio-progress {
+    flex: 1;
+    min-width: 160px;
+    height: 10px;
+    accent-color: var(--primary-dark);
+  }
+  .audio-status {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0369a1;
+    margin-top: 6px;
+  }
+
+  /* Transcript & Passage */
+  .transcript-box, .passage-box, .bank-box {
+    background: #fffbeb;
+    border: 2px dashed #f59e0b;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 12px 0 16px;
+  }
+  .passage-box {
+    background: #f0fdf4;
+    border-style: solid;
+    border-color: #86efac;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .bank-box {
+    background: #f8fafc;
+    border-style: solid;
+    border-color: #cbd5e1;
+  }
+  .bank-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .bank-chip {
+    background: #fff;
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  /* Question Item */
+  .q-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fff;
+    scroll-margin-top: 100px;
+  }
+  .q-card.correct { border-color: var(--ok); background: #f0fdf4; }
+  .q-card.wrong { border-color: var(--bad); background: #fef2f2; }
+  .q-card.pending { border-color: var(--accent); background: #fffbeb; }
+
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .q-prompt {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 4px 0 0;
+  }
+  .q-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .svg-frame {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 8px;
+    margin: 8px 0;
+    max-width: 100%;
+  }
+  .svg-frame svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .combo-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Options */
+  .opt-grid-pics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .opt-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    border: 3px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 17px;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 54px;
+    text-align: center;
+    transition: all 0.14s ease;
+  }
+  .opt-list .opt-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #7dd3fc; background: #f0f9ff; }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .opt-btn.is-correct {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: #14532d;
+  }
+  .opt-btn.is-wrong {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+    color: #7f1d1d;
+  }
+  .opt-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 0 6px;
+  }
+  .opt-btn.selected .opt-key { background: var(--primary); color: #fff; }
+  .opt-btn.is-correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.is-wrong .opt-key { background: var(--bad); color: #fff; }
+
+  /* Number row */
+  .num-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .num-btn {
+    width: 56px;
+    height: 52px;
+    border-radius: 14px;
+    border: 3px solid #e2e8f0;
+    background: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .num-btn.selected { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+  .num-btn.is-correct { background: var(--ok); border-color: #15803d; color: #fff; }
+  .num-btn.is-wrong { background: var(--bad); border-color: #b91c1c; color: #fff; }
+
+  /* Writing inputs & chips */
+  .text-input, .text-area {
+    width: 100%;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 18px;
+    background: #fff;
+    margin-top: 8px;
+  }
+  .text-input:focus, .text-area:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .word-chip {
+    border: 2px solid #7dd3fc;
+    background: #f0f9ff;
+    color: #0369a1;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .word-chip:hover:not(:disabled) { background: #bae6fd; }
+  .word-chip.used { opacity: 0.38; text-decoration: line-through; }
+
+  /* Speaking Recorder */
+  .rec-box {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+  .rec-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .rec-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ef4444;
+    display: inline-block;
+    animation: pulse 0.9s infinite;
+  }
+
+  /* Feedback / Hint / Rubric */
+  .hint-box {
+    background: #fffbeb;
+    border-left: 5px solid #f59e0b;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+    color: #78350f;
+  }
+  .explain-box {
+    background: #eff6ff;
+    border-left: 5px solid #0ea5e9;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+    color: #0c4a6e;
+  }
+  .sample-box {
+    background: #f0fdf4;
+    border: 2px solid #86efac;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .manual-grade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* Scoreboard */
+  .score-hero {
+    background: linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 26px rgba(14, 165, 233, 0.25);
+  }
+  .score-big {
+    font-size: clamp(38px, 6vw, 56px);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+  .score-skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .skill-tile {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .skill-tile .val { font-size: 24px; font-weight: 900; }
+  .skill-tile .lbl { font-size: 14px; font-weight: 700; opacity: 0.95; }
+
+  .error-banner {
+    background: var(--bad-soft);
+    border: 2px solid #fca5a5;
+    color: #7f1d1d;
+    padding: 16px;
+    border-radius: 16px;
+    margin-top: 12px;
+  }
+
+  .section-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app-shell" id="app">
+  <div class="panel">Đang tải dữ liệu đề thi...</div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_PREFIX = "g3_hk1_exam_v1_";
+  const COLOUR_HEX = {
+    red: "#ef4444",
+    blue: "#2563eb",
+    green: "#22c55e",
+    yellow: "#facc15",
+    orange: "#f97316",
+    brown: "#92400e",
+    black: "#1e293b",
+    white: "#ffffff"
+  };
+
+  const SECTION_META = [
+    { key: "listening", icon: "🎧", label: "Listening", labelVi: "Nghe" },
+    { key: "reading",   icon: "📖", label: "Reading",   labelVi: "Đọc" },
+    { key: "writing",   icon: "✍️", label: "Writing",   labelVi: "Viết" },
+    { key: "speaking",  icon: "🗣️", label: "Speaking",  labelVi: "Nói" }
+  ];
+
+  // Global app state
+  let manifest = [];
+  let currentMode = "practice"; // "exam" | "practice"
+  let currentExam = null;
+  let state = null;
+  let timerHandle = null;
+  let currentSection = "listening";
+  let showHintsMap = {};      // practice mode per-question hint toggle
+  let showSampleMap = {};     // practice mode speaking sample peek
+  let recordingMap = {};      // qId -> { blobUrl, error }
+  let activeRecorder = null;  // { qId, recorder, stream, chunks, sec, timer }
+  let speechState = { key: null, playing: false };
+  let audioEls = {};          // partId or qId -> { el, useFallback, duration, current }
+
+  const appEl = document.getElementById("app");
+
+  /* -------------------------------------------------------------
+     Helpers
+  ------------------------------------------------------------- */
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtPts(n) {
+    return Number(n || 0).toFixed(2).replace(/\.00$/, ",0").replace(/\.50$/, ",5").replace(/\.25$/, ",25").replace(/\.75$/, ",75").replace(".", ",");
+  }
+
+  function fmtScore10(n) {
+    const rounded = Math.round(Number(n || 0) * 100) / 100;
+    return rounded.toFixed(2).replace(/0$/, "").replace(".", ",");
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function normalizeText(str) {
+    return String(str ?? "")
+      .replace(/[’‘]/g, "'")
+      .toLowerCase()
+      .trim()
+      .replace(/[.!?]+$/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function storageKey(examId, mode) {
+    return `${STORAGE_PREFIX}${examId}_${mode}`;
+  }
+
+  function loadSavedState(examId, mode) {
+    try {
+      const raw = localStorage.getItem(storageKey(examId, mode));
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveState() {
+    if (!currentExam || !state) return;
+    try {
+      localStorage.setItem(storageKey(currentExam.id, state.mode), JSON.stringify(state));
+    } catch {
+      // ignore quota errors
+    }
+  }
+
+  function getAllQuestions(exam) {
+    const list = [];
+    for (const s of SECTION_META) {
+      const sec = exam.sections[s.key];
+      if (!sec) continue;
+      for (const p of sec.parts) {
+        for (const q of p.questions) {
+          list.push({ section: s.key, part: p, question: q });
+        }
+      }
+    }
+    return list;
+  }
+
+  /* -------------------------------------------------------------
+     Inline SVG Illustration Registry
+  ------------------------------------------------------------- */
+  function wrapSvg(inner, bg = "#ffffff") {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" width="160" height="116" role="img" aria-label="Minh họa">
+      <rect x="2" y="2" width="176" height="126" rx="14" fill="${bg}" stroke="#dbeafe" stroke-width="3"/>
+      ${inner}
+    </svg>`;
+  }
+
+  function drawSingleSchoolThing(name, colorName, cx, cy, scale = 1) {
+    const c = COLOUR_HEX[colorName] || "#3b82f6";
+    const stroke = colorName === "white" ? "#475569" : "#1e293b";
+    let body = "";
+    switch (name) {
+      case "ruler":
+        body = `<rect x="-52" y="-12" width="104" height="24" rx="4" fill="${c}" stroke="${stroke}" stroke-width="3"/>` +
+          [-40,-28,-16,-4,8,20,32,44].map((x, i) => `<line x1="${x}" y1="-12" x2="${x}" y2="${i%2===0?0:-4}" stroke="${colorName==='black'?'#fff':'#1e293b'}" stroke-width="2.5"/>`).join("");
+        break;
+      case "pencil":
+        body = `<rect x="-42" y="-9" width="70" height="18" rx="3" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+          <polygon points="28,-9 52,0 28,9" fill="#fde68a" stroke="${stroke}" stroke-width="3"/>
+          <polygon points="44,-3 52,0 44,3" fill="#1e293b"/>
+          <rect x="-50" y="-9" width="10" height="18" rx="3" fill="#fca5a5" stroke="${stroke}" stroke-width="2.5"/>`;
+        break;
+      case "pen":
+        body = `<rect x="-44" y="-7" width="74" height="14" rx="5" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+          <rect x="-38" y="-11" width="24" height="4" rx="2" fill="${c}" stroke="${stroke}" stroke-width="2"/>
+          <polygon points="30,-6 48,0 30,6" fill="#cbd5e1" stroke="${stroke}" stroke-width="2.5"/>`;
+        break;
+      case "book":
+        body = `<rect x="-32" y="-38" width="64" height="76" rx="6" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+          <rect x="-32" y="-38" width="12" height="76" rx="3" fill="rgba(0,0,0,0.16)" stroke="${stroke}" stroke-width="2"/>
+          <rect x="-12" y="-22" width="34" height="16" rx="3" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
+          <line x1="-12" y1="8" x2="22" y2="8" stroke="${colorName==='black'?'#94a3b8':'rgba(255,255,255,0.75)'}" stroke-width="3"/>`;
+        break;
+      case "notebook":
+        body = `<rect x="-30" y="-36" width="60" height="72" rx="6" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+          ${[-26,-13,0,13,26].map(y => `<circle cx="-30" cy="${y}" r="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>`).join("")}
+          <line x1="-16" y1="-16" x2="20" y2="-16" stroke="${colorName==='white'?'#94a3b8':'rgba(255,255,255,0.7)'}" stroke-width="3"/>
+          <line x1="-16" y1="-2" x2="20" y2="-2" stroke="${colorName==='white'?'#94a3b8':'rgba(255,255,255,0.7)'}" stroke-width="3"/>
+          <line x1="-16" y1="12" x2="12" y2="12" stroke="${colorName==='white'?'#94a3b8':'rgba(255,255,255,0.7)'}" stroke-width="3"/>`;
+        break;
+      case "eraser":
+        body = `<rect x="-36" y="-18" width="72" height="36" rx="7" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+          <rect x="6" y="-18" width="30" height="36" rx="6" fill="#93c5fd" stroke="${stroke}" stroke-width="3"/>`;
+        break;
+      case "pencil_case":
+        body = `<rect x="-46" y="-22" width="92" height="44" rx="14" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+          <line x1="-38" y1="0" x2="38" y2="0" stroke="${colorName==='black'?'#cbd5e1':'#1e293b'}" stroke-width="3" stroke-dasharray="6,4"/>
+          <rect x="28" y="-5" width="12" height="10" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="2"/>`;
+        break;
+      case "school_bag":
+        body = `<path d="M-16,-34 C-16,-48 16,-48 16,-34" fill="none" stroke="${stroke}" stroke-width="6"/>
+          <rect x="-34" y="-32" width="68" height="72" rx="16" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+          <rect x="-24" y="4" width="48" height="26" rx="8" fill="rgba(255,255,255,0.22)" stroke="${stroke}" stroke-width="2.5"/>
+          <rect x="-26" y="-24" width="52" height="20" rx="7" fill="rgba(0,0,0,0.12)" stroke="${stroke}" stroke-width="2.5"/>
+          <circle cx="0" cy="-14" r="4.5" fill="#facc15" stroke="#1e293b" stroke-width="2"/>`;
+        break;
+      default:
+        body = `<circle cx="0" cy="0" r="24" fill="${c}" stroke="${stroke}" stroke-width="3"/>`;
+    }
+    return `<g transform="translate(${cx},${cy}) scale(${scale})">${body}</g>`;
+  }
+
+  function renderIllustration(spec) {
+    if (!spec) return "";
+    if (spec.svg) return spec.svg;
+
+    if (spec.type === "combo" && Array.isArray(spec.items)) {
+      return `<div class="combo-wrap">${spec.items.map(it => `<div class="svg-frame">${renderIllustration(it)}</div>`).join("")}</div>`;
+    }
+
+    if (spec.type === "cake") {
+      const n = Number(spec.count || 7);
+      const candles = [];
+      const spacing = Math.min(13, 108 / Math.max(n, 1));
+      const startX = 90 - ((n - 1) * spacing) / 2;
+      for (let i = 0; i < n; i++) {
+        const x = startX + i * spacing;
+        candles.push(`<rect x="${x-2.5}" y="34" width="5" height="22" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1"/>
+          <ellipse cx="${x}" cy="29" rx="3" ry="5" fill="#facc15"/>`);
+      }
+      return wrapSvg(`
+        ${candles.join("")}
+        <rect x="34" y="54" width="112" height="54" rx="14" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+        <path d="M34,70 Q50,82 66,70 T98,70 T130,70 L146,70 L146,56 Q146,54 134,54 L46,54 Q34,54 34,56 Z" fill="#f9a8d4"/>
+        <circle cx="90" cy="88" r="16" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
+        <text x="90" y="95" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">${n}</text>
+      `, "#fff7ed");
+    }
+
+    if (spec.type === "colour") {
+      const c = COLOUR_HEX[spec.color] || "#f97316";
+      const stroke = spec.color === "white" ? "#475569" : "#1e293b";
+      return wrapSvg(`
+        <path d="M52,72 C34,52 54,28 84,36 C106,18 142,36 132,64 C150,84 128,110 98,100 C74,116 40,98 52,72 Z" fill="${c}" stroke="${stroke}" stroke-width="4"/>
+        <circle cx="136" cy="36" r="7" fill="${c}" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="42" cy="94" r="6" fill="${c}" stroke="${stroke}" stroke-width="2.5"/>
+      `, "#f8fafc");
+    }
+
+    if (spec.type === "school_thing") {
+      const cnt = Number(spec.count || 1);
+      if (cnt === 1) {
+        return wrapSvg(drawSingleSchoolThing(spec.name, spec.color, 90, 68, 1.05));
+      } else if (cnt === 2) {
+        return wrapSvg(
+          drawSingleSchoolThing(spec.name, spec.color, 54, 68, 0.8) +
+          drawSingleSchoolThing(spec.name, spec.color, 126, 68, 0.8)
+        );
+      }
+      return wrapSvg(
+        drawSingleSchoolThing(spec.name, spec.color, 44, 68, 0.65) +
+        drawSingleSchoolThing(spec.name, spec.color, 90, 68, 0.65) +
+        drawSingleSchoolThing(spec.name, spec.color, 136, 68, 0.65)
+      );
+    }
+
+    if (spec.type === "body") {
+      const map = {
+        eye: `<ellipse cx="90" cy="65" rx="50" ry="28" fill="#fff" stroke="#1e293b" stroke-width="4"/>
+          <circle cx="90" cy="65" r="19" fill="#0ea5e9" stroke="#1e293b" stroke-width="3"/>
+          <circle cx="90" cy="65" r="9" fill="#0f172a"/><circle cx="97" cy="58" r="4" fill="#fff"/>`,
+        ear: `<path d="M98,28 C66,24 58,64 76,84 C84,94 84,106 102,104 C118,102 122,82 114,68 C108,58 118,32 98,28 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="4"/>
+          <path d="M96,46 C82,46 80,68 92,76 C98,80 96,90 104,88" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>`,
+        nose: `<path d="M88,28 C82,56 70,74 70,84 C70,98 110,98 110,84 C110,74 100,56 94,28" fill="#fed7aa" stroke="#9a3412" stroke-width="4" stroke-linejoin="round"/>
+          <ellipse cx="81" cy="86" rx="5" ry="3.5" fill="#7c2d12"/><ellipse cx="99" cy="86" rx="5" ry="3.5" fill="#7c2d12"/>`,
+        mouth: `<path d="M40,62 Q90,104 140,62 Q90,42 40,62 Z" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
+          <path d="M48,63 Q90,74 132,63" fill="none" stroke="#fff" stroke-width="7"/>`,
+        open_mouth: `<ellipse cx="90" cy="70" rx="36" ry="26" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
+          <rect x="64" y="49" width="52" height="10" rx="4" fill="#fff"/>
+          <ellipse cx="90" cy="84" rx="18" ry="8" fill="#fca5a5"/>
+          <text x="142" y="42" font-size="24">😮</text>`,
+        hand: `<text x="90" y="88" text-anchor="middle" font-size="72">✋</text>`,
+        touch_nose: `<circle cx="90" cy="64" r="40" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <circle cx="75" cy="54" r="4.5" fill="#1e293b"/><circle cx="105" cy="54" r="4.5" fill="#1e293b"/>
+          <circle cx="90" cy="67" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+          <path d="M74,84 Q90,94 106,84" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="116" y="88" font-size="34">👈</text>`,
+        touch_face: `<circle cx="90" cy="64" r="40" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <circle cx="75" cy="54" r="4.5" fill="#1e293b"/><circle cx="105" cy="54" r="4.5" fill="#1e293b"/>
+          <path d="M74,80 Q90,90 106,80" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="42" y="82" text-anchor="middle" font-size="32">🤚</text>
+          <text x="138" y="82" text-anchor="middle" font-size="32">✋</text>`,
+        touch_hair: `<circle cx="90" cy="70" r="36" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <path d="M54,66 C54,28 126,28 126,66 C114,50 66,50 54,66 Z" fill="#451a03"/>
+          <circle cx="77" cy="68" r="4" fill="#1e293b"/><circle cx="103" cy="68" r="4" fill="#1e293b"/>
+          <path d="M78,86 Q90,94 102,86" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+          <text x="90" y="36" text-anchor="middle" font-size="28">👇</text>`,
+        touch_ears: `<circle cx="90" cy="66" r="36" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <circle cx="52" cy="68" r="10" fill="#fed7aa" stroke="#b45309" stroke-width="2.5"/>
+          <circle cx="128" cy="68" r="10" fill="#fed7aa" stroke="#b45309" stroke-width="2.5"/>
+          <circle cx="76" cy="58" r="4" fill="#1e293b"/><circle cx="104" cy="58" r="4" fill="#1e293b"/>
+          <path d="M78,80 Q90,88 102,80" fill="none" stroke="#9a3412" stroke-width="3"/>
+          <text x="34" y="76" text-anchor="middle" font-size="26">👉</text>
+          <text x="146" y="76" text-anchor="middle" font-size="26">👈</text>`
+      };
+      return wrapSvg(map[spec.name] || `<text x="90" y="84" text-anchor="middle" font-size="60">🙂</text>`, "#fffbeb");
+    }
+
+    if (spec.type === "hobby") {
+      const emoji = {
+        cooking: "👩‍🍳🍳",
+        dancing: "💃🎵",
+        drawing: "✏️📄",
+        painting: "🎨🖌️",
+        running: "🏃💨",
+        singing: "🎤🎶",
+        swimming: "🏊🌊",
+        walking: "🚶🌳"
+      };
+      return wrapSvg(`<text x="90" y="80" text-anchor="middle" font-size="48">${emoji[spec.name] || "⭐"}</text>`, "#f0f9ff");
+    }
+
+    if (spec.type === "room") {
+      const scenes = {
+        library: `<rect x="28" y="24" width="124" height="84" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+          <line x1="28" y1="52" x2="152" y2="52" stroke="#92400e" stroke-width="4"/>
+          <line x1="28" y1="80" x2="152" y2="80" stroke="#92400e" stroke-width="4"/>
+          ${[38,52,66,80,96,112,126].map((x,i)=>`<rect x="${x}" y="30" width="10" height="22" fill="${['#ef4444','#3b82f6','#22c55e','#f59e0b'][i%4]}"/>`).join("")}
+          ${[40,56,72,88,104,120].map((x,i)=>`<rect x="${x}" y="58" width="12" height="22" fill="${['#22c55e','#ef4444','#0ea5e9','#92400e'][i%4]}"/>`).join("")}
+          <text x="90" y="102" text-anchor="middle" font-size="22">📚</text>`,
+        art_room: `<rect x="30" y="22" width="120" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+          <text x="64" y="80" text-anchor="middle" font-size="46">🎨</text>
+          <text x="118" y="78" text-anchor="middle" font-size="42">🖼️</text>`,
+        music_room: `<rect x="30" y="22" width="120" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+          <text x="68" y="82" text-anchor="middle" font-size="46">🎹</text>
+          <text x="120" y="64" text-anchor="middle" font-size="36">🎵</text>`,
+        computer_room: `<rect x="26" y="24" width="128" height="84" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <text x="62" y="78" text-anchor="middle" font-size="44">💻</text>
+          <text x="120" y="78" text-anchor="middle" font-size="44">🖥️</text>`,
+        gym: `<rect x="26" y="24" width="128" height="84" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+          <text x="64" y="80" text-anchor="middle" font-size="44">🏀</text>
+          <text x="118" y="80" text-anchor="middle" font-size="42">🤸</text>`,
+        classroom: `<rect x="28" y="22" width="124" height="54" rx="6" fill="#15803d" stroke="#78350f" stroke-width="5"/>
+          <text x="90" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">A B C</text>
+          <rect x="46" y="86" width="88" height="18" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>`,
+        playground: `<rect x="18" y="86" width="144" height="24" rx="8" fill="#86efac"/>
+          <text x="64" y="80" text-anchor="middle" font-size="46">🛝</text>
+          <text x="120" y="78" text-anchor="middle" font-size="38">🌳</text>`,
+        school: `<rect x="18" y="92" width="144" height="18" rx="6" fill="#86efac"/>
+          <text x="90" y="86" text-anchor="middle" font-size="68">🏫</text>`
+      };
+      return wrapSvg(scenes[spec.name] || `<text x="90" y="82" text-anchor="middle" font-size="56">🏫</text>`);
+    }
+
+    if (spec.type === "action") {
+      const scenes = {
+        stand_up: `<text x="72" y="88" text-anchor="middle" font-size="54">🧍</text>
+          <path d="M126,90 L126,38 M126,38 L112,54 M126,38 L140,54" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        sit_down: `<text x="72" y="88" text-anchor="middle" font-size="54">🪑</text>
+          <path d="M126,38 L126,90 M126,90 L112,74 M126,90 L140,74" fill="none" stroke="#0284c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        open_book: `<text x="90" y="84" text-anchor="middle" font-size="64">📖</text>
+          <path d="M34,34 L18,22 M146,34 L162,22" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>`,
+        close_book: `<text x="90" y="84" text-anchor="middle" font-size="64">📕</text>`,
+        come_in: `<rect x="36" y="22" width="52" height="88" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="4"/>
+          <circle cx="76" cy="68" r="4" fill="#78350f"/>
+          <path d="M148,66 L98,66 M98,66 L114,50 M98,66 L114,82" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        go_out: `<rect x="92" y="22" width="52" height="88" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="4"/>
+          <path d="M32,66 L82,66 M82,66 L66,50 M82,66 L66,82" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        speak_english: `<text x="58" y="86" text-anchor="middle" font-size="48">🗣️</text>
+          <rect x="94" y="26" width="66" height="40" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <text x="127" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#0369a1">ABC</text>`
+      };
+      return wrapSvg(scenes[spec.name] || `<text x="90" y="84" text-anchor="middle" font-size="56">✨</text>`, "#f8fafc");
+    }
+
+    if (spec.type === "break_time") {
+      const emoji = {
+        football: "⚽",
+        badminton: "🏸",
+        basketball: "🏀",
+        chess: "♟️",
+        table_tennis: "🏓",
+        volleyball: "🏐",
+        word_puzzles: "🔤",
+        chat: "💬"
+      };
+      if (spec.name === "word_puzzles") {
+        return wrapSvg(`
+          <rect x="44" y="20" width="92" height="90" rx="8" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+          ${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${50+c*27}" y="${26+r*27}" width="24" height="24" rx="3" fill="${(r+c)%2===0?'#e0f2fe':'#fef3c7'}" stroke="#94a3b8" stroke-width="1.5"/>`).join("")).join("")}
+          <text x="62" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">C</text>
+          <text x="89" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">A</text>
+          <text x="116" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">T</text>
+          <text x="89" y="71" text-anchor="middle" font-size="15" font-weight="900" fill="#b45309">R</text>
+          <text x="89" y="98" text-anchor="middle" font-size="15" font-weight="900" fill="#b45309">T</text>
+        `, "#f0f9ff");
+      }
+      if (spec.name === "chat") {
+        return wrapSvg(`<text x="60" y="84" text-anchor="middle" font-size="44">🧒</text>
+          <text x="122" y="84" text-anchor="middle" font-size="44">👧</text>
+          <text x="90" y="48" text-anchor="middle" font-size="32">💬</text>`, "#fefce8");
+      }
+      return wrapSvg(`<text x="90" y="88" text-anchor="middle" font-size="68">${emoji[spec.name] || "🎯"}</text>`, "#f0fdf4");
+    }
+
+    if (spec.type === "character") {
+      const map = {
+        teacher_ms_hoa: `<text x="90" y="86" text-anchor="middle" font-size="64">👩‍🏫</text>`,
+        teacher_mr_long: `<text x="90" y="86" text-anchor="middle" font-size="64">👨‍🏫</text>`,
+        boy_wave: `<text x="90" y="86" text-anchor="middle" font-size="64">👦</text>`,
+        girl_wave: `<text x="90" y="86" text-anchor="middle" font-size="64">👧</text>`,
+        friends_greet: `<text x="66" y="84" text-anchor="middle" font-size="48">👦</text><text x="116" y="84" text-anchor="middle" font-size="48">👧</text>`
+      };
+      return wrapSvg(map[spec.name] || `<text x="90" y="86" text-anchor="middle" font-size="60">🙂</text>`, "#f0f9ff");
+    }
+
+    return wrapSvg(`<text x="90" y="80" text-anchor="middle" font-size="48">🖼️</text>`);
+  }
+
+  /* -------------------------------------------------------------
+     Audio + Web Speech API Fallback
+  ------------------------------------------------------------- */
+  function stopSpeech() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    speechState = { key: null, playing: false };
+  }
+
+  function pickEnglishVoice(role) {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    if (!voices.length) return null;
+    const femaleHints = ["zira", "samantha", "aria", "jenny", "sonia", "libby", "female", "google uk english female", "google us english"];
+    const maleHints = ["david", "guy", "ryan", "george", "daniel", "male", "google uk english male"];
+    const findBy = (hints) => voices.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+    if (role === "boy" || role === "male") return findBy(maleHints) || voices[1 % voices.length] || voices[0];
+    if (role === "girl" || role === "female") return findBy(femaleHints) || voices[0];
+    return voices[0];
+  }
+
+  function speakLines(key, lines, onDone) {
+    stopSpeech();
+    if (!("speechSynthesis" in window)) {
+      alert("Trình duyệt không hỗ trợ đọc giọng nói tự động. Hãy chạy generate_audio.py để tạo file .mp3.");
+      if (onDone) onDone();
+      return;
+    }
+    speechState = { key, playing: true };
+    let idx = 0;
+
+    function next() {
+      if (!speechState.playing || speechState.key !== key) return;
+      if (idx >= lines.length) {
+        speechState = { key: null, playing: false };
+        if (onDone) onDone();
+        return;
+      }
+      const item = lines[idx++];
+      const u = new SpeechSynthesisUtterance(item.text);
+      u.lang = "en-US";
+      u.rate = 0.82;
+      const v = pickEnglishVoice(item.voice || "narrator");
+      if (v) u.voice = v;
+      u.onend = () => { setTimeout(next, 450); };
+      u.onerror = () => { next(); };
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+
+  function stopAllAudio() {
+    stopSpeech();
+    Object.values(audioEls).forEach(rec => {
+      if (rec && rec.el) {
+        rec.el.pause();
+      }
+    });
+  }
+
+  function ensureAudioEntry(key, src) {
+    if (!audioEls[key]) {
+      const el = new Audio();
+      el.preload = "metadata";
+      el.src = src;
+      audioEls[key] = { el, useFallback: false, ready: false };
+      el.addEventListener("canplay", () => {
+        audioEls[key].ready = true;
+        updateAudioStatusUI(key);
+      });
+      el.addEventListener("error", () => {
+        audioEls[key].useFallback = true;
+        updateAudioStatusUI(key);
+      });
+      el.addEventListener("timeupdate", () => {
+        const bar = document.getElementById(`seek-${key}`);
+        if (bar && el.duration) bar.value = String((el.currentTime / el.duration) * 100);
+        const tm = document.getElementById(`atime-${key}`);
+        if (tm) tm.textContent = `${fmtTime(el.currentTime)} / ${fmtTime(el.duration || 0)}`;
+      });
+      el.addEventListener("ended", () => {
+        updateAudioStatusUI(key);
+      });
+    }
+    return audioEls[key];
+  }
+
+  function updateAudioStatusUI(key) {
+    const st = document.getElementById(`astatus-${key}`);
+    const btn = document.getElementById(`aplay-${key}`);
+    const rec = audioEls[key];
+    const plays = (state && state.audioPlays && state.audioPlays[key]) || 0;
+    const isExam = state && state.mode === "exam" && !state.submitted;
+    const maxed = isExam && plays >= 2;
+    if (st && rec) {
+      const srcLabel = rec.useFallback ? "🔊 Chế độ giọng đọc trình duyệt (chưa có file .mp3)" : "🎵 File âm thanh MP3";
+      const playLabel = isExam ? ` · Đã nghe: ${plays}/2 lần` : ` · Đã nghe: ${plays} lần`;
+      st.textContent = srcLabel + playLabel;
+    }
+    if (btn) {
+      btn.disabled = maxed;
+      btn.textContent = maxed ? "⛔ Đã hết 2 lần nghe" : "▶ Phát audio";
+    }
+  }
+
+  window.__playPartAudio = function(partId, src) {
+    const part = currentExam.sections.listening.parts.find(p => p.partId === partId);
+    if (!part) return;
+    const plays = (state.audioPlays[partId] || 0);
+    if (state.mode === "exam" && !state.submitted && plays >= 2) return;
+
+    stopAllAudio();
+    state.audioPlays[partId] = plays + 1;
+    saveState();
+
+    const rec = ensureAudioEntry(partId, src);
+    updateAudioStatusUI(partId);
+
+    if (rec.useFallback) {
+      speakLines(partId, part.transcript || [], () => updateAudioStatusUI(partId));
+      return;
+    }
+
+    rec.el.currentTime = 0;
+    rec.el.play().catch(() => {
+      rec.useFallback = true;
+      updateAudioStatusUI(partId);
+      speakLines(partId, part.transcript || [], () => updateAudioStatusUI(partId));
+    });
+  };
+
+  window.__stopPartAudio = function(partId) {
+    stopSpeech();
+    const rec = audioEls[partId];
+    if (rec && rec.el) rec.el.pause();
+    updateAudioStatusUI(partId);
+  };
+
+  window.__seekPartAudio = function(partId, delta) {
+    if (state.mode === "exam" && !state.submitted) return;
+    const rec = audioEls[partId];
+    if (!rec || rec.useFallback || !rec.el.duration) return;
+    rec.el.currentTime = Math.max(0, Math.min(rec.el.duration, rec.el.currentTime + delta));
+  };
+
+  window.__scrubPartAudio = function(partId, pct) {
+    if (state.mode === "exam" && !state.submitted) return;
+    const rec = audioEls[partId];
+    if (!rec || rec.useFallback || !rec.el.duration) return;
+    rec.el.currentTime = (Number(pct) / 100) * rec.el.duration;
+  };
+
+  window.__playSpeakingPrompt = function(qId, src, text) {
+    stopAllAudio();
+    const rec = ensureAudioEntry(qId, src);
+    if (rec.useFallback) {
+      speakLines(qId, [{ speaker: "Narrator", voice: "female", text }]);
+      return;
+    }
+    rec.el.currentTime = 0;
+    rec.el.play().catch(() => {
+      rec.useFallback = true;
+      speakLines(qId, [{ speaker: "Narrator", voice: "female", text }]);
+    });
+  };
+
+  /* -------------------------------------------------------------
+     Speaking Recording (MediaRecorder)
+  ------------------------------------------------------------- */
+  window.__toggleRecord = async function(qId) {
+    if (activeRecorder && activeRecorder.qId === qId) {
+      activeRecorder.recorder.stop();
+      return;
+    }
+    if (activeRecorder) {
+      activeRecorder.recorder.stop();
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      recordingMap[qId] = { blobUrl: null, error: "Trình duyệt hoặc kết nối không hỗ trợ ghi âm (MediaRecorder)." };
+      renderCurrentView();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks = [];
+      const recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        clearInterval(activeRecorder?.timer);
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        if (recordingMap[qId]?.blobUrl) URL.revokeObjectURL(recordingMap[qId].blobUrl);
+        recordingMap[qId] = { blobUrl: URL.createObjectURL(blob), error: null };
+        activeRecorder = null;
+        renderCurrentView();
+      };
+      activeRecorder = {
+        qId,
+        recorder,
+        stream,
+        chunks,
+        sec: 0,
+        timer: setInterval(() => {
+          if (!activeRecorder) return;
+          activeRecorder.sec++;
+          const lbl = document.getElementById(`rectime-${qId}`);
+          if (lbl) lbl.textContent = fmtTime(activeRecorder.sec);
+        }, 1000)
+      };
+      recorder.start();
+      renderCurrentView();
+    } catch {
+      recordingMap[qId] = { blobUrl: null, error: "Không thể truy cập micro. Hãy cấp quyền micro cho trình duyệt hoặc luyện nói trực tiếp." };
+      renderCurrentView();
+    }
+  };
+
+  /* -------------------------------------------------------------
+     Timer
+  ------------------------------------------------------------- */
+  function startTimer() {
+    clearInterval(timerHandle);
+    if (!state || state.submitted) return;
+    timerHandle = setInterval(() => {
+      if (!state || state.submitted) {
+        clearInterval(timerHandle);
+        return;
+      }
+      if (state.mode === "exam") {
+        state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+        updateTimerUI();
+        if (state.remainingSeconds % 5 === 0) saveState();
+        if (state.remainingSeconds === 0) {
+          clearInterval(timerHandle);
+          saveState();
+          if (confirm("Đã hết 35 phút làm bài! Bấm OK để nộp bài ngay.")) {
+            window.__submitExam(true);
+          }
+        }
+      } else {
+        state.elapsedSeconds = (state.elapsedSeconds || 0) + 1;
+        updateTimerUI();
+        if (state.elapsedSeconds % 10 === 0) saveState();
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const el = document.getElementById("timer-box");
+    if (!el || !state) return;
+    if (state.mode === "exam") {
+      el.textContent = fmtTime(state.remainingSeconds);
+      el.classList.toggle("warning", state.remainingSeconds <= 300 && !state.submitted);
+    } else {
+      el.textContent = fmtTime(state.elapsedSeconds || 0);
+      el.classList.remove("warning");
+    }
+  }
+
+  /* -------------------------------------------------------------
+     Grading Engine
+  ------------------------------------------------------------- */
+  function isWritingAutoCorrect(q, userVal) {
+    const norm = normalizeText(userVal);
+    if (!norm) return false;
+    return (q.acceptedAnswers || []).some(ans => normalizeText(ans) === norm);
+  }
+
+  function gradeQuestion(sectionKey, q) {
+    const val = state.answers[q.id];
+    if (sectionKey === "listening" || sectionKey === "reading") {
+      const hasAns = val !== undefined && val !== null && String(val).trim() !== "";
+      const ok = hasAns && normalizeText(val) === normalizeText(q.answer);
+      return { status: ok ? "correct" : "wrong", earned: ok ? q.points : 0, max: q.points, auto: true };
+    }
+    if (sectionKey === "writing") {
+      const manual = state.writingOverrides[q.id];
+      if (manual === true) return { status: "correct", earned: q.points, max: q.points, auto: false };
+      if (manual === false) return { status: "wrong", earned: 0, max: q.points, auto: false };
+      const autoOk = isWritingAutoCorrect(q, val);
+      if (autoOk) return { status: "correct", earned: q.points, max: q.points, auto: true };
+      if (q.isOpenEnded && String(val || "").trim().length > 0) {
+        return { status: "pending", earned: 0, max: q.points, auto: false };
+      }
+      return { status: "wrong", earned: 0, max: q.points, auto: true };
+    }
+    if (sectionKey === "speaking") {
+      const g = state.speakingGrades[q.id];
+      if (g === true) return { status: "correct", earned: q.points, max: q.points, auto: false };
+      if (g === false) return { status: "wrong", earned: 0, max: q.points, auto: false };
+      return { status: "pending", earned: 0, max: q.points, auto: false };
+    }
+    return { status: "pending", earned: 0, max: q.points, auto: false };
+  }
+
+  function computeTotals() {
+    const totals = {
+      listening: { earned: 0, max: 0 },
+      reading: { earned: 0, max: 0 },
+      writing: { earned: 0, max: 0 },
+      speaking: { earned: 0, max: 0 },
+      totalEarned: 0,
+      totalMax: 0,
+      answered: 0,
+      pendingCount: 0
+    };
+    for (const item of getAllQuestions(currentExam)) {
+      const { section, question } = item;
+      const g = gradeQuestion(section, question);
+      totals[section].earned += g.earned;
+      totals[section].max += g.max;
+      totals.totalEarned += g.earned;
+      totals.totalMax += g.max;
+      if (g.status === "pending") totals.pendingCount++;
+
+      const ans = state.answers[question.id];
+      const spDone = section === "speaking" && (state.speakingGrades[question.id] === true || state.speakingGrades[question.id] === false);
+      if ((ans !== undefined && ans !== null && String(ans).trim() !== "") || spDone) {
+        totals.answered++;
+      }
+    }
+    return totals;
+  }
+
+  function isQuestionAnswered(sectionKey, q) {
+    if (sectionKey === "speaking") {
+      return state.speakingGrades[q.id] === true || state.speakingGrades[q.id] === false || !!recordingMap[q.id]?.blobUrl;
+    }
+    const val = state.answers[q.id];
+    return val !== undefined && val !== null && String(val).trim() !== "";
+  }
+
+  /* -------------------------------------------------------------
+     Actions exposed to inline HTML handlers
+  ------------------------------------------------------------- */
+  window.__setMode = function(mode) {
+    currentMode = mode;
+    renderHome();
+  };
+
+  window.__goHome = function() {
+    stopAllAudio();
+    clearInterval(timerHandle);
+    currentExam = null;
+    state = null;
+    renderHome();
+  };
+
+  window.__startExam = async function(examId, forceReset = false) {
+    const meta = manifest.find(e => e.id === examId);
+    if (!meta) return;
+    try {
+      const res = await fetch(meta.file);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      currentExam = await res.json();
+    } catch (err) {
+      appEl.innerHTML = `<div class="panel error-banner">
+        <strong>Không tải được file đề (${escapeHtml(meta.file)}).</strong>
+        <p>${escapeHtml(err.message)}. Hãy mở web qua server nội bộ (<code>python -m http.server 8000</code>) hoặc GitHub Pages.</p>
+        <button class="btn btn-soft" onclick="__goHome()">← Quay lại</button>
+      </div>`;
+      return;
+    }
+
+    const saved = !forceReset ? loadSavedState(examId, currentMode) : null;
+    if (saved) {
+      state = saved;
+    } else {
+      state = {
+        examId,
+        mode: currentMode,
+        answers: {},
+        flags: {},
+        audioPlays: {},
+        speakingGrades: {},
+        writingOverrides: {},
+        remainingSeconds: (currentExam.durationMinutes || 35) * 60,
+        elapsedSeconds: 0,
+        submitted: false
+      };
+      saveState();
+    }
+    audioEls = {};
+    showHintsMap = {};
+    showSampleMap = {};
+    currentSection = "listening";
+    startTimer();
+    renderCurrentView();
+  };
+
+  window.__switchSection = function(secKey) {
+    currentSection = secKey;
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.__jumpTo = function(secKey, qId) {
+    currentSection = secKey;
+    renderCurrentView();
+    setTimeout(() => {
+      const el = document.getElementById(`card-${qId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 30);
+  };
+
+  window.__setAnswer = function(qId, value) {
+    if (state.submitted) return;
+    state.answers[qId] = value;
+    saveState();
+    renderCurrentView();
+  };
+
+  window.__setTextAnswer = function(qId, value) {
+    if (state.submitted) return;
+    state.answers[qId] = value;
+    saveState();
+    updateTopProgress();
+  };
+
+  window.__appendWordChip = function(qId, word) {
+    if (state.submitted) return;
+    const cur = String(state.answers[qId] || "").trim();
+    const next = cur ? `${cur} ${word}` : word;
+    state.answers[qId] = next;
+    saveState();
+    renderCurrentView();
+  };
+
+  window.__clearTextAnswer = function(qId) {
+    if (state.submitted) return;
+    state.answers[qId] = "";
+    saveState();
+    renderCurrentView();
+  };
+
+  window.__undoWord = function(qId) {
+    if (state.submitted) return;
+    const parts = String(state.answers[qId] || "").trim().split(/\s+/).filter(Boolean);
+    parts.pop();
+    state.answers[qId] = parts.join(" ");
+    saveState();
+    renderCurrentView();
+  };
+
+  window.__toggleFlag = function(qId) {
+    state.flags[qId] = !state.flags[qId];
+    saveState();
+    renderCurrentView();
+  };
+
+  window.__toggleHint = function(qId) {
+    showHintsMap[qId] = !showHintsMap[qId];
+    renderCurrentView();
+  };
+
+  window.__toggleSample = function(qId) {
+    showSampleMap[qId] = !showSampleMap[qId];
+    renderCurrentView();
+  };
+
+  window.__gradeSpeaking = function(qId, passed) {
+    state.speakingGrades[qId] = passed;
+    saveState();
+    renderCurrentView();
+  };
+
+  window.__gradeWriting = function(qId, passed) {
+    state.writingOverrides[qId] = passed;
+    saveState();
+    renderCurrentView();
+  };
+
+  window.__submitExam = function(skipConfirm = false) {
+    if (!skipConfirm) {
+      const totals = computeTotals();
+      const missing = (currentExam.totalQuestions || 36) - totals.answered;
+      const msg = missing > 0
+        ? `Con còn ${missing} câu chưa trả lời (hoặc chưa chấm phần Nói). Vẫn nộp bài?`
+        : "Nộp bài và xem điểm ngay?";
+      if (!confirm(msg)) return;
+    }
+    stopAllAudio();
+    clearInterval(timerHandle);
+    state.submitted = true;
+    saveState();
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.__resetCurrentExam = function() {
+    if (!confirm("Xóa bài làm hiện tại để làm lại từ đầu?")) return;
+    stopAllAudio();
+    localStorage.removeItem(storageKey(currentExam.id, state.mode));
+    window.__startExam(currentExam.id, true);
+  };
+
+  function updateTopProgress() {
+    const t = computeTotals();
+    const el = document.getElementById("answered-pill");
+    if (el) el.textContent = `Đã làm: ${t.answered}/${currentExam.totalQuestions}`;
+  }
+
+  /* -------------------------------------------------------------
+     Render Home Screen
+  ------------------------------------------------------------- */
+  function renderHome() {
+    const cardsHtml = manifest.map(item => {
+      const savedExam = loadSavedState(item.id, currentMode);
+      let statusBadge = "";
+      if (savedExam) {
+        statusBadge = savedExam.submitted
+          ? `<span class="pill green">✓ Đã nộp bài</span>`
+          : `<span class="pill amber">⏳ Đang làm dở</span>`;
+      }
+      return `
+        <div class="exam-card">
+          <div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.subtitle)}</p>
+            <div class="meta-pills">
+              <span class="pill blue">⏱ ${item.durationMinutes} phút</span>
+              <span class="pill blue">📝 ${item.totalQuestions} câu</span>
+              <span class="pill blue">🎯 ${fmtPts(item.totalPoints)} điểm</span>
+              ${statusBadge}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" onclick="__startExam('${escapeHtml(item.id)}', false)">
+              ${savedExam ? (savedExam.submitted ? "👀 Xem lại bài" : "▶ Tiếp tục làm") : "🚀 Bắt đầu làm bài"}
+            </button>
+            ${savedExam ? `<button class="btn btn-soft btn-sm" onclick="__startExam('${escapeHtml(item.id)}', true)">↺ Làm lại</button>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    appEl.innerHTML = `
+      <div class="hero">
+        <div class="hero-badge">Tiếng Anh 3 – Global Success (Tập 1 · HK1) · 2026–2027</div>
+        <h1>🎯 Luyện thi Tiếng Anh lớp 3 — Cuối học kì 1</h1>
+        <p>Bộ 3 đề kiểm tra chuẩn ma trận 36 câu · 10,0 điểm · 35 phút (Listening 3,0 · Reading 2,5 · Writing 2,5 · Speaking 2,0).</p>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 6px;font-size:21px;">1. Chọn chế độ làm bài</h2>
+        <div class="mode-grid">
+          <button class="mode-card ${currentMode === "exam" ? "active" : ""}" onclick="__setMode('exam')">
+            <div class="mode-title">🏁 Thi thật</div>
+            <p class="mode-desc">Đếm ngược 35 phút. Nghe tối đa 2 lần/bài, tắt tua audio, ẩn transcript và gợi ý cho tới khi nộp bài.</p>
+          </button>
+          <button class="mode-card ${currentMode === "practice" ? "active" : ""}" onclick="__setMode('practice')">
+            <div class="mode-title">🌱 Luyện tập</div>
+            <p class="mode-desc">Không giới hạn thời gian. Nghe tự do, có nút tua ±5 giây, xem gợi ý tiếng Việt và đáp án mẫu.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 6px;font-size:21px;">2. Chọn đề thi (${manifest.length} đề)</h2>
+        <div class="exam-grid">${cardsHtml}</div>
+      </div>
+    `;
+  }
+
+  /* -------------------------------------------------------------
+     Render Exam Screen
+  ------------------------------------------------------------- */
+  function renderScoreboard(totals) {
+    return `
+      <div class="score-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div style="font-weight:700;opacity:0.92;margin-bottom:4px;">KẾT QUẢ BÀI THI (THANG ĐIỂM 10,0)</div>
+            <div class="score-big">${fmtScore10(totals.totalEarned)} / 10,0 điểm</div>
+            ${totals.pendingCount > 0 ? `<div style="margin-top:6px;background:rgba(255,255,255,0.22);display:inline-block;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;">⚠️ Còn ${totals.pendingCount} câu mở/Nói chờ chấm Đạt hoặc Chưa đạt</div>` : `<div style="margin-top:6px;font-size:15px;font-weight:700;">✅ Tất cả các câu đã được tính điểm!</div>`}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft" onclick="__resetCurrentExam()">↺ Làm lại đề này</button>
+            <button class="btn btn-outline" style="background:#fff;" onclick="__goHome()">🏠 Chọn đề khác</button>
+          </div>
+        </div>
+        <div class="score-skills">
+          ${SECTION_META.map(s => `
+            <div class="skill-tile">
+              <div class="lbl">${s.icon} ${s.label}</div>
+              <div class="val">${fmtScore10(totals[s.key].earned)} / ${fmtScore10(totals[s.key].max)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAudioPlayer(part) {
+    const k = part.partId;
+    const plays = state.audioPlays[k] || 0;
+    const isExam = state.mode === "exam" && !state.submitted;
+    const maxed = isExam && plays >= 2;
+    const rec = ensureAudioEntry(k, part.audio);
+    const srcLabel = rec.useFallback ? "🔊 Chế độ giọng đọc trình duyệt (chưa có file .mp3)" : "🎵 File âm thanh MP3";
+    const playLabel = isExam ? ` · Đã nghe: ${plays}/2 lần` : ` · Đã nghe: ${plays} lần`;
+
+    return `
+      <div class="audio-box">
+        <div class="audio-row">
+          <button id="aplay-${k}" class="btn btn-primary btn-sm" ${maxed ? "disabled" : ""} onclick="__playPartAudio('${k}', '${escapeHtml(part.audio)}')">
+            ${maxed ? "⛔ Đã hết 2 lần nghe" : "▶ Phát audio"}
+          </button>
+          <button class="btn btn-soft btn-sm" onclick="__stopPartAudio('${k}')">⏹ Dừng</button>
+          ${!isExam ? `
+            <button class="btn btn-outline btn-sm" onclick="__seekPartAudio('${k}', -5)">⏪ -5s</button>
+            <button class="btn btn-outline btn-sm" onclick="__seekPartAudio('${k}', 5)">⏩ +5s</button>
+            <input id="seek-${k}" type="range" min="0" max="100" value="0" class="audio-progress" oninput="__scrubPartAudio('${k}', this.value)">
+            <span id="atime-${k}" style="font-size:14px;font-weight:700;color:#0369a1;">00:00 / 00:00</span>
+          ` : `<span style="font-size:14px;color:#0369a1;font-weight:700;">🔒 Chế độ Thi thật: nghe tối đa 2 lần, không tua</span>`}
+        </div>
+        <div id="astatus-${k}" class="audio-status">${srcLabel}${playLabel}</div>
+      </div>
+    `;
+  }
+
+  function renderTranscript(part) {
+    if (!state.submitted || !part.transcript) return "";
+    return `
+      <div class="transcript-box">
+        <div style="font-weight:800;color:#92400e;margin-bottom:6px;">📜 Transcript (đã mở sau khi nộp bài)</div>
+        ${part.transcript.map(line => `
+          <div style="margin-bottom:4px;">
+            <strong style="color:#b45309;">${escapeHtml(line.speaker)}:</strong>
+            <span>${escapeHtml(line.text)}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderQuestionCard(sectionKey, part, q) {
+    const val = state.answers[q.id];
+    const flagged = !!state.flags[q.id];
+    const isSubmitted = !!state.submitted;
+    const g = isSubmitted ? gradeQuestion(sectionKey, q) : null;
+    const cardCls = isSubmitted ? g.status : "";
+    const isPractice = state.mode === "practice";
+    const showHint = (isPractice && showHintsMap[q.id]);
+
+    let bodyHtml = "";
+
+    // Optional illustration
+    if (q.illustration) {
+      bodyHtml += `<div class="svg-frame">${renderIllustration(q.illustration)}</div>`;
+    }
+
+    // Listening / Reading question body
+    if (sectionKey === "listening" || sectionKey === "reading") {
+      if (part.partType === "number") {
+        bodyHtml += `<div class="num-row">
+          ${(q.options || ["1","2","3","4"]).map(num => {
+            let cls = "num-btn";
+            if (isSubmitted) {
+              if (String(num) === String(q.answer)) cls += " is-correct";
+              else if (String(val) === String(num)) cls += " is-wrong";
+            } else if (String(val) === String(num)) {
+              cls += " selected";
+            }
+            return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(num)}')">${escapeHtml(num)}</button>`;
+          }).join("")}
+        </div>`;
+      } else if (part.partType === "match") {
+        bodyHtml += `<div class="opt-list">
+          ${(q.options || []).map(optKey => {
+            const matchObj = (part.matchBank || []).find(b => b.key === optKey);
+            let cls = "opt-btn";
+            if (isSubmitted) {
+              if (String(optKey) === String(q.answer)) cls += " is-correct";
+              else if (String(val) === String(optKey)) cls += " is-wrong";
+            } else if (String(val) === String(optKey)) {
+              cls += " selected";
+            }
+            return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(optKey)}')">
+              <span class="opt-key">${escapeHtml(optKey)}</span>
+              <span>${escapeHtml(matchObj ? matchObj.text : optKey)}</span>
+            </button>`;
+          }).join("")}
+        </div>`;
+      } else if (part.partType === "cloze") {
+        bodyHtml += `<div class="opt-list">
+          ${(q.options || []).map(optWord => {
+            let cls = "opt-btn";
+            if (isSubmitted) {
+              if (normalizeText(optWord) === normalizeText(q.answer)) cls += " is-correct";
+              else if (normalizeText(val) === normalizeText(optWord)) cls += " is-wrong";
+            } else if (normalizeText(val) === normalizeText(optWord)) {
+              cls += " selected";
+            }
+            return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(optWord)}')">
+              <span>${escapeHtml(optWord)}</span>
+            </button>`;
+          }).join("")}
+        </div>`;
+      } else {
+        // mcq or tf
+        const hasPics = (q.options || []).some(o => typeof o === "object" && o.illustration);
+        const gridCls = hasPics ? "opt-grid-pics" : "opt-list";
+        bodyHtml += `<div class="${gridCls}">
+          ${(q.options || []).map(opt => {
+            const key = typeof opt === "object" ? opt.key : opt;
+            const lbl = typeof opt === "object" ? opt.label : opt;
+            const ill = typeof opt === "object" ? opt.illustration : null;
+            let cls = "opt-btn";
+            if (isSubmitted) {
+              if (String(key) === String(q.answer)) cls += " is-correct";
+              else if (String(val) === String(key)) cls += " is-wrong";
+            } else if (String(val) === String(key)) {
+              cls += " selected";
+            }
+            return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(key)}')">
+              <span class="opt-key">${escapeHtml(key)}</span>
+              ${ill ? renderIllustration(ill) : `<span>${escapeHtml(lbl)}</span>`}
+            </button>`;
+          }).join("")}
+        </div>`;
+      }
+    }
+
+    // Writing body
+    if (sectionKey === "writing") {
+      if (q.wordChips && q.wordChips.length) {
+        const curTokens = String(val || "").trim().split(/\s+/).filter(Boolean);
+        bodyHtml += `<div class="chips-wrap">
+          ${q.wordChips.map(chip => {
+            const used = curTokens.includes(chip);
+            return `<button class="word-chip ${used ? "used" : ""}" ${isSubmitted ? "disabled" : ""} onclick="__appendWordChip('${q.id}', ${JSON.stringify(chip).replace(/"/g, '&quot;')})">${escapeHtml(chip)}</button>`;
+          }).join("")}
+          ${!isSubmitted ? `
+            <button class="btn btn-soft btn-sm" onclick="__undoWord('${q.id}')">⌫ Xóa từ cuối</button>
+            <button class="btn btn-soft btn-sm" onclick="__clearTextAnswer('${q.id}')">↺ Làm lại</button>
+          ` : ""}
+        </div>`;
+      }
+      if (q.isOpenEnded) {
+        bodyHtml += `<textarea class="text-area" rows="2" ${isSubmitted ? "disabled" : ""} placeholder="${escapeHtml(q.placeholder || 'Nhập câu trả lời của con...')}" oninput="__setTextAnswer('${q.id}', this.value)">${escapeHtml(val || "")}</textarea>`;
+      } else {
+        bodyHtml += `<input type="text" class="text-input" ${isSubmitted ? "disabled" : ""} value="${escapeHtml(val || "")}" placeholder="${escapeHtml(q.placeholder || 'Nhập đáp án...')}" oninput="__setTextAnswer('${q.id}', this.value)">`;
+      }
+      if (isSubmitted) {
+        bodyHtml += `
+          <div class="sample-box">
+            <div><strong>✅ Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+            <div><strong>📏 Tiêu chí chấm:</strong> ${escapeHtml(q.rubric || "")}</div>
+          </div>
+          ${q.isOpenEnded ? `
+            <div class="manual-grade">
+              <span style="font-weight:700;font-size:15px;">Chấm tay câu mở:</span>
+              <button class="btn btn-sm ${g.status === 'correct' ? 'btn-success' : 'btn-outline'}" onclick="__gradeWriting('${q.id}', true)">✅ Đạt (+${fmtPts(q.points)} đ)</button>
+              <button class="btn btn-sm ${g.status === 'wrong' ? 'btn-danger' : 'btn-soft'}" onclick="__gradeWriting('${q.id}', false)">❌ Chưa đạt (0 đ)</button>
+            </div>
+          ` : ""}
+        `;
+      }
+    }
+
+    // Speaking body
+    if (sectionKey === "speaking") {
+      const isRec = activeRecorder && activeRecorder.qId === q.id;
+      const recInfo = recordingMap[q.id];
+      const spGrade = state.speakingGrades[q.id];
+      bodyHtml += `
+        <div class="rec-box">
+          <div class="rec-controls">
+            <button class="btn btn-primary btn-sm" onclick="__playSpeakingPrompt('${q.id}', '${escapeHtml(q.audio || '')}', ${JSON.stringify(q.prompt).replace(/"/g, '&quot;')})">
+              🔊 Nghe câu hỏi mẫu
+            </button>
+            <button class="btn ${isRec ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="__toggleRecord('${q.id}')">
+              ${isRec ? `<span class="rec-dot"></span> Dừng ghi âm (<span id="rectime-${q.id}">${fmtTime(activeRecorder.sec)}</span>)` : "🎙️ Ghi âm trả lời"}
+            </button>
+            ${isPractice ? `<button class="btn btn-soft btn-sm" onclick="__toggleSample('${q.id}')">${showSampleMap[q.id] ? "🙈 Ẩn đáp án mẫu" : "👀 Xem đáp án mẫu"}</button>` : ""}
+          </div>
+          ${recInfo?.blobUrl ? `<div style="margin-top:10px;"><audio controls src="${recInfo.blobUrl}" style="width:100%;max-width:420px;"></audio></div>` : ""}
+          ${recInfo?.error ? `<div style="margin-top:8px;color:#b91c1c;font-size:14px;font-weight:700;">⚠️ ${escapeHtml(recInfo.error)}</div>` : ""}
+        </div>
+
+        ${(isSubmitted || (isPractice && showSampleMap[q.id])) ? `
+          <div class="sample-box">
+            <div><strong>🗣️ Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+            <div><strong>📏 Tiêu chí chấm:</strong> ${escapeHtml(q.rubric || "")}</div>
+          </div>
+        ` : ""}
+
+        <div class="manual-grade">
+          <span style="font-weight:700;font-size:15px;">Tự chấm Speaking:</span>
+          <button class="btn btn-sm ${spGrade === true ? 'btn-success' : 'btn-outline'}" onclick="__gradeSpeaking('${q.id}', true)">✅ Đạt (+${fmtPts(q.points)} đ)</button>
+          <button class="btn btn-sm ${spGrade === false ? 'btn-danger' : 'btn-soft'}" onclick="__gradeSpeaking('${q.id}', false)">❌ Chưa đạt (0 đ)</button>
+        </div>
+      `;
+    }
+
+    // Hint (practice mode) & Explanation (post-submit)
+    if (showHint && q.hintVi) {
+      bodyHtml += `<div class="hint-box">💡 <strong>Gợi ý:</strong> ${escapeHtml(q.hintVi)}</div>`;
+    }
+    if (isSubmitted && q.explanationVi) {
+      bodyHtml += `<div class="explain-box">📝 <strong>Giải thích:</strong> ${escapeHtml(q.explanationVi)}</div>`;
+    }
+
+    return `
+      <div class="q-card ${cardCls}" id="card-${q.id}">
+        <div class="q-head">
+          <div>
+            <div class="meta-pills">
+              <span class="pill blue">Câu ${q.number}</span>
+              <span class="pill">${escapeHtml(q.level)}</span>
+              <span class="pill">${fmtPts(q.points)} đ</span>
+              <span class="pill">${escapeHtml(q.unit || "")}</span>
+              ${isSubmitted ? `<span class="pill ${g.status === 'correct' ? 'green' : g.status === 'wrong' ? 'red' : 'amber'}">${g.status === 'correct' ? '✓ Đúng' : g.status === 'wrong' ? '✗ Chưa đúng' : '⏳ Chờ chấm'} (${fmtPts(g.earned)}/${fmtPts(g.max)})</span>` : ""}
+            </div>
+            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+          </div>
+          <div class="q-actions">
+            ${(isPractice && q.hintVi) ? `<button class="btn btn-soft btn-sm" onclick="__toggleHint('${q.id}')">💡 Gợi ý</button>` : ""}
+            <button class="btn ${flagged ? 'btn-danger' : 'btn-soft'} btn-sm" onclick="__toggleFlag('${q.id}')">${flagged ? "🚩 Đã gắn cờ" : "🏳 Đánh dấu"}</button>
+          </div>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function renderCurrentView() {
+    if (!currentExam || !state) {
+      renderHome();
+      return;
+    }
+
+    const totals = computeTotals();
+    const secIdx = SECTION_META.findIndex(s => s.key === currentSection);
+    const secObj = currentExam.sections[currentSection];
+
+    const navDots = getAllQuestions(currentExam).map(item => {
+      const q = item.question;
+      let cls = "q-dot";
+      if (state.submitted) {
+        const g = gradeQuestion(item.section, q);
+        cls += ` ${g.status}`;
+      } else {
+        if (state.flags[q.id]) cls += " flagged";
+        else if (isQuestionAnswered(item.section, q)) cls += " done";
+      }
+      return `<button class="${cls}" title="Câu ${q.number} (${item.section})" onclick="__jumpTo('${item.section}', '${q.id}')">${q.number}</button>`;
+    }).join("");
+
+    const tabsHtml = SECTION_META.map(s => {
+      const qs = getAllQuestions(currentExam).filter(x => x.section === s.key);
+      const done = qs.filter(x => isQuestionAnswered(x.section, x.question)).length;
+      return `
+        <button class="tab-btn ${currentSection === s.key ? "active" : ""}" onclick="__switchSection('${s.key}')">
+          <span>${s.icon} ${s.label}</span>
+          <span class="tab-sub">${done}/${qs.length} câu · ${fmtPts(currentExam.sections[s.key].totalPoints)} đ</span>
+        </button>
+      `;
+    }).join("");
+
+    const partsHtml = (secObj.parts || []).map(part => `
+      <div class="part-card">
+        <h2 class="part-title">${escapeHtml(part.title)}</h2>
+        <p class="part-inst">${escapeHtml(part.instructionVi || "")}</p>
+        ${currentSection === "listening" ? renderAudioPlayer(part) : ""}
+        ${part.matchBank ? `
+          <div class="bank-box">
+            <strong>📋 Hộp đáp án (Match Bank):</strong>
+            <div class="bank-items">
+              ${part.matchBank.map(b => `<span class="bank-chip"><strong>${escapeHtml(b.key)}.</strong> ${escapeHtml(b.text)}</span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+        ${part.passage ? `
+          <div class="passage-box">
+            ${part.passageTitle ? `<div style="font-weight:900;color:#166534;margin-bottom:6px;">${escapeHtml(part.passageTitle)}</div>` : ""}
+            <div>${escapeHtml(part.passage)}</div>
+          </div>
+        ` : ""}
+        ${part.wordBank ? `
+          <div class="bank-box">
+            <strong>🗂️ Ngân hàng từ (Word Bank):</strong>
+            <div class="bank-items">
+              ${part.wordBank.map(w => `<span class="bank-chip">${escapeHtml(w)}</span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+        ${(part.questions || []).map(q => renderQuestionCard(currentSection, part, q)).join("")}
+        ${currentSection === "listening" ? renderTranscript(part) : ""}
+      </div>
+    `).join("");
+
+    const prevSec = secIdx > 0 ? SECTION_META[secIdx - 1] : null;
+    const nextSec = secIdx < SECTION_META.length - 1 ? SECTION_META[secIdx + 1] : null;
+
+    appEl.innerHTML = `
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-soft btn-sm" onclick="__goHome()">← Trang chủ</button>
+          <span class="topbar-title">${escapeHtml(currentExam.title)}</span>
+          <span class="pill ${state.mode === 'exam' ? 'red' : 'green'}">${state.mode === 'exam' ? '🏁 Thi thật' : '🌱 Luyện tập'}</span>
+          <span id="answered-pill" class="pill blue">Đã làm: ${totals.answered}/${currentExam.totalQuestions}</span>
+        </div>
+        <div class="topbar-right">
+          <div id="timer-box" class="timer-box ${state.mode === 'exam' && state.remainingSeconds <= 300 && !state.submitted ? 'warning' : ''}">
+            ${state.mode === 'exam' ? fmtTime(state.remainingSeconds) : fmtTime(state.elapsedSeconds || 0)}
+          </div>
+          ${!state.submitted ? `<button class="btn btn-success btn-sm" onclick="__submitExam(false)">📤 Nộp bài</button>` : ""}
+        </div>
+      </div>
+
+      ${state.submitted ? renderScoreboard(totals) : ""}
+
+      <div class="tabs">${tabsHtml}</div>
+
+      <div class="nav-panel">
+        <div class="nav-header">
+          <span>Bảng điều hướng câu hỏi (1–${currentExam.totalQuestions})</span>
+          <span>${state.submitted ? "🟩 Đúng · 🟥 Chưa đúng · 🟨 Chờ chấm" : "⬜ Chưa làm · 🟦 Đã làm · 🚩 Đánh dấu"}</span>
+        </div>
+        <div class="q-grid">${navDots}</div>
+      </div>
+
+      ${partsHtml}
+
+      <div class="section-footer">
+        ${prevSec ? `<button class="btn btn-soft" onclick="__switchSection('${prevSec.key}')">← ${prevSec.icon} ${prevSec.label}</button>` : `<span></span>`}
+        ${nextSec ? `<button class="btn btn-primary" onclick="__switchSection('${nextSec.key}')">Tiếp theo: ${nextSec.icon} ${nextSec.label} →</button>` : (!state.submitted ? `<button class="btn btn-success" onclick="__submitExam(false)">📤 Hoàn thành & Nộp bài</button>` : `<span></span>`)}
+      </div>
+    `;
+  }
+
+  /* -------------------------------------------------------------
+     Bootstrap
+  ------------------------------------------------------------- */
+  async function init() {
+    try {
+      const res = await fetch("./data/manifest.json");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      manifest = await res.json();
+      renderHome();
+    } catch (err) {
+      appEl.innerHTML = `<div class="panel error-banner">
+        <h2 style="margin-top:0;">Không tải được danh sách đề thi (./data/manifest.json)</h2>
+        <p>Lỗi: ${escapeHtml(err.message)}</p>
+        <p><strong>Mẹo:</strong> Khi chạy trên máy tính cá nhân, trình duyệt chặn <code>fetch()</code> qua đường dẫn <code>file://</code>. Hãy mở terminal trong thư mục <code>web-quiz/</code> và chạy:<br>
+        <code>python -m http.server 8000</code><br>
+        rồi mở <code>http://localhost:8000</code>.</p>
+      </div>`;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

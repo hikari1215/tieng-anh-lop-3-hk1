@@ -1,0 +1,742 @@
+{
+  "id": "de-01",
+  "title": "Đề 1 — Kiểm tra cuối học kì 1",
+  "subtitle": "Tiếng Anh 3 – Global Success (Tập 1) · Năm học 2026–2027",
+  "durationMinutes": 35,
+  "totalPoints": 10.0,
+  "totalQuestions": 36,
+  "sections": {
+    "listening": {
+      "title": "Listening",
+      "titleVi": "Nghe hiểu",
+      "totalPoints": 3.0,
+      "parts": [
+        {
+          "partId": "p1",
+          "title": "Part 1. Listen and tick (✓)",
+          "instructionVi": "Nghe và chọn tranh đúng A, B hoặc C cho mỗi câu (4 câu · 1,0 điểm).",
+          "audio": "./audio/de-01-p1.mp3",
+          "partType": "mcq",
+          "transcript": [
+            { "speaker": "Narrator", "voice": "narrator", "text": "Part 1. Listen and tick." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "One." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "How old are you?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "I'm eight years old." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Two." },
+            { "speaker": "Speaker A", "voice": "boy", "text": "What's your hobby?" },
+            { "speaker": "Speaker B", "voice": "girl", "text": "It's painting." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Three." },
+            { "speaker": "Speaker A", "voice": "female", "text": "Let's go to the library." },
+            { "speaker": "Speaker B", "voice": "boy", "text": "OK, let's go." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Four." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "Do you have a ruler?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "Yes, I do. Look, it's yellow." }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "number": 1,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 2",
+              "prompt": "How old is the boy?",
+              "hintVi": "Nghe kỹ con số chỉ tuổi (seven / eight / ten).",
+              "explanationVi": "Bạn nam nói \"I'm eight years old.\" nên đáp án đúng là tranh bánh sinh nhật số 8 (B).",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "cake", "count": 7 } },
+                { "key": "B", "label": "B", "illustration": { "type": "cake", "count": 8 } },
+                { "key": "C", "label": "C", "illustration": { "type": "cake", "count": 10 } }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q2",
+              "number": 2,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 5",
+              "prompt": "What is the girl's hobby?",
+              "hintVi": "Nghe từ chỉ sở thích sau \"It's ...\".",
+              "explanationVi": "Bạn nữ trả lời \"It's painting.\" (tô màu/vẽ bằng cọ) nên chọn tranh B.",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "hobby", "name": "cooking" } },
+                { "key": "B", "label": "B", "illustration": { "type": "hobby", "name": "painting" } },
+                { "key": "C", "label": "C", "illustration": { "type": "hobby", "name": "swimming" } }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q3",
+              "number": 3,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "prompt": "Where do they go?",
+              "hintVi": "Nghe tên phòng học sau \"Let's go to the ...\".",
+              "explanationVi": "Câu nói là \"Let's go to the library.\" (thư viện có nhiều sách) nên chọn tranh C.",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "room", "name": "art_room" } },
+                { "key": "B", "label": "B", "illustration": { "type": "room", "name": "music_room" } },
+                { "key": "C", "label": "C", "illustration": { "type": "room", "name": "library" } }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q4",
+              "number": 4,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "prompt": "Which school thing does the boy have?",
+              "hintVi": "Chú ý tên đồ dùng học tập và màu sắc được nhắc tới.",
+              "explanationVi": "Bạn nam nói \"Yes, I do. Look, it's yellow.\" khi được hỏi về cái thước kẻ (ruler) nên chọn tranh A.",
+              "options": [
+                { "key": "A", "label": "A", "illustration": { "type": "school_thing", "name": "ruler", "color": "yellow" } },
+                { "key": "B", "label": "B", "illustration": { "type": "school_thing", "name": "pencil", "color": "green" } },
+                { "key": "C", "label": "C", "illustration": { "type": "school_thing", "name": "notebook", "color": "blue" } }
+              ],
+              "answer": "A"
+            }
+          ]
+        },
+        {
+          "partId": "p2",
+          "title": "Part 2. Listen and number (1–4)",
+          "instructionVi": "Nghe 4 câu ngắn và đánh số thứ tự 1, 2, 3, 4 đúng với mỗi tranh (4 câu · 1,0 điểm).",
+          "audio": "./audio/de-01-p2.mp3",
+          "partType": "number",
+          "transcript": [
+            { "speaker": "Narrator", "voice": "narrator", "text": "Part 2. Listen and number." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "One." },
+            { "speaker": "Speaker A", "voice": "female", "text": "Stand up, please!" },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Two." },
+            { "speaker": "Speaker A", "voice": "boy", "text": "Touch your nose!" },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Three." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "I play badminton at break time." },
+            { "speaker": "Narrator", "voice": "narrator", "text": "Four." },
+            { "speaker": "Speaker A", "voice": "male", "text": "Is this our computer room? Yes, it is." }
+          ],
+          "questions": [
+            {
+              "id": "q5",
+              "number": 5,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "Picture A — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "break_time", "name": "badminton" },
+              "hintVi": "Hoạt động trong tranh là chơi cầu lông (badminton).",
+              "explanationVi": "Câu \"I play badminton at break time.\" được đọc ở lượt số 3.",
+              "options": ["1", "2", "3", "4"],
+              "answer": "3"
+            },
+            {
+              "id": "q6",
+              "number": 6,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 7",
+              "prompt": "Picture B — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "action", "name": "stand_up" },
+              "hintVi": "Tranh minh họa hành động đứng lên (stand up).",
+              "explanationVi": "Câu \"Stand up, please!\" được đọc đầu tiên (số 1).",
+              "options": ["1", "2", "3", "4"],
+              "answer": "1"
+            },
+            {
+              "id": "q7",
+              "number": 7,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "prompt": "Picture C — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "room", "name": "computer_room" },
+              "hintVi": "Tranh minh họa phòng tin học (computer room).",
+              "explanationVi": "Câu \"Is this our computer room? Yes, it is.\" được đọc ở lượt số 4.",
+              "options": ["1", "2", "3", "4"],
+              "answer": "4"
+            },
+            {
+              "id": "q8",
+              "number": 8,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 4",
+              "prompt": "Picture D — Đánh số thứ tự nghe được (1–4)",
+              "illustration": { "type": "body", "name": "touch_nose" },
+              "hintVi": "Tranh minh họa hành động chạm vào mũi (touch your nose).",
+              "explanationVi": "Câu \"Touch your nose!\" được đọc ở lượt số 2.",
+              "options": ["1", "2", "3", "4"],
+              "answer": "2"
+            }
+          ]
+        },
+        {
+          "partId": "p3",
+          "title": "Part 3. Listen and tick True (T) or False (F)",
+          "instructionVi": "Nghe đoạn hội thoại giữa Mai và Minh, rồi chọn True (Đúng) hoặc False (Sai) (4 câu · 1,0 điểm).",
+          "audio": "./audio/de-01-p3.mp3",
+          "partType": "tf",
+          "transcript": [
+            { "speaker": "Narrator", "voice": "narrator", "text": "Part 3. Listen and tick True or False." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "Hi, Minh. Is this your school bag?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "Yes, it is. It's blue." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "Do you have a pencil case?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "No, I don't. I have two orange pens and a black notebook." },
+            { "speaker": "Speaker A", "voice": "girl", "text": "What do you do at break time?" },
+            { "speaker": "Speaker B", "voice": "boy", "text": "I play chess with Ben. I like chess very much." }
+          ],
+          "questions": [
+            {
+              "id": "q9",
+              "number": 9,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "prompt": "Minh's school bag is blue.",
+              "hintVi": "Nghe màu sắc của chiếc cặp sách (school bag).",
+              "explanationVi": "Minh nói \"Yes, it is. It's blue.\" nên câu này Đúng (True).",
+              "options": [
+                { "key": "T", "label": "True (Đúng)" },
+                { "key": "F", "label": "False (Sai)" }
+              ],
+              "answer": "T"
+            },
+            {
+              "id": "q10",
+              "number": 10,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "prompt": "Minh has a pencil case.",
+              "hintVi": "Nghe kỹ câu trả lời Yes hay No cho \"Do you have a pencil case?\".",
+              "explanationVi": "Minh trả lời \"No, I don't.\" (không có hộp bút) nên câu này Sai (False).",
+              "options": [
+                { "key": "T", "label": "True (Đúng)" },
+                { "key": "F", "label": "False (Sai)" }
+              ],
+              "answer": "F"
+            },
+            {
+              "id": "q11",
+              "number": 11,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "prompt": "Minh's notebook is black.",
+              "hintVi": "Chú ý màu sắc của quyển vở (notebook).",
+              "explanationVi": "Minh nói \"a black notebook\" (quyển vở màu đen) nên câu này Đúng (True).",
+              "options": [
+                { "key": "T", "label": "True (Đúng)" },
+                { "key": "F", "label": "False (Sai)" }
+              ],
+              "answer": "T"
+            },
+            {
+              "id": "q12",
+              "number": 12,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "Minh plays football with Ben at break time.",
+              "hintVi": "Nghe môn chơi giờ ra chơi của Minh với Ben.",
+              "explanationVi": "Minh nói \"I play chess with Ben.\" (chơi cờ, không phải đá bóng) nên câu này Sai (False).",
+              "options": [
+                { "key": "T", "label": "True (Đúng)" },
+                { "key": "F", "label": "False (Sai)" }
+              ],
+              "answer": "F"
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Reading",
+      "titleVi": "Đọc hiểu",
+      "totalPoints": 2.5,
+      "parts": [
+        {
+          "partId": "r1",
+          "title": "Part 1. Look, read and tick (✓)",
+          "instructionVi": "Nhìn tranh và chọn câu hoặc từ đúng A, B, C (4 câu · 1,0 điểm).",
+          "partType": "mcq",
+          "questions": [
+            {
+              "id": "q13",
+              "number": 13,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 4",
+              "prompt": "What's this?",
+              "illustration": { "type": "body", "name": "mouth" },
+              "hintVi": "Nhìn bộ phận trên khuôn mặt trong hình.",
+              "explanationVi": "Hình vẽ là cái miệng (mouth) → \"It's a mouth.\" (B).",
+              "options": [
+                { "key": "A", "label": "It's a nose." },
+                { "key": "B", "label": "It's a mouth." },
+                { "key": "C", "label": "It's an ear." }
+              ],
+              "answer": "B"
+            },
+            {
+              "id": "q14",
+              "number": 14,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "prompt": "Look at the picture. Choose the correct sentence.",
+              "illustration": { "type": "room", "name": "playground" },
+              "hintVi": "Đây là khu vui chơi ngoài trời ở trường.",
+              "explanationVi": "Tranh vẽ sân chơi có cầu trượt và xích đu → \"That's our playground.\" (C).",
+              "options": [
+                { "key": "A", "label": "That's our gym." },
+                { "key": "B", "label": "That's our classroom." },
+                { "key": "C", "label": "That's our playground." }
+              ],
+              "answer": "C"
+            },
+            {
+              "id": "q15",
+              "number": 15,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "prompt": "I have a/an ___________.",
+              "illustration": { "type": "school_thing", "name": "eraser", "color": "white" },
+              "hintVi": "Đây là đồ dùng để tẩy bút chì.",
+              "explanationVi": "Tranh vẽ cục tẩy → \"eraser\" (A).",
+              "options": [
+                { "key": "A", "label": "eraser" },
+                { "key": "B", "label": "pencil case" },
+                { "key": "C", "label": "school bag" }
+              ],
+              "answer": "A"
+            },
+            {
+              "id": "q16",
+              "number": 16,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "prompt": "What colour are they?",
+              "illustration": { "type": "school_thing", "name": "book", "color": "green", "count": 2 },
+              "hintVi": "Nhìn màu sắc của 2 quyển sách.",
+              "explanationVi": "Hai quyển sách có màu xanh lá cây (green) → \"They're green.\" (B).",
+              "options": [
+                { "key": "A", "label": "They're brown." },
+                { "key": "B", "label": "They're green." },
+                { "key": "C", "label": "They're red." }
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "partId": "r2",
+          "title": "Part 2. Read and match",
+          "instructionVi": "Đọc câu hỏi ở cột trái và chọn câu trả lời phù hợp nhất từ hộp đáp án A–D (có 1 đáp án thừa) (3 câu · 0,75 điểm).",
+          "partType": "match",
+          "matchBank": [
+            { "key": "A", "text": "Yes, you can." },
+            { "key": "B", "text": "Fine, thank you." },
+            { "key": "C", "text": "No, it isn't. It's the art room." },
+            { "key": "D", "text": "I play table tennis." }
+          ],
+          "questions": [
+            {
+              "id": "q17",
+              "number": 17,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 7",
+              "prompt": "May I open the book?",
+              "hintVi": "Câu hỏi xin phép \"May I ...?\" trả lời bằng \"Yes, you can.\" hoặc \"No, you can't.\".",
+              "explanationVi": "\"May I open the book?\" (Em có thể mở sách không?) → \"Yes, you can.\" (A).",
+              "options": ["A", "B", "C", "D"],
+              "answer": "A"
+            },
+            {
+              "id": "q18",
+              "number": 18,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "prompt": "Is this our music room?",
+              "hintVi": "Câu hỏi \"Is this ...?\" trả lời bằng \"Yes, it is.\" hoặc \"No, it isn't.\".",
+              "explanationVi": "\"Is this our music room?\" → \"No, it isn't. It's the art room.\" (C).",
+              "options": ["A", "B", "C", "D"],
+              "answer": "C"
+            },
+            {
+              "id": "q19",
+              "number": 19,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "What do you do at break time?",
+              "hintVi": "Tìm câu nói về hoạt động chơi trong giờ ra chơi.",
+              "explanationVi": "\"What do you do at break time?\" → \"I play table tennis.\" (D).",
+              "options": ["A", "B", "C", "D"],
+              "answer": "D"
+            }
+          ]
+        },
+        {
+          "partId": "r3",
+          "title": "Part 3. Read the passage and tick True (T) or False (F)",
+          "instructionVi": "Đọc đoạn văn ngắn về Lucy và chọn True (Đúng) hoặc False (Sai) (3 câu · 0,75 điểm).",
+          "partType": "tf",
+          "passageTitle": "About Lucy",
+          "passage": "Hi! My name is Lucy. I am nine years old. This is my friend, Nam. I have a red pencil case and two white erasers. At break time, Nam and I do word puzzles in the classroom.",
+          "questions": [
+            {
+              "id": "q20",
+              "number": 20,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 2",
+              "prompt": "Lucy is eight years old.",
+              "hintVi": "Tìm câu có từ \"years old\" trong đoạn văn.",
+              "explanationVi": "Đoạn văn viết \"I am nine years old.\" (9 tuổi, không phải 8 tuổi) → False (F).",
+              "options": [
+                { "key": "T", "label": "True (Đúng)" },
+                { "key": "F", "label": "False (Sai)" }
+              ],
+              "answer": "F"
+            },
+            {
+              "id": "q21",
+              "number": 21,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "prompt": "Lucy's pencil case is red.",
+              "hintVi": "Tìm cụm từ nói về \"pencil case\".",
+              "explanationVi": "Đoạn văn viết \"I have a red pencil case\" → True (T).",
+              "options": [
+                { "key": "T", "label": "True (Đúng)" },
+                { "key": "F", "label": "False (Sai)" }
+              ],
+              "answer": "T"
+            },
+            {
+              "id": "q22",
+              "number": 22,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "prompt": "Lucy and Nam do word puzzles at break time.",
+              "hintVi": "Đọc câu cuối cùng của đoạn văn.",
+              "explanationVi": "Đoạn văn viết \"At break time, Nam and I do word puzzles in the classroom.\" → True (T).",
+              "options": [
+                { "key": "T", "label": "True (Đúng)" },
+                { "key": "F", "label": "False (Sai)" }
+              ],
+              "answer": "T"
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "title": "Writing",
+      "titleVi": "Viết",
+      "totalPoints": 2.5,
+      "parts": [
+        {
+          "partId": "w1",
+          "title": "Part 1. Look at the picture and write the word",
+          "instructionVi": "Sắp xếp chữ cái hoặc điền chữ cái còn thiếu để viết từ đúng (2 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q23",
+              "number": 23,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "subType": "unscramble",
+              "prompt": "Reorder the letters:  i / l / b / r / a / r / y",
+              "illustration": { "type": "room", "name": "library" },
+              "placeholder": "Nhập từ đúng...",
+              "hintVi": "Phòng học có nhiều kệ sách (7 chữ cái, bắt đầu bằng l).",
+              "explanationVi": "Các chữ cái sắp xếp thành \"library\" (thư viện).",
+              "acceptedAnswers": ["library"],
+              "sampleAnswer": "library",
+              "rubric": "Viết đúng chính tả: library (0,25 đ).",
+              "isOpenEnded": false
+            },
+            {
+              "id": "q24",
+              "number": 24,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "subType": "missing_letters",
+              "prompt": "Fill in the missing letter to complete the word:  r _ l e r",
+              "illustration": { "type": "school_thing", "name": "ruler", "color": "orange" },
+              "placeholder": "Gõ cả từ đầy đủ (VD: ruler)...",
+              "hintVi": "Đồ dùng để kẻ đường thẳng (bắt đầu bằng r, kết thúc bằng er).",
+              "explanationVi": "Chữ cái còn thiếu là u → từ đúng là \"ruler\" (thước kẻ).",
+              "acceptedAnswers": ["ruler", "u"],
+              "sampleAnswer": "ruler",
+              "rubric": "Điền đúng chữ u hoặc viết đúng cả từ ruler (0,25 đ).",
+              "isOpenEnded": false
+            }
+          ]
+        },
+        {
+          "partId": "w2",
+          "title": "Part 2. Reorder the words to make a correct sentence",
+          "instructionVi": "Bấm vào các thẻ từ (hoặc gõ trực tiếp) để sắp xếp thành câu hoàn chỉnh (2 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q25",
+              "number": 25,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 7",
+              "subType": "reorder",
+              "prompt": "Reorder the words to make a polite request:",
+              "wordChips": ["close", "May", "the", "I", "book?"],
+              "placeholder": "Viết câu hoàn chỉnh...",
+              "hintVi": "Câu hỏi xin phép bắt đầu bằng \"May I ...?\".",
+              "explanationVi": "Trật tự đúng là \"May I close the book?\" (Em có thể gấp sách lại không?).",
+              "acceptedAnswers": ["May I close the book?", "May I close the book"],
+              "sampleAnswer": "May I close the book?",
+              "rubric": "Đúng trật tự từ: May I close the book? (0,25 đ).",
+              "isOpenEnded": false
+            },
+            {
+              "id": "q26",
+              "number": 26,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "subType": "reorder",
+              "prompt": "Reorder the words to make a sentence:",
+              "wordChips": ["at", "I", "play", "break time.", "volleyball"],
+              "placeholder": "Viết câu hoàn chỉnh...",
+              "hintVi": "Cấu trúc: I + play + môn thể thao + at break time.",
+              "explanationVi": "Trật tự đúng là \"I play volleyball at break time.\".",
+              "acceptedAnswers": ["I play volleyball at break time.", "I play volleyball at break time"],
+              "sampleAnswer": "I play volleyball at break time.",
+              "rubric": "Đúng trật tự từ: I play volleyball at break time. (0,25 đ).",
+              "isOpenEnded": false
+            }
+          ]
+        },
+        {
+          "partId": "w3",
+          "title": "Part 3. Write complete sentences",
+          "instructionVi": "Quan sát tranh hoặc đọc tình huống mới và viết câu trả lời hoàn chỉnh (3 câu · 1,5 điểm).",
+          "questions": [
+            {
+              "id": "q27",
+              "number": 27,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 9",
+              "subType": "open",
+              "prompt": "Look at the picture. Write ONE sentence to tell what it is AND what colour it is.",
+              "illustration": { "type": "school_thing", "name": "school_bag", "color": "brown" },
+              "placeholder": "VD: I have a ... / It is a ...",
+              "hintVi": "Gợi ý: Viết đủ 2 ý: đồ vật (school bag) và màu sắc (brown).",
+              "explanationVi": "Câu mẫu đúng ngữ pháp: \"It is a brown school bag.\" hoặc \"My school bag is brown.\".",
+              "acceptedAnswers": [
+                "It is a brown school bag",
+                "It's a brown school bag",
+                "This is a brown school bag",
+                "I have a brown school bag",
+                "My school bag is brown",
+                "The school bag is brown"
+              ],
+              "sampleAnswer": "I have a brown school bag.",
+              "rubric": "Đạt 0,5 đ khi nêu đúng cả tên đồ vật (school bag) và màu (brown) trong câu đúng ngữ pháp. (Đúng 1 ý có thể linh hoạt nhắc sửa).",
+              "isOpenEnded": true
+            },
+            {
+              "id": "q28",
+              "number": 28,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 8",
+              "subType": "open",
+              "prompt": "Look at the two things in the picture. Answer: What do you have?",
+              "illustration": {
+                "type": "combo",
+                "items": [
+                  { "type": "school_thing", "name": "pen", "color": "blue" },
+                  { "type": "school_thing", "name": "ruler", "color": "red" }
+                ]
+              },
+              "placeholder": "VD: I have a ... and a ...",
+              "hintVi": "Dùng mẫu câu \"I have a ... and a ...\" để kể cả 2 món đồ (có thể kèm màu sắc).",
+              "explanationVi": "Tranh gồm 1 cái bút mực (blue pen) và 1 cái thước kẻ (red ruler) → \"I have a blue pen and a red ruler.\".",
+              "acceptedAnswers": [
+                "I have a pen and a ruler",
+                "I have a ruler and a pen",
+                "I have a blue pen and a red ruler",
+                "I have a red ruler and a blue pen"
+              ],
+              "sampleAnswer": "I have a blue pen and a red ruler.",
+              "rubric": "Đạt 0,5 đ khi viết câu hoàn chỉnh bắt đầu bằng \"I have\" và nêu đúng cả pen và ruler.",
+              "isOpenEnded": true
+            },
+            {
+              "id": "q29",
+              "number": 29,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 10",
+              "subType": "open",
+              "prompt": "Write about YOU: What's your hobby and what do you do at break time?",
+              "placeholder": "VD: I like ... I ... at break time.",
+              "hintVi": "Viết 1–2 câu về bản thân: sở thích (Unit 5: singing, drawing, swimming...) và hoạt động giờ ra chơi (Unit 10: play football, play chess, chat with my friends...).",
+              "explanationVi": "Câu trả lời cá nhân cần đủ 2 ý: sở thích (I like ...) và hoạt động giờ ra chơi (I ... at break time.).",
+              "acceptedAnswers": [
+                "I like drawing and I play badminton at break time",
+                "I like singing. I chat with my friends at break time",
+                "I like painting. I play chess at break time"
+              ],
+              "sampleAnswer": "I like drawing. I play badminton at break time.",
+              "rubric": "Câu mở: Đạt 0,5 đ khi viết đúng ngữ pháp đủ 2 ý: (1) sở thích cá nhân + (2) hoạt động giờ ra chơi (không dùng từ Tập 2).",
+              "isOpenEnded": true
+            }
+          ]
+        }
+      ]
+    },
+    "speaking": {
+      "title": "Speaking",
+      "titleVi": "Nói",
+      "totalPoints": 2.0,
+      "parts": [
+        {
+          "partId": "sp1",
+          "title": "Part 1. Greeting & Point and say",
+          "instructionVi": "Nghe câu hỏi mẫu, ghi âm câu trả lời của con, nghe lại và nhờ người lớn/con tự chấm Đạt hoặc Chưa đạt (4 câu · 1,0 điểm).",
+          "questions": [
+            {
+              "id": "q30",
+              "number": 30,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 2",
+              "audio": "./audio/de-01-sp1.mp3",
+              "prompt": "Hello! What's your name and how old are you?",
+              "hintVi": "Chào lại, nói tên (My name's ...) và tuổi của con (I'm ... years old.).",
+              "sampleAnswer": "Hello! My name's Minh. I'm eight years old.",
+              "rubric": "Đạt nếu chào và nói được tên hoặc tuổi rõ ràng bằng tiếng Anh.",
+              "explanationVi": "Mẫu câu Unit 1–2: \"My name's ...\" và \"I'm ... years old.\"."
+            },
+            {
+              "id": "q31",
+              "number": 31,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 4",
+              "audio": "./audio/de-01-sp2.mp3",
+              "prompt": "Look at the picture. What's this?",
+              "illustration": { "type": "body", "name": "hand" },
+              "hintVi": "Gọi tên bộ phận cơ thể trong hình.",
+              "sampleAnswer": "It's a hand.",
+              "rubric": "Đạt nếu nói đúng \"It's a hand.\" hoặc \"a hand\".",
+              "explanationVi": "Bộ phận trong hình là bàn tay (hand)."
+            },
+            {
+              "id": "q32",
+              "number": 32,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 6",
+              "audio": "./audio/de-01-sp3.mp3",
+              "prompt": "Look at the picture. What room is this?",
+              "illustration": { "type": "room", "name": "music_room" },
+              "hintVi": "Đây là phòng có các nốt nhạc và đàn.",
+              "sampleAnswer": "It's our music room.",
+              "rubric": "Đạt nếu nói đúng \"music room\".",
+              "explanationVi": "Tranh vẽ phòng âm nhạc (music room)."
+            },
+            {
+              "id": "q33",
+              "number": 33,
+              "level": "M1",
+              "points": 0.25,
+              "unit": "Unit 9",
+              "audio": "./audio/de-01-sp4.mp3",
+              "prompt": "Look at the picture. What colour is it?",
+              "illustration": { "type": "colour", "color": "orange" },
+              "hintVi": "Nói màu sắc xuất hiện trên màn hình.",
+              "sampleAnswer": "It's orange.",
+              "rubric": "Đạt nếu phát âm đúng \"It's orange.\" hoặc \"orange\".",
+              "explanationVi": "Màu trong hình là màu cam (orange)."
+            }
+          ]
+        },
+        {
+          "partId": "sp2",
+          "title": "Part 2. Look at the picture and answer",
+          "instructionVi": "Quan sát kỹ tranh và trả lời bằng câu đầy đủ (2 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q34",
+              "number": 34,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 8",
+              "audio": "./audio/de-01-sp5.mp3",
+              "prompt": "Look at the picture. Do you have a pencil case?",
+              "illustration": { "type": "school_thing", "name": "pencil_case", "color": "blue" },
+              "hintVi": "Nếu có trong hình thì trả lời \"Yes, I do.\".",
+              "sampleAnswer": "Yes, I do. I have a blue pencil case.",
+              "rubric": "Đạt nếu trả lời đúng \"Yes, I do.\" (có thể thêm màu sắc).",
+              "explanationVi": "Hình có hộp bút màu xanh dương → \"Yes, I do.\"."
+            },
+            {
+              "id": "q35",
+              "number": 35,
+              "level": "M2",
+              "points": 0.25,
+              "unit": "Unit 10",
+              "audio": "./audio/de-01-sp6.mp3",
+              "prompt": "Look at the picture. What do you do at break time?",
+              "illustration": { "type": "break_time", "name": "football" },
+              "hintVi": "Dùng mẫu câu \"I play ... at break time.\".",
+              "sampleAnswer": "I play football at break time.",
+              "rubric": "Đạt nếu nói được \"I play football (at break time).\"",
+              "explanationVi": "Tranh minh họa hoạt động đá bóng (play football)."
+            }
+          ]
+        },
+        {
+          "partId": "sp3",
+          "title": "Part 3. Situational speaking (2 connected ideas)",
+          "instructionVi": "Trả lời câu hỏi tình huống gồm 2 ý liên kết (1 câu · 0,5 điểm).",
+          "questions": [
+            {
+              "id": "q36",
+              "number": 36,
+              "level": "M3",
+              "points": 0.5,
+              "unit": "Unit 8 & Unit 9",
+              "audio": "./audio/de-01-sp7.mp3",
+              "prompt": "Look at the picture and tell me: What school things do you have and what colour are they?",
+              "illustration": {
+                "type": "combo",
+                "items": [
+                  { "type": "school_thing", "name": "school_bag", "color": "green" },
+                  { "type": "school_thing", "name": "book", "color": "yellow" }
+                ]
+              },
+              "hintVi": "Nói 2 câu liên kết: (1) Con có cặp sách màu gì, (2) Con có quyển sách màu gì.",
+              "sampleAnswer": "I have a school bag and a book. My school bag is green. My book is yellow.",
+              "rubric": "Đạt 0,5 đ khi nêu rõ cả 2 ý: tên đồ vật (school bag, book) VÀ đúng màu sắc (green, yellow) bằng câu tiếng Anh dễ hiểu.",
+              "explanationVi": "Cần nói đủ 2 ý: có cặp sách màu xanh lá và quyển sách màu vàng."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
