@@ -3,658 +3,975 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luyện thi Tiếng Anh lớp 3 — Cuối học kì 1 (2026–2027)</title>
+<title>Phiếu luyện thi Tiếng Anh lớp 3 cuối học kì 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f9ff;
-    --card: #ffffff;
-    --ink: #1e293b;
-    --muted: #64748b;
-    --primary: #0ea5e9;
-    --primary-dark: #0284c7;
-    --primary-soft: #e0f2fe;
-    --accent: #f59e0b;
-    --accent-soft: #fef3c7;
-    --ok: #16a34a;
-    --ok-soft: #dcfce7;
-    --bad: #dc2626;
-    --bad-soft: #fee2e2;
-    --warn: #ea580c;
-    --warn-soft: #ffedd5;
-    --border: #dbeafe;
-    --shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
-    --radius: 18px;
+    --desk: #eef4f0;
+    --paper: #ffffff;
+    --paper-tint: #f6faf7;
+    --board: #1b4d3e;
+    --board-deep: #133a2e;
+    --ink: #162320;
+    --muted: #52665e;
+    --pen: #1e4fd6;
+    --pen-soft: #e8f0fe;
+    --gold: #c97f0a;
+    --gold-soft: #fef4db;
+    --stamp-ok: #15803d;
+    --ok-soft: #e7f7ed;
+    --stamp-err: #c82333;
+    --err-soft: #fdecec;
+    --rule: #d4e2da;
+    --rule-strong: #b6cabd;
   }
 
   * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
+
+  html {
+    background: var(--desk);
     color: var(--ink);
-    font-family: "Segoe UI", "Nunito", system-ui, -apple-system, Roboto, sans-serif;
-    font-size: 17px;
-    line-height: 1.5;
+    font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(27, 77, 62, 0.05) 0, rgba(27, 77, 62, 0.05) 180px, transparent 181px),
+      var(--desk);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, .display-font {
+    font-family: "Baloo 2", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.01em;
   }
 
   button, input, textarea, select {
     font-family: inherit;
     font-size: inherit;
+    color: inherit;
   }
 
-  .app-shell {
-    max-width: 1120px;
+  :focus-visible {
+    outline: 3px solid var(--pen);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .shell {
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 16px 16px 64px;
+    padding: 20px 18px 64px;
   }
 
-  /* Header / Home */
-  .hero {
-    background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 55%, #22c55e 100%);
-    color: #fff;
-    border-radius: 24px;
-    padding: 28px 28px 26px;
-    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.25);
-    margin-bottom: 22px;
-  }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.22);
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .hero h1 {
-    margin: 0 0 8px;
-    font-size: clamp(24px, 3.5vw, 34px);
-    line-height: 1.2;
-  }
-  .hero p {
-    margin: 0;
-    font-size: 17px;
-    opacity: 0.96;
+  .view-enter {
+    animation: sheetIn 0.24s ease-out;
   }
 
-  .panel {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
+  @keyframes sheetIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  .mode-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin-top: 12px;
-  }
-  .mode-card {
-    border: 3px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 16px 18px;
-    cursor: pointer;
-    background: #fff;
-    text-align: left;
-    transition: all 0.15s ease;
-    display: block;
-    width: 100%;
-  }
-  .mode-card:hover { border-color: #7dd3fc; transform: translateY(-1px); }
-  .mode-card.active {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.18);
-  }
-  .mode-title {
-    font-size: 19px;
-    font-weight: 800;
-    margin-bottom: 4px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .mode-desc {
-    font-size: 15px;
-    color: #334155;
-    margin: 0;
-  }
-
-  .exam-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 16px;
-    margin-top: 12px;
-  }
-  .exam-card {
-    background: #fff;
-    border: 2px solid var(--border);
-    border-radius: 18px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .exam-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-  }
-  .exam-card h3 {
-    margin: 0 0 6px;
-    font-size: 20px;
-    color: var(--primary-dark);
-  }
-  .exam-card p {
-    margin: 0 0 10px;
-    font-size: 15px;
-    color: var(--muted);
-  }
-  .meta-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #f1f5f9;
-    color: #334155;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .pill.blue { background: var(--primary-soft); color: var(--primary-dark); }
-  .pill.green { background: var(--ok-soft); color: var(--ok); }
-  .pill.amber { background: var(--accent-soft); color: #b45309; }
-  .pill.red { background: var(--bad-soft); color: var(--bad); }
-
-  /* Buttons */
+  /* -------------------------------------------------------------
+     Buttons (tactile flat classroom style)
+  ------------------------------------------------------------- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 48px;
-    padding: 10px 18px;
-    border-radius: 14px;
-    border: none;
-    font-size: 16px;
+    min-height: 46px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
     font-weight: 700;
+    font-size: 15px;
     cursor: pointer;
-    transition: all 0.14s ease;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
   }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
-  .btn-success { background: var(--ok); color: #fff; }
-  .btn-success:hover:not(:disabled) { background: #15803d; }
-  .btn-danger { background: var(--bad); color: #fff; }
-  .btn-danger:hover:not(:disabled) { background: #b91c1c; }
-  .btn-soft { background: #e2e8f0; color: var(--ink); }
-  .btn-soft:hover:not(:disabled) { background: #cbd5e1; }
-  .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
-  .btn-outline:hover:not(:disabled) { background: var(--primary-soft); }
-  .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
 
-  /* Sticky Top Bar in Exam */
-  .topbar {
-    position: sticky;
-    top: 8px;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    border: 2px solid var(--border);
-    border-radius: 18px;
-    padding: 10px 14px;
+  .btn:hover:not(:disabled) {
+    background: var(--paper-tint);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  .btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-board {
+    background: var(--board);
+    color: #ffffff;
+    border-color: var(--board-deep);
+    box-shadow: 2px 2px 0 var(--board-deep);
+  }
+  .btn-board:hover:not(:disabled) { background: #235f4d; }
+
+  .btn-pen {
+    background: var(--pen);
+    color: #ffffff;
+    border-color: #16389c;
+    box-shadow: 2px 2px 0 #16389c;
+  }
+  .btn-pen:hover:not(:disabled) { background: #1a44bb; }
+
+  .btn-ok {
+    background: var(--stamp-ok);
+    color: #ffffff;
+    border-color: #0e5c2b;
+    box-shadow: 2px 2px 0 #0e5c2b;
+  }
+
+  .btn-err {
+    background: var(--stamp-err);
+    color: #ffffff;
+    border-color: #8f1824;
+    box-shadow: 2px 2px 0 #8f1824;
+  }
+
+  .btn-quiet {
+    background: var(--paper-tint);
+    border-color: var(--rule-strong);
+    box-shadow: none;
+    color: var(--ink);
+  }
+  .btn-quiet:hover:not(:disabled) { background: #e5efe9; }
+
+  .btn-sm {
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    box-shadow: 1.5px 1.5px 0 var(--ink);
+  }
+  .btn-quiet.btn-sm { box-shadow: none; }
+
+  /* -------------------------------------------------------------
+     Home Screen — Chalkboard Header & Workbook Shelf
+  ------------------------------------------------------------- */
+  .chalkboard-header {
+    background: var(--board);
+    color: #ffffff;
+    border: 3px solid var(--board-deep);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 4px 4px 0 var(--board-deep);
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    margin-bottom: 14px;
-  }
-  .topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .topbar-title {
-    font-weight: 800;
-    font-size: 17px;
-    color: var(--primary-dark);
-  }
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .timer-box {
-    background: #0f172a;
-    color: #fff;
-    padding: 8px 14px;
-    border-radius: 12px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    font-size: 18px;
-    min-width: 96px;
-    text-align: center;
-  }
-  .timer-box.warning {
-    background: var(--bad);
-    animation: pulse 1.2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.04); }
+    align-items: flex-end;
+    gap: 20px;
   }
 
-  /* Section tabs */
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
+  .chalkboard-copy {
+    max-width: 64ch;
   }
-  @media (max-width: 680px) {
-    .tabs { grid-template-columns: repeat(2, 1fr); }
-  }
-  .tab-btn {
-    border: 2px solid var(--border);
-    background: #fff;
-    border-radius: 14px;
-    padding: 10px 12px;
-    cursor: pointer;
+
+  .chalkboard-copy h1 {
+    margin: 0 0 6px;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.12;
     font-weight: 800;
-    color: #334155;
+  }
+
+  .chalkboard-copy p {
+    margin: 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 62ch;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--board-deep);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .mode-opt {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    min-height: 44px;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+
+  .mode-opt.active {
+    background: #ffffff;
+    color: var(--board-deep);
+  }
+
+  .mode-strip {
+    margin: 14px 0 28px;
+    padding: 12px 16px;
+    background: var(--paper);
+    border: 2px solid var(--rule-strong);
+    border-left: 6px solid var(--pen);
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .shelf-heading {
+    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .shelf-heading span {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .workbook-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+
+  .booklet {
+    position: relative;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px 14px 14px 10px;
+    padding: 20px 20px 18px 26px;
+    box-shadow: 3px 3px 0 var(--ink);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    min-height: 60px;
-    transition: all 0.14s ease;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
   }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary-dark);
-    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
-  }
-  .tab-sub { font-size: 13px; font-weight: 600; opacity: 0.88; }
 
-  /* Navigator Grid */
-  .nav-panel {
-    background: #fff;
-    border: 2px solid var(--border);
-    border-radius: 16px;
+  .booklet-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: var(--spine-color, var(--board));
+  }
+
+  .booklet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .booklet h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--ink);
+  }
+
+  .booklet p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+
+  .booklet-meta {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .stamp {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1.5px solid currentColor;
+  }
+  .stamp-ok { background: var(--ok-soft); color: var(--stamp-ok); }
+  .stamp-progress { background: var(--gold-soft); color: var(--gold); }
+  .stamp-err { background: var(--err-soft); color: var(--stamp-err); }
+  .stamp-pen { background: var(--pen-soft); color: var(--pen); }
+  .stamp-muted { background: var(--paper-tint); color: var(--muted); border-color: var(--rule-strong); }
+
+  .booklet-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .booklet-actions .btn-main {
+    flex: 1;
+  }
+
+  /* -------------------------------------------------------------
+     Exam Workspace — Two-column desk layout
+  ------------------------------------------------------------- */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 288px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .sheet {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 rgba(22, 35, 32, 0.14);
+    overflow: hidden;
+  }
+
+  .sheet-head {
+    background: var(--paper-tint);
+    border-bottom: 2px solid var(--rule-strong);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sheet-head h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .sheet-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+
+  .sheet-body {
+    padding: 8px 24px 28px;
+  }
+
+  /* Sticky Right Answer Slip Rail */
+  .rail {
+    position: sticky;
+    top: 16px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rail-clock-wrap {
+    background: var(--board);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rail-clock-wrap.warning {
+    background: var(--stamp-err);
+  }
+
+  .rail-clock {
+    font-family: "Baloo 2", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rail-mode-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .rail-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rail-tab {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--rule-strong);
+    background: var(--paper-tint);
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .rail-tab.active {
+    background: var(--pen-soft);
+    border-color: var(--pen);
+    color: var(--pen);
+  }
+
+  .rail-tab-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .rail-tab.active .rail-tab-count { color: var(--pen); }
+
+  .rail-grid-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .q-dot {
+    height: 34px;
+    border-radius: 7px;
+    border: 1.5px solid var(--rule-strong);
+    background: var(--paper);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+  }
+
+  .q-dot.done {
+    background: var(--pen);
+    border-color: var(--pen);
+    color: #ffffff;
+  }
+
+  .q-dot.flagged {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: #804f04;
+  }
+
+  .q-dot.correct {
+    background: var(--stamp-ok);
+    border-color: var(--stamp-ok);
+    color: #ffffff;
+  }
+
+  .q-dot.wrong {
+    background: var(--stamp-err);
+    border-color: var(--stamp-err);
+    color: #ffffff;
+  }
+
+  .q-dot.pending {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: #804f04;
+  }
+
+  .rail-legend {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    line-height: 1.3;
+  }
+
+  /* -------------------------------------------------------------
+     Scoreboard Banner (Post-submit)
+  ------------------------------------------------------------- */
+  .result-banner {
+    background: var(--board);
+    color: #ffffff;
+    padding: 22px 24px;
+    border-bottom: 3px solid var(--board-deep);
+  }
+
+  .result-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .result-score {
+    font-family: "Baloo 2", sans-serif;
+    font-size: clamp(36px, 5vw, 50px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 2px 0 4px;
+  }
+
+  .result-skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .result-skill {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .result-skill-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .result-skill-val {
+    font-family: "Baloo 2", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  /* -------------------------------------------------------------
+     Parts & Questions (flat ruled notebook style, no nested boxes)
+  ------------------------------------------------------------- */
+  .part-block {
+    padding: 20px 0 8px;
+  }
+
+  .part-block + .part-block {
+    border-top: 2px dashed var(--rule-strong);
+  }
+
+  .part-title {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--board);
+  }
+
+  .part-inst {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 72ch;
+  }
+
+  /* Classroom Audio Tape Bar */
+  .audio-bar {
+    background: var(--paper-tint);
+    border: 2px solid var(--rule-strong);
+    border-radius: 12px;
     padding: 12px 14px;
     margin-bottom: 16px;
   }
-  .nav-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: var(--muted);
-    font-weight: 700;
-  }
-  .q-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .q-dot {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    border: 2px solid #cbd5e1;
-    background: #fff;
-    font-weight: 800;
-    font-size: 14px;
-    color: #475569;
-    cursor: pointer;
-    position: relative;
-  }
-  .q-dot.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
-  .q-dot.flagged { border-color: var(--accent); background: var(--accent-soft); color: #92400e; }
-  .q-dot.flagged::after {
-    content: "🚩";
-    position: absolute;
-    font-size: 10px;
-    top: -6px;
-    right: -5px;
-  }
-  .q-dot.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-  .q-dot.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-  .q-dot.pending { background: var(--accent-soft); border-color: var(--accent); color: #b45309; }
 
-  /* Part & Question Cards */
-  .part-card {
-    background: #fff;
-    border: 2px solid var(--border);
-    border-radius: 20px;
-    padding: 20px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow);
-  }
-  .part-title {
-    margin: 0 0 4px;
-    font-size: 21px;
-    color: var(--primary-dark);
-  }
-  .part-inst {
-    margin: 0 0 14px;
-    color: #475569;
-    font-size: 15px;
-  }
-
-  /* Audio Player */
-  .audio-box {
-    background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
-    border: 2px solid #7dd3fc;
-    border-radius: 16px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
-  }
   .audio-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-  }
-  .audio-progress {
-    flex: 1;
-    min-width: 160px;
-    height: 10px;
-    accent-color: var(--primary-dark);
-  }
-  .audio-status {
-    font-size: 14px;
-    font-weight: 700;
-    color: #0369a1;
-    margin-top: 6px;
+    gap: 8px;
   }
 
-  /* Transcript & Passage */
-  .transcript-box, .passage-box, .bank-box {
-    background: #fffbeb;
-    border: 2px dashed #f59e0b;
-    border-radius: 14px;
-    padding: 14px 16px;
+  .audio-scrub {
+    flex: 1;
+    min-width: 150px;
+    accent-color: var(--board);
+    cursor: pointer;
+  }
+
+  .audio-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--board);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .audio-status {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Passage, Banks & Transcript */
+  .passage-clip {
+    background: #f5fbf7;
+    border-left: 5px solid var(--board);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
     margin: 12px 0 16px;
+    font-size: 17px;
+    line-height: 1.72;
+    max-width: 72ch;
   }
-  .passage-box {
-    background: #f0fdf4;
-    border-style: solid;
-    border-color: #86efac;
-    font-size: 18px;
-    line-height: 1.7;
+
+  .passage-title {
+    font-family: "Baloo 2", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--board);
+    margin: 0 0 4px;
   }
-  .bank-box {
-    background: #f8fafc;
-    border-style: solid;
-    border-color: #cbd5e1;
+
+  .bank-clip {
+    background: var(--paper-tint);
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0 16px;
   }
-  .bank-items {
+
+  .bank-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     margin-top: 8px;
   }
-  .bank-chip {
-    background: #fff;
-    border: 2px solid #94a3b8;
-    border-radius: 10px;
-    padding: 6px 12px;
-    font-weight: 700;
-    color: #1e293b;
+
+  .bank-item {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 15px;
+    font-weight: 600;
   }
 
-  /* Question Item */
-  .q-card {
-    border: 2px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
-    background: #fff;
-    scroll-margin-top: 100px;
+  .transcript-clip {
+    background: var(--gold-soft);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin: 16px 0 6px;
+    font-size: 15px;
   }
-  .q-card.correct { border-color: var(--ok); background: #f0fdf4; }
-  .q-card.wrong { border-color: var(--bad); background: #fef2f2; }
-  .q-card.pending { border-color: var(--accent); background: #fffbeb; }
+
+  .transcript-line { margin-bottom: 4px; }
+
+  /* Question rows */
+  .q-row {
+    padding: 18px 12px;
+    border-bottom: 1.5px solid var(--rule);
+    scroll-margin-top: 88px;
+    border-radius: 8px;
+  }
+
+  .q-row:last-child { border-bottom: none; }
+  .q-row.correct { background: var(--ok-soft); }
+  .q-row.wrong { background: var(--err-soft); }
+  .q-row.pending { background: var(--gold-soft); }
 
   .q-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .q-prompt {
-    font-size: 19px;
-    font-weight: 800;
-    color: #0f172a;
-    margin: 4px 0 0;
-  }
-  .q-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    gap: 12px;
     flex-wrap: wrap;
   }
 
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .q-num {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    background: var(--board);
+    color: #ffffff;
+    padding: 2px 10px;
+    border-radius: 6px;
+  }
+
+  .q-prompt {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin: 0;
+    max-width: 68ch;
+  }
+
+  .q-tools {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  /* Pure SVG Illustration Frame */
   .svg-frame {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #f8fafc;
-    border: 2px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 8px;
-    margin: 8px 0;
+    margin: 10px 0 4px;
     max-width: 100%;
   }
+
   .svg-frame svg {
     display: block;
     max-width: 100%;
     height: auto;
   }
+
   .combo-wrap {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
-    justify-content: center;
   }
 
   /* Options */
   .opt-grid-pics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
     margin-top: 10px;
   }
+
   .opt-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 10px;
     margin-top: 10px;
   }
+
   .opt-btn {
-    border: 3px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 12px 14px;
-    background: #fff;
+    border: 2px solid var(--rule-strong);
+    border-radius: 10px;
+    background: var(--paper);
+    padding: 10px 12px;
     cursor: pointer;
-    font-weight: 700;
-    font-size: 17px;
-    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 54px;
+    min-height: 52px;
     text-align: center;
-    transition: all 0.14s ease;
+    transition: border-color 0.12s ease, background 0.12s ease;
   }
+
   .opt-list .opt-btn {
     flex-direction: row;
     justify-content: flex-start;
     text-align: left;
   }
-  .opt-btn:hover:not(:disabled) { border-color: #7dd3fc; background: #f0f9ff; }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--pen);
+    background: var(--paper-tint);
+  }
+
   .opt-btn.selected {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    color: var(--primary-dark);
+    border-color: var(--pen);
+    background: var(--pen-soft);
+    color: var(--pen);
   }
+
   .opt-btn.is-correct {
-    border-color: var(--ok);
+    border-color: var(--stamp-ok);
     background: var(--ok-soft);
-    color: #14532d;
+    color: #0e5c2b;
   }
+
   .opt-btn.is-wrong {
-    border-color: var(--bad);
-    background: var(--bad-soft);
-    color: #7f1d1d;
+    border-color: var(--stamp-err);
+    background: var(--err-soft);
+    color: #8f1824;
   }
+
   .opt-key {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: #e2e8f0;
-    color: #0f172a;
-    font-weight: 800;
-    font-size: 15px;
-    padding: 0 6px;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--paper-tint);
+    border: 1.5px solid var(--rule-strong);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    flex-shrink: 0;
   }
-  .opt-btn.selected .opt-key { background: var(--primary); color: #fff; }
-  .opt-btn.is-correct .opt-key { background: var(--ok); color: #fff; }
-  .opt-btn.is-wrong .opt-key { background: var(--bad); color: #fff; }
 
-  /* Number row */
+  .opt-btn.selected .opt-key { background: var(--pen); border-color: var(--pen); color: #fff; }
+  .opt-btn.is-correct .opt-key { background: var(--stamp-ok); border-color: var(--stamp-ok); color: #fff; }
+  .opt-btn.is-wrong .opt-key { background: var(--stamp-err); border-color: var(--stamp-err); color: #fff; }
+
+  /* Number buttons (Listen and number) */
   .num-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 10px;
   }
+
   .num-btn {
-    width: 56px;
-    height: 52px;
-    border-radius: 14px;
-    border: 3px solid #e2e8f0;
-    background: #fff;
+    width: 54px;
+    height: 48px;
+    border-radius: 10px;
+    border: 2px solid var(--rule-strong);
+    background: var(--paper);
+    font-family: "Baloo 2", sans-serif;
     font-size: 20px;
     font-weight: 800;
     cursor: pointer;
   }
-  .num-btn.selected { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
-  .num-btn.is-correct { background: var(--ok); border-color: #15803d; color: #fff; }
-  .num-btn.is-wrong { background: var(--bad); border-color: #b91c1c; color: #fff; }
+  .num-btn:hover:not(:disabled) { border-color: var(--pen); }
+  .num-btn.selected { background: var(--pen); border-color: var(--pen); color: #fff; }
+  .num-btn.is-correct { background: var(--stamp-ok); border-color: var(--stamp-ok); color: #fff; }
+  .num-btn.is-wrong { background: var(--stamp-err); border-color: var(--stamp-err); color: #fff; }
 
-  /* Writing inputs & chips */
+  /* Writing inputs & word chips */
   .text-input, .text-area {
     width: 100%;
-    border: 3px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 18px;
-    background: #fff;
+    max-width: 68ch;
+    border: 2px solid var(--rule-strong);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 17px;
+    background: var(--paper);
     margin-top: 8px;
   }
+
   .text-input:focus, .text-area:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    border-color: var(--pen);
+    box-shadow: 0 0 0 3px rgba(30, 79, 214, 0.16);
   }
+
   .chips-wrap {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 10px;
   }
+
   .word-chip {
-    border: 2px solid #7dd3fc;
-    background: #f0f9ff;
-    color: #0369a1;
-    border-radius: 12px;
-    padding: 8px 14px;
-    font-size: 17px;
+    border: 2px solid var(--pen);
+    background: var(--pen-soft);
+    color: var(--pen);
+    border-radius: 8px;
+    padding: 6px 13px;
+    font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    min-height: 44px;
+    min-height: 40px;
   }
-  .word-chip:hover:not(:disabled) { background: #bae6fd; }
-  .word-chip.used { opacity: 0.38; text-decoration: line-through; }
+
+  .word-chip.used {
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
 
   /* Speaking Recorder */
-  .rec-box {
-    background: #f8fafc;
-    border: 2px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 14px;
-    margin-top: 10px;
-  }
-  .rec-controls {
+  .rec-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-  }
-  .rec-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #ef4444;
-    display: inline-block;
-    animation: pulse 0.9s infinite;
+    gap: 8px;
+    margin-top: 10px;
   }
 
-  /* Feedback / Hint / Rubric */
-  .hint-box {
-    background: #fffbeb;
-    border-left: 5px solid #f59e0b;
-    padding: 10px 14px;
-    border-radius: 10px;
-    margin-top: 10px;
-    font-size: 15px;
-    color: #78350f;
+  .rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-block;
+    animation: recPulse 0.9s infinite;
   }
-  .explain-box {
-    background: #eff6ff;
-    border-left: 5px solid #0ea5e9;
-    padding: 10px 14px;
-    border-radius: 10px;
-    margin-top: 10px;
-    font-size: 15px;
-    color: #0c4a6e;
+
+  @keyframes recPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
   }
-  .sample-box {
-    background: #f0fdf4;
-    border: 2px solid #86efac;
-    border-radius: 12px;
-    padding: 10px 14px;
+
+  .note-box {
     margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
     font-size: 15px;
+    max-width: 68ch;
   }
+  .note-hint { background: var(--gold-soft); border-left: 4px solid var(--gold); color: #6e4504; }
+  .note-explain { background: var(--pen-soft); border-left: 4px solid var(--pen); color: #163280; }
+  .note-sample { background: var(--ok-soft); border-left: 4px solid var(--stamp-ok); color: #0e5c2b; }
+
   .manual-grade {
     display: flex;
     flex-wrap: wrap;
@@ -663,59 +980,56 @@
     margin-top: 10px;
   }
 
-  /* Scoreboard */
-  .score-hero {
-    background: linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%);
-    color: #fff;
-    border-radius: 22px;
-    padding: 24px;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 26px rgba(14, 165, 233, 0.25);
-  }
-  .score-big {
-    font-size: clamp(38px, 6vw, 56px);
-    font-weight: 900;
-    line-height: 1.05;
-  }
-  .score-skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
-    margin-top: 16px;
-  }
-  .skill-tile {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-  }
-  .skill-tile .val { font-size: 24px; font-weight: 900; }
-  .skill-tile .lbl { font-size: 14px; font-weight: 700; opacity: 0.95; }
-
-  .error-banner {
-    background: var(--bad-soft);
-    border: 2px solid #fca5a5;
-    color: #7f1d1d;
-    padding: 16px;
-    border-radius: 16px;
-    margin-top: 12px;
-  }
-
-  .section-footer {
+  .sheet-footer {
+    border-top: 2px solid var(--rule);
+    padding: 16px 24px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-top: 18px;
     flex-wrap: wrap;
+    background: var(--paper-tint);
   }
 
-  .hidden { display: none !important; }
+  .error-panel {
+    background: var(--err-soft);
+    border: 2px solid var(--stamp-err);
+    border-radius: 12px;
+    padding: 20px;
+    color: #7f1822;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    .rail {
+      position: static;
+      order: -1;
+    }
+    .q-grid {
+      grid-template-columns: repeat(9, 1fr);
+    }
+    .rail-sections {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .shell { padding: 12px 12px 48px; }
+    .chalkboard-header { padding: 20px 18px; }
+    .sheet-head, .sheet-body, .sheet-footer { padding-left: 16px; padding-right: 16px; }
+    .opt-grid-pics { grid-template-columns: 1fr; }
+    .result-skills { grid-template-columns: repeat(2, 1fr); }
+    .q-grid { grid-template-columns: repeat(6, 1fr); }
+  }
 </style>
 </head>
 <body>
-<div class="app-shell" id="app">
-  <div class="panel">Đang tải dữ liệu đề thi...</div>
+<div class="shell" id="app">
+  <div class="sheet" style="padding:24px;">Đang tải danh sách đề thi...</div>
 </div>
 
 <script>
@@ -723,37 +1037,37 @@
   "use strict";
 
   const STORAGE_PREFIX = "g3_hk1_exam_v1_";
+  const SPINE_COLORS = ["#1b4d3e", "#1e4fd6", "#c96a1b", "#6d3ec2", "#0e7c7b", "#b83a5e"];
   const COLOUR_HEX = {
-    red: "#ef4444",
+    red: "#dc2626",
     blue: "#2563eb",
-    green: "#22c55e",
+    green: "#16a34a",
     yellow: "#facc15",
     orange: "#f97316",
-    brown: "#92400e",
+    brown: "#8b4513",
     black: "#1e293b",
     white: "#ffffff"
   };
 
   const SECTION_META = [
-    { key: "listening", icon: "🎧", label: "Listening", labelVi: "Nghe" },
-    { key: "reading",   icon: "📖", label: "Reading",   labelVi: "Đọc" },
-    { key: "writing",   icon: "✍️", label: "Writing",   labelVi: "Viết" },
-    { key: "speaking",  icon: "🗣️", label: "Speaking",  labelVi: "Nói" }
+    { key: "listening", label: "Listening", labelVi: "Nghe" },
+    { key: "reading",   label: "Reading",   labelVi: "Đọc" },
+    { key: "writing",   label: "Writing",   labelVi: "Viết" },
+    { key: "speaking",  label: "Speaking",  labelVi: "Nói" }
   ];
 
-  // Global app state
   let manifest = [];
-  let currentMode = "practice"; // "exam" | "practice"
+  let currentMode = "practice";
   let currentExam = null;
   let state = null;
   let timerHandle = null;
   let currentSection = "listening";
-  let showHintsMap = {};      // practice mode per-question hint toggle
-  let showSampleMap = {};     // practice mode speaking sample peek
-  let recordingMap = {};      // qId -> { blobUrl, error }
-  let activeRecorder = null;  // { qId, recorder, stream, chunks, sec, timer }
+  let showHintsMap = {};
+  let showSampleMap = {};
+  let recordingMap = {};
+  let activeRecorder = null;
   let speechState = { key: null, playing: false };
-  let audioEls = {};          // partId or qId -> { el, useFallback, duration, current }
+  let audioEls = {};
 
   const appEl = document.getElementById("app");
 
@@ -770,7 +1084,12 @@
   }
 
   function fmtPts(n) {
-    return Number(n || 0).toFixed(2).replace(/\.00$/, ",0").replace(/\.50$/, ",5").replace(/\.25$/, ",25").replace(/\.75$/, ",75").replace(".", ",");
+    return Number(n || 0).toFixed(2)
+      .replace(/\.00$/, ",0")
+      .replace(/\.50$/, ",5")
+      .replace(/\.25$/, ",25")
+      .replace(/\.75$/, ",75")
+      .replace(".", ",");
   }
 
   function fmtScore10(n) {
@@ -812,7 +1131,7 @@
     try {
       localStorage.setItem(storageKey(currentExam.id, state.mode), JSON.stringify(state));
     } catch {
-      // ignore quota errors
+      // ignore storage quota errors
     }
   }
 
@@ -831,66 +1150,73 @@
   }
 
   /* -------------------------------------------------------------
-     Inline SVG Illustration Registry
+     Pure-SVG Textbook Illustration Registry (zero platform emojis)
   ------------------------------------------------------------- */
-  function wrapSvg(inner, bg = "#ffffff") {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" width="160" height="116" role="img" aria-label="Minh họa">
-      <rect x="2" y="2" width="176" height="126" rx="14" fill="${bg}" stroke="#dbeafe" stroke-width="3"/>
+  function wrapSvg(inner, bg = "#f9fcfa") {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" width="164" height="118" role="img" aria-label="Hình minh họa">
+      <rect x="2" y="2" width="176" height="126" rx="12" fill="${bg}" stroke="#c2d6ca" stroke-width="2.5"/>
       ${inner}
     </svg>`;
   }
 
   function drawSingleSchoolThing(name, colorName, cx, cy, scale = 1) {
-    const c = COLOUR_HEX[colorName] || "#3b82f6";
-    const stroke = colorName === "white" ? "#475569" : "#1e293b";
+    const c = COLOUR_HEX[colorName] || "#2563eb";
+    const ink = "#162320";
+    const tick = colorName === "black" ? "#f1f5f9" : "#162320";
     let body = "";
     switch (name) {
       case "ruler":
-        body = `<rect x="-52" y="-12" width="104" height="24" rx="4" fill="${c}" stroke="${stroke}" stroke-width="3"/>` +
-          [-40,-28,-16,-4,8,20,32,44].map((x, i) => `<line x1="${x}" y1="-12" x2="${x}" y2="${i%2===0?0:-4}" stroke="${colorName==='black'?'#fff':'#1e293b'}" stroke-width="2.5"/>`).join("");
+        body = `<rect x="-54" y="-13" width="108" height="26" rx="4" fill="${c}" stroke="${ink}" stroke-width="2.8"/>` +
+          [-42,-30,-18,-6,6,18,30,42].map((x, i) =>
+            `<line x1="${x}" y1="-13" x2="${x}" y2="${i % 2 === 0 ? 1 : -4}" stroke="${tick}" stroke-width="2.4"/>`
+          ).join("");
         break;
       case "pencil":
-        body = `<rect x="-42" y="-9" width="70" height="18" rx="3" fill="${c}" stroke="${stroke}" stroke-width="3"/>
-          <polygon points="28,-9 52,0 28,9" fill="#fde68a" stroke="${stroke}" stroke-width="3"/>
-          <polygon points="44,-3 52,0 44,3" fill="#1e293b"/>
-          <rect x="-50" y="-9" width="10" height="18" rx="3" fill="#fca5a5" stroke="${stroke}" stroke-width="2.5"/>`;
+        body = `<rect x="-42" y="-9" width="70" height="18" rx="2" fill="${c}" stroke="${ink}" stroke-width="2.8"/>
+          <polygon points="28,-9 53,0 28,9" fill="#fde68a" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="44,-3 53,0 44,3" fill="#162320"/>
+          <rect x="-52" y="-9" width="11" height="18" rx="3" fill="#f9a8d4" stroke="${ink}" stroke-width="2.5"/>
+          <rect x="-43" y="-9" width="5" height="18" fill="#cbd5e1" stroke="${ink}" stroke-width="2"/>`;
         break;
       case "pen":
-        body = `<rect x="-44" y="-7" width="74" height="14" rx="5" fill="${c}" stroke="${stroke}" stroke-width="3"/>
-          <rect x="-38" y="-11" width="24" height="4" rx="2" fill="${c}" stroke="${stroke}" stroke-width="2"/>
-          <polygon points="30,-6 48,0 30,6" fill="#cbd5e1" stroke="${stroke}" stroke-width="2.5"/>`;
+        body = `<rect x="-46" y="-7.5" width="76" height="15" rx="6" fill="${c}" stroke="${ink}" stroke-width="2.8"/>
+          <rect x="-36" y="-12" width="24" height="4.5" rx="2" fill="${c}" stroke="${ink}" stroke-width="2"/>
+          <polygon points="30,-6 49,0 30,6" fill="#cbd5e1" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="48" cy="0" r="1.8" fill="#162320"/>`;
         break;
       case "book":
-        body = `<rect x="-32" y="-38" width="64" height="76" rx="6" fill="${c}" stroke="${stroke}" stroke-width="3"/>
-          <rect x="-32" y="-38" width="12" height="76" rx="3" fill="rgba(0,0,0,0.16)" stroke="${stroke}" stroke-width="2"/>
-          <rect x="-12" y="-22" width="34" height="16" rx="3" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
-          <line x1="-12" y1="8" x2="22" y2="8" stroke="${colorName==='black'?'#94a3b8':'rgba(255,255,255,0.75)'}" stroke-width="3"/>`;
+        body = `<rect x="-32" y="-38" width="64" height="76" rx="5" fill="${c}" stroke="${ink}" stroke-width="2.8"/>
+          <rect x="-32" y="-38" width="13" height="76" rx="3" fill="rgba(0,0,0,0.18)" stroke="${ink}" stroke-width="2"/>
+          <rect x="-12" y="-22" width="34" height="18" rx="3" fill="#ffffff" stroke="${ink}" stroke-width="2"/>
+          <line x1="-12" y1="9" x2="22" y2="9" stroke="${colorName === 'white' ? '#94a3b8' : 'rgba(255,255,255,0.75)'}" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-12" y1="20" x2="14" y2="20" stroke="${colorName === 'white' ? '#94a3b8' : 'rgba(255,255,255,0.75)'}" stroke-width="3" stroke-linecap="round"/>`;
         break;
       case "notebook":
-        body = `<rect x="-30" y="-36" width="60" height="72" rx="6" fill="${c}" stroke="${stroke}" stroke-width="3"/>
-          ${[-26,-13,0,13,26].map(y => `<circle cx="-30" cy="${y}" r="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>`).join("")}
-          <line x1="-16" y1="-16" x2="20" y2="-16" stroke="${colorName==='white'?'#94a3b8':'rgba(255,255,255,0.7)'}" stroke-width="3"/>
-          <line x1="-16" y1="-2" x2="20" y2="-2" stroke="${colorName==='white'?'#94a3b8':'rgba(255,255,255,0.7)'}" stroke-width="3"/>
-          <line x1="-16" y1="12" x2="12" y2="12" stroke="${colorName==='white'?'#94a3b8':'rgba(255,255,255,0.7)'}" stroke-width="3"/>`;
+        body = `<rect x="-30" y="-36" width="60" height="72" rx="5" fill="${c}" stroke="${ink}" stroke-width="2.8"/>
+          ${[-26,-13,0,13,26].map(y => `<circle cx="-30" cy="${y}" r="4.5" fill="#e2e8f0" stroke="${ink}" stroke-width="2"/>`).join("")}
+          <line x1="-15" y1="-16" x2="20" y2="-16" stroke="${colorName === 'white' ? '#94a3b8' : 'rgba(255,255,255,0.75)'}" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-15" y1="-2" x2="20" y2="-2" stroke="${colorName === 'white' ? '#94a3b8' : 'rgba(255,255,255,0.75)'}" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-15" y1="12" x2="12" y2="12" stroke="${colorName === 'white' ? '#94a3b8' : 'rgba(255,255,255,0.75)'}" stroke-width="3" stroke-linecap="round"/>`;
         break;
       case "eraser":
-        body = `<rect x="-36" y="-18" width="72" height="36" rx="7" fill="${c}" stroke="${stroke}" stroke-width="3"/>
-          <rect x="6" y="-18" width="30" height="36" rx="6" fill="#93c5fd" stroke="${stroke}" stroke-width="3"/>`;
+        body = `<rect x="-36" y="-19" width="72" height="38" rx="7" fill="${c}" stroke="${ink}" stroke-width="2.8"/>
+          <rect x="6" y="-19" width="30" height="38" rx="6" fill="#60a5fa" stroke="${ink}" stroke-width="2.6"/>
+          <line x1="6" y1="-19" x2="6" y2="19" stroke="${ink}" stroke-width="2.6"/>`;
         break;
       case "pencil_case":
-        body = `<rect x="-46" y="-22" width="92" height="44" rx="14" fill="${c}" stroke="${stroke}" stroke-width="3"/>
-          <line x1="-38" y1="0" x2="38" y2="0" stroke="${colorName==='black'?'#cbd5e1':'#1e293b'}" stroke-width="3" stroke-dasharray="6,4"/>
-          <rect x="28" y="-5" width="12" height="10" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="2"/>`;
+        body = `<rect x="-46" y="-22" width="92" height="44" rx="14" fill="${c}" stroke="${ink}" stroke-width="2.8"/>
+          <line x1="-38" y1="0" x2="38" y2="0" stroke="${tick}" stroke-width="2.8" stroke-dasharray="6,4"/>
+          <rect x="28" y="-5" width="12" height="10" rx="3" fill="#facc15" stroke="${ink}" stroke-width="2"/>`;
         break;
       case "school_bag":
-        body = `<path d="M-16,-34 C-16,-48 16,-48 16,-34" fill="none" stroke="${stroke}" stroke-width="6"/>
-          <rect x="-34" y="-32" width="68" height="72" rx="16" fill="${c}" stroke="${stroke}" stroke-width="3"/>
-          <rect x="-24" y="4" width="48" height="26" rx="8" fill="rgba(255,255,255,0.22)" stroke="${stroke}" stroke-width="2.5"/>
-          <rect x="-26" y="-24" width="52" height="20" rx="7" fill="rgba(0,0,0,0.12)" stroke="${stroke}" stroke-width="2.5"/>
-          <circle cx="0" cy="-14" r="4.5" fill="#facc15" stroke="#1e293b" stroke-width="2"/>`;
+        body = `<path d="M-16,-34 C-16,-48 16,-48 16,-34" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
+          <rect x="-34" y="-32" width="68" height="72" rx="15" fill="${c}" stroke="${ink}" stroke-width="2.8"/>
+          <rect x="-24" y="4" width="48" height="26" rx="8" fill="rgba(255,255,255,0.22)" stroke="${ink}" stroke-width="2.4"/>
+          <rect x="-26" y="-24" width="52" height="20" rx="7" fill="rgba(0,0,0,0.12)" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="0" cy="-14" r="4.5" fill="#facc15" stroke="${ink}" stroke-width="2"/>`;
         break;
       default:
-        body = `<circle cx="0" cy="0" r="24" fill="${c}" stroke="${stroke}" stroke-width="3"/>`;
+        body = `<circle cx="0" cy="0" r="24" fill="${c}" stroke="${ink}" stroke-width="2.8"/>`;
     }
     return `<g transform="translate(${cx},${cy}) scale(${scale})">${body}</g>`;
   }
@@ -910,205 +1236,304 @@
       const startX = 90 - ((n - 1) * spacing) / 2;
       for (let i = 0; i < n; i++) {
         const x = startX + i * spacing;
-        candles.push(`<rect x="${x-2.5}" y="34" width="5" height="22" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1"/>
-          <ellipse cx="${x}" cy="29" rx="3" ry="5" fill="#facc15"/>`);
+        candles.push(`<rect x="${x-2.4}" y="34" width="4.8" height="22" rx="2" fill="#38bdf8" stroke="#162320" stroke-width="1.2"/>
+          <ellipse cx="${x}" cy="28" rx="3" ry="5" fill="#facc15" stroke="#c97f0a" stroke-width="1"/>`);
       }
       return wrapSvg(`
         ${candles.join("")}
-        <rect x="34" y="54" width="112" height="54" rx="14" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
-        <path d="M34,70 Q50,82 66,70 T98,70 T130,70 L146,70 L146,56 Q146,54 134,54 L46,54 Q34,54 34,56 Z" fill="#f9a8d4"/>
-        <circle cx="90" cy="88" r="16" fill="#fff" stroke="#0ea5e9" stroke-width="3"/>
-        <text x="90" y="95" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">${n}</text>
-      `, "#fff7ed");
+        <rect x="32" y="54" width="116" height="54" rx="12" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+        <path d="M32,70 Q48,82 64,70 T96,70 T128,70 L148,70 L148,56 Q148,54 136,54 L44,54 Q32,54 32,56 Z" fill="#f9a8d4" stroke="#162320" stroke-width="1.8"/>
+        <circle cx="90" cy="88" r="16" fill="#ffffff" stroke="#1b4d3e" stroke-width="2.8"/>
+        <text x="90" y="95" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="22" font-weight="800" fill="#1b4d3e">${n}</text>
+      `, "#fffaf0");
     }
 
     if (spec.type === "colour") {
       const c = COLOUR_HEX[spec.color] || "#f97316";
-      const stroke = spec.color === "white" ? "#475569" : "#1e293b";
       return wrapSvg(`
-        <path d="M52,72 C34,52 54,28 84,36 C106,18 142,36 132,64 C150,84 128,110 98,100 C74,116 40,98 52,72 Z" fill="${c}" stroke="${stroke}" stroke-width="4"/>
-        <circle cx="136" cy="36" r="7" fill="${c}" stroke="${stroke}" stroke-width="2.5"/>
-        <circle cx="42" cy="94" r="6" fill="${c}" stroke="${stroke}" stroke-width="2.5"/>
-      `, "#f8fafc");
+        <path d="M52,72 C34,52 54,28 84,36 C106,18 142,36 132,64 C150,84 128,110 98,100 C74,116 40,98 52,72 Z" fill="${c}" stroke="#162320" stroke-width="3.2"/>
+        <circle cx="136" cy="36" r="7" fill="${c}" stroke="#162320" stroke-width="2.5"/>
+        <circle cx="42" cy="94" r="6" fill="${c}" stroke="#162320" stroke-width="2.5"/>
+      `);
     }
 
     if (spec.type === "school_thing") {
       const cnt = Number(spec.count || 1);
-      if (cnt === 1) {
-        return wrapSvg(drawSingleSchoolThing(spec.name, spec.color, 90, 68, 1.05));
-      } else if (cnt === 2) {
-        return wrapSvg(
-          drawSingleSchoolThing(spec.name, spec.color, 54, 68, 0.8) +
-          drawSingleSchoolThing(spec.name, spec.color, 126, 68, 0.8)
-        );
-      }
+      if (cnt === 1) return wrapSvg(drawSingleSchoolThing(spec.name, spec.color, 90, 68, 1.05));
+      if (cnt === 2) return wrapSvg(drawSingleSchoolThing(spec.name, spec.color, 54, 68, 0.78) + drawSingleSchoolThing(spec.name, spec.color, 126, 68, 0.78));
       return wrapSvg(
-        drawSingleSchoolThing(spec.name, spec.color, 44, 68, 0.65) +
-        drawSingleSchoolThing(spec.name, spec.color, 90, 68, 0.65) +
-        drawSingleSchoolThing(spec.name, spec.color, 136, 68, 0.65)
+        drawSingleSchoolThing(spec.name, spec.color, 44, 68, 0.62) +
+        drawSingleSchoolThing(spec.name, spec.color, 90, 68, 0.62) +
+        drawSingleSchoolThing(spec.name, spec.color, 136, 68, 0.62)
       );
     }
 
     if (spec.type === "body") {
       const map = {
-        eye: `<ellipse cx="90" cy="65" rx="50" ry="28" fill="#fff" stroke="#1e293b" stroke-width="4"/>
-          <circle cx="90" cy="65" r="19" fill="#0ea5e9" stroke="#1e293b" stroke-width="3"/>
-          <circle cx="90" cy="65" r="9" fill="#0f172a"/><circle cx="97" cy="58" r="4" fill="#fff"/>`,
-        ear: `<path d="M98,28 C66,24 58,64 76,84 C84,94 84,106 102,104 C118,102 122,82 114,68 C108,58 118,32 98,28 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="4"/>
-          <path d="M96,46 C82,46 80,68 92,76 C98,80 96,90 104,88" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>`,
-        nose: `<path d="M88,28 C82,56 70,74 70,84 C70,98 110,98 110,84 C110,74 100,56 94,28" fill="#fed7aa" stroke="#9a3412" stroke-width="4" stroke-linejoin="round"/>
+        eye: `<ellipse cx="90" cy="65" rx="50" ry="28" fill="#ffffff" stroke="#162320" stroke-width="3.2"/>
+          <circle cx="90" cy="65" r="19" fill="#2563eb" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="90" cy="65" r="9" fill="#162320"/><circle cx="97" cy="58" r="4" fill="#ffffff"/>`,
+        ear: `<path d="M98,28 C66,24 58,64 76,84 C84,94 84,106 102,104 C118,102 122,82 114,68 C108,58 118,32 98,28 Z" fill="#fed7aa" stroke="#162320" stroke-width="3.2"/>
+          <path d="M96,46 C82,46 80,68 92,76 C98,80 96,90 104,88" fill="none" stroke="#9a3412" stroke-width="3.2" stroke-linecap="round"/>`,
+        nose: `<path d="M88,28 C82,56 70,74 70,84 C70,98 110,98 110,84 C110,74 100,56 94,28" fill="#fed7aa" stroke="#162320" stroke-width="3.2" stroke-linejoin="round"/>
           <ellipse cx="81" cy="86" rx="5" ry="3.5" fill="#7c2d12"/><ellipse cx="99" cy="86" rx="5" ry="3.5" fill="#7c2d12"/>`,
-        mouth: `<path d="M40,62 Q90,104 140,62 Q90,42 40,62 Z" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
-          <path d="M48,63 Q90,74 132,63" fill="none" stroke="#fff" stroke-width="7"/>`,
-        open_mouth: `<ellipse cx="90" cy="70" rx="36" ry="26" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
-          <rect x="64" y="49" width="52" height="10" rx="4" fill="#fff"/>
-          <ellipse cx="90" cy="84" rx="18" ry="8" fill="#fca5a5"/>
-          <text x="142" y="42" font-size="24">😮</text>`,
-        hand: `<text x="90" y="88" text-anchor="middle" font-size="72">✋</text>`,
-        touch_nose: `<circle cx="90" cy="64" r="40" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
-          <circle cx="75" cy="54" r="4.5" fill="#1e293b"/><circle cx="105" cy="54" r="4.5" fill="#1e293b"/>
-          <circle cx="90" cy="67" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
-          <path d="M74,84 Q90,94 106,84" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
-          <text x="116" y="88" font-size="34">👈</text>`,
-        touch_face: `<circle cx="90" cy="64" r="40" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
-          <circle cx="75" cy="54" r="4.5" fill="#1e293b"/><circle cx="105" cy="54" r="4.5" fill="#1e293b"/>
-          <path d="M74,80 Q90,90 106,80" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
-          <text x="42" y="82" text-anchor="middle" font-size="32">🤚</text>
-          <text x="138" y="82" text-anchor="middle" font-size="32">✋</text>`,
-        touch_hair: `<circle cx="90" cy="70" r="36" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
-          <path d="M54,66 C54,28 126,28 126,66 C114,50 66,50 54,66 Z" fill="#451a03"/>
-          <circle cx="77" cy="68" r="4" fill="#1e293b"/><circle cx="103" cy="68" r="4" fill="#1e293b"/>
-          <path d="M78,86 Q90,94 102,86" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
-          <text x="90" y="36" text-anchor="middle" font-size="28">👇</text>`,
-        touch_ears: `<circle cx="90" cy="66" r="36" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
-          <circle cx="52" cy="68" r="10" fill="#fed7aa" stroke="#b45309" stroke-width="2.5"/>
-          <circle cx="128" cy="68" r="10" fill="#fed7aa" stroke="#b45309" stroke-width="2.5"/>
-          <circle cx="76" cy="58" r="4" fill="#1e293b"/><circle cx="104" cy="58" r="4" fill="#1e293b"/>
-          <path d="M78,80 Q90,88 102,80" fill="none" stroke="#9a3412" stroke-width="3"/>
-          <text x="34" y="76" text-anchor="middle" font-size="26">👉</text>
-          <text x="146" y="76" text-anchor="middle" font-size="26">👈</text>`
+        mouth: `<path d="M40,62 Q90,104 140,62 Q90,42 40,62 Z" fill="#dc2626" stroke="#162320" stroke-width="3.2"/>
+          <path d="M48,63 Q90,74 132,63" fill="none" stroke="#ffffff" stroke-width="7"/>`,
+        open_mouth: `<circle cx="90" cy="65" r="38" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="75" cy="54" r="4.5" fill="#162320"/><circle cx="105" cy="54" r="4.5" fill="#162320"/>
+          <ellipse cx="90" cy="78" rx="16" ry="13" fill="#dc2626" stroke="#162320" stroke-width="2.5"/>
+          <rect x="78" y="67" width="24" height="5" rx="2" fill="#ffffff"/>`,
+        hand: `<g transform="translate(90,68)">
+          <rect x="-24" y="-8" width="48" height="38" rx="14" fill="#fed7aa" stroke="#162320" stroke-width="2.8"/>
+          <rect x="-24" y="-34" width="11" height="30" rx="5.5" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <rect x="-11" y="-42" width="11" height="38" rx="5.5" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <rect x="2" y="-40" width="11" height="36" rx="5.5" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <rect x="15" y="-30" width="10" height="28" rx="5" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <rect x="-36" y="-2" width="18" height="11" rx="5.5" transform="rotate(-35 -26 4)" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+        </g>`,
+        touch_nose: `<circle cx="90" cy="64" r="38" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="75" cy="54" r="4.5" fill="#162320"/><circle cx="105" cy="54" r="4.5" fill="#162320"/>
+          <circle cx="90" cy="67" r="7" fill="#fb923c" stroke="#162320" stroke-width="2.2"/>
+          <path d="M75,84 Q90,92 105,84" fill="none" stroke="#162320" stroke-width="3" stroke-linecap="round"/>
+          <path d="M144,76 L104,70" stroke="#1e4fd6" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="100,69 112,63 111,76" fill="#1e4fd6"/>`,
+        touch_face: `<circle cx="90" cy="64" r="36" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="76" cy="55" r="4" fill="#162320"/><circle cx="104" cy="55" r="4" fill="#162320"/>
+          <path d="M76,78 Q90,88 104,78" fill="none" stroke="#162320" stroke-width="3" stroke-linecap="round"/>
+          <rect x="38" y="54" width="16" height="24" rx="7" fill="#fed7aa" stroke="#162320" stroke-width="2.5"/>
+          <rect x="126" y="54" width="16" height="24" rx="7" fill="#fed7aa" stroke="#162320" stroke-width="2.5"/>`,
+        touch_hair: `<circle cx="90" cy="70" r="34" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <path d="M56,66 C56,28 124,28 124,66 C112,50 68,50 56,66 Z" fill="#451a03" stroke="#162320" stroke-width="2.5"/>
+          <circle cx="77" cy="68" r="4" fill="#162320"/><circle cx="103" cy="68" r="4" fill="#162320"/>
+          <path d="M78,86 Q90,93 102,86" fill="none" stroke="#162320" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M90,14 L90,34" stroke="#1e4fd6" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="90,40 82,29 98,29" fill="#1e4fd6"/>`,
+        touch_ears: `<circle cx="90" cy="66" r="34" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="54" cy="68" r="10" fill="#fed7aa" stroke="#162320" stroke-width="2.5"/>
+          <circle cx="126" cy="68" r="10" fill="#fed7aa" stroke="#162320" stroke-width="2.5"/>
+          <circle cx="77" cy="58" r="4" fill="#162320"/><circle cx="103" cy="58" r="4" fill="#162320"/>
+          <path d="M78,80 Q90,87 102,80" fill="none" stroke="#162320" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M26,68 L42,68 M154,68 L138,68" stroke="#1e4fd6" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="46,68 36,61 36,75" fill="#1e4fd6"/>
+          <polygon points="134,68 144,61 144,75" fill="#1e4fd6"/>`
       };
-      return wrapSvg(map[spec.name] || `<text x="90" y="84" text-anchor="middle" font-size="60">🙂</text>`, "#fffbeb");
+      return wrapSvg(map[spec.name] || `<circle cx="90" cy="65" r="32" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>`, "#fffaf0");
     }
 
     if (spec.type === "hobby") {
-      const emoji = {
-        cooking: "👩‍🍳🍳",
-        dancing: "💃🎵",
-        drawing: "✏️📄",
-        painting: "🎨🖌️",
-        running: "🏃💨",
-        singing: "🎤🎶",
-        swimming: "🏊🌊",
-        walking: "🚶🌳"
+      const map = {
+        cooking: `<rect x="48" y="64" width="84" height="36" rx="10" fill="#ef4444" stroke="#162320" stroke-width="2.8"/>
+          <rect x="34" y="68" width="14" height="8" rx="4" fill="#162320"/><rect x="132" y="68" width="14" height="8" rx="4" fill="#162320"/>
+          <rect x="52" y="54" width="76" height="12" rx="5" fill="#cbd5e1" stroke="#162320" stroke-width="2.5"/>
+          <circle cx="90" cy="49" r="6" fill="#facc15" stroke="#162320" stroke-width="2.2"/>
+          <path d="M72,42 Q66,30 72,22 M90,38 Q84,26 90,18 M108,42 Q102,30 108,22" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>`,
+        dancing: `<circle cx="90" cy="34" r="13" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <path d="M74,50 L106,50 L118,86 L62,86 Z" fill="#ec4899" stroke="#162320" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M74,52 L50,36 M106,52 L130,36" stroke="#162320" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M80,86 L74,108 M100,86 L108,108" stroke="#162320" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="140" cy="38" r="5" fill="#2563eb"/><path d="M145,38 L145,20 L156,24" fill="none" stroke="#2563eb" stroke-width="3"/>`,
+        drawing: `<rect x="40" y="26" width="84" height="78" rx="6" fill="#ffffff" stroke="#162320" stroke-width="2.6"/>
+          <path d="M56,82 Q72,46 88,72 T112,52" fill="none" stroke="#1b4d3e" stroke-width="3.5" stroke-linecap="round"/>
+          <g transform="translate(116,64) rotate(-42)"><rect x="-24" y="-6" width="42" height="12" rx="2" fill="#facc15" stroke="#162320" stroke-width="2.4"/><polygon points="18,-6 30,0 18,6" fill="#fed7aa" stroke="#162320" stroke-width="2"/></g>`,
+        painting: `<path d="M54,44 C34,64 46,98 78,100 C100,102 126,90 128,70 C130,52 108,54 102,44 C96,34 68,30 54,44 Z" fill="#fef3c7" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="64" cy="58" r="8" fill="#ef4444" stroke="#162320" stroke-width="1.8"/>
+          <circle cx="84" cy="48" r="8" fill="#2563eb" stroke="#162320" stroke-width="1.8"/>
+          <circle cx="62" cy="80" r="8" fill="#22c55e" stroke="#162320" stroke-width="1.8"/>
+          <circle cx="88" cy="86" r="8" fill="#f97316" stroke="#162320" stroke-width="1.8"/>
+          <rect x="116" y="28" width="10" height="58" rx="4" transform="rotate(24 121 56)" fill="#8b4513" stroke="#162320" stroke-width="2.2"/>`,
+        running: `<circle cx="102" cy="30" r="12" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <path d="M96,44 L80,74" stroke="#1e4fd6" stroke-width="12" stroke-linecap="round"/>
+          <path d="M92,48 L118,54 M92,48 L66,62" stroke="#162320" stroke-width="5" stroke-linecap="round"/>
+          <path d="M80,74 L106,86 L112,106 M80,74 L58,88 L46,102" fill="none" stroke="#162320" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="28" y1="48" x2="54" y2="48" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="22" y1="62" x2="46" y2="62" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`,
+        singing: `<rect x="74" y="26" width="32" height="46" rx="16" fill="#64748b" stroke="#162320" stroke-width="2.8"/>
+          <line x1="74" y1="48" x2="106" y2="48" stroke="#162320" stroke-width="2.5"/>
+          <rect x="85" y="72" width="10" height="34" rx="4" fill="#1e293b" stroke="#162320" stroke-width="2"/>
+          <circle cx="42" cy="56" r="6" fill="#ec4899"/><path d="M48,56 L48,34 L62,38" fill="none" stroke="#ec4899" stroke-width="3.5"/>
+          <circle cx="132" cy="46" r="6" fill="#2563eb"/><path d="M138,46 L138,24 L152,28" fill="none" stroke="#2563eb" stroke-width="3.5"/>`,
+        swimming: `<rect x="16" y="70" width="148" height="42" rx="10" fill="#60a5fa" stroke="#162320" stroke-width="2.4"/>
+          <path d="M24,80 Q44,68 64,80 T104,80 T144,80" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="62" cy="56" r="12" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <path d="M74,60 Q100,40 124,64" fill="none" stroke="#162320" stroke-width="6" stroke-linecap="round"/>
+          <path d="M84,60 L124,70" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>`,
+        walking: `<rect x="18" y="96" width="144" height="16" rx="6" fill="#86efac"/>
+          <circle cx="88" cy="30" r="12" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <line x1="88" y1="42" x2="88" y2="72" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/>
+          <path d="M88,48 L66,64 M88,48 L110,60" stroke="#162320" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M88,72 L70,98 M88,72 L106,98" stroke="#162320" stroke-width="5" stroke-linecap="round"/>`
       };
-      return wrapSvg(`<text x="90" y="80" text-anchor="middle" font-size="48">${emoji[spec.name] || "⭐"}</text>`, "#f0f9ff");
+      return wrapSvg(map[spec.name] || `<circle cx="90" cy="65" r="28" fill="#60a5fa" stroke="#162320" stroke-width="2.6"/>`, "#f4f9fc");
     }
 
     if (spec.type === "room") {
       const scenes = {
-        library: `<rect x="28" y="24" width="124" height="84" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
-          <line x1="28" y1="52" x2="152" y2="52" stroke="#92400e" stroke-width="4"/>
-          <line x1="28" y1="80" x2="152" y2="80" stroke="#92400e" stroke-width="4"/>
-          ${[38,52,66,80,96,112,126].map((x,i)=>`<rect x="${x}" y="30" width="10" height="22" fill="${['#ef4444','#3b82f6','#22c55e','#f59e0b'][i%4]}"/>`).join("")}
-          ${[40,56,72,88,104,120].map((x,i)=>`<rect x="${x}" y="58" width="12" height="22" fill="${['#22c55e','#ef4444','#0ea5e9','#92400e'][i%4]}"/>`).join("")}
-          <text x="90" y="102" text-anchor="middle" font-size="22">📚</text>`,
-        art_room: `<rect x="30" y="22" width="120" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
-          <text x="64" y="80" text-anchor="middle" font-size="46">🎨</text>
-          <text x="118" y="78" text-anchor="middle" font-size="42">🖼️</text>`,
-        music_room: `<rect x="30" y="22" width="120" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
-          <text x="68" y="82" text-anchor="middle" font-size="46">🎹</text>
-          <text x="120" y="64" text-anchor="middle" font-size="36">🎵</text>`,
-        computer_room: `<rect x="26" y="24" width="128" height="84" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-          <text x="62" y="78" text-anchor="middle" font-size="44">💻</text>
-          <text x="120" y="78" text-anchor="middle" font-size="44">🖥️</text>`,
-        gym: `<rect x="26" y="24" width="128" height="84" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
-          <text x="64" y="80" text-anchor="middle" font-size="44">🏀</text>
-          <text x="118" y="80" text-anchor="middle" font-size="42">🤸</text>`,
-        classroom: `<rect x="28" y="22" width="124" height="54" rx="6" fill="#15803d" stroke="#78350f" stroke-width="5"/>
-          <text x="90" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">A B C</text>
-          <rect x="46" y="86" width="88" height="18" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>`,
-        playground: `<rect x="18" y="86" width="144" height="24" rx="8" fill="#86efac"/>
-          <text x="64" y="80" text-anchor="middle" font-size="46">🛝</text>
-          <text x="120" y="78" text-anchor="middle" font-size="38">🌳</text>`,
-        school: `<rect x="18" y="92" width="144" height="18" rx="6" fill="#86efac"/>
-          <text x="90" y="86" text-anchor="middle" font-size="68">🏫</text>`
+        library: `<rect x="26" y="20" width="128" height="90" rx="8" fill="#fef3c7" stroke="#162320" stroke-width="2.8"/>
+          <line x1="26" y1="50" x2="154" y2="50" stroke="#162320" stroke-width="3.2"/>
+          <line x1="26" y1="80" x2="154" y2="80" stroke="#162320" stroke-width="3.2"/>
+          ${[36,50,64,80,96,112,128].map((x,i)=>`<rect x="${x}" y="27" width="11" height="23" rx="1.5" fill="${['#dc2626','#2563eb','#16a34a','#f59e0b'][i%4]}" stroke="#162320" stroke-width="1.5"/>`).join("")}
+          ${[38,54,70,86,104,122].map((x,i)=>`<rect x="${x}" y="57" width="12" height="23" rx="1.5" fill="${['#16a34a','#dc2626','#0e7c7b','#8b4513'][i%4]}" stroke="#162320" stroke-width="1.5"/>`).join("")}
+          <rect x="44" y="87" width="92" height="16" rx="3" fill="#ffffff" stroke="#162320" stroke-width="2"/>`,
+        art_room: `<rect x="26" y="20" width="128" height="90" rx="10" fill="#fff7ed" stroke="#162320" stroke-width="2.8"/>
+          <line x1="68" y1="100" x2="84" y2="34" stroke="#8b4513" stroke-width="4" stroke-linecap="round"/>
+          <line x1="112" y1="100" x2="96" y2="34" stroke="#8b4513" stroke-width="4" stroke-linecap="round"/>
+          <rect x="58" y="38" width="64" height="44" rx="4" fill="#ffffff" stroke="#162320" stroke-width="2.6"/>
+          <circle cx="76" cy="54" r="7" fill="#facc15"/><path d="M64,76 L80,58 L94,70 L108,52 L118,76 Z" fill="#22c55e"/>
+          <circle cx="42" cy="84" r="7" fill="#ef4444" stroke="#162320" stroke-width="1.8"/>
+          <circle cx="138" cy="84" r="7" fill="#2563eb" stroke="#162320" stroke-width="1.8"/>`,
+        music_room: `<rect x="26" y="20" width="128" height="90" rx="10" fill="#eff6ff" stroke="#162320" stroke-width="2.8"/>
+          <rect x="38" y="64" width="104" height="34" rx="4" fill="#ffffff" stroke="#162320" stroke-width="2.6"/>
+          ${[52,66,80,94,108,122].map(x=>`<line x1="${x}" y1="64" x2="${x}" y2="98" stroke="#162320" stroke-width="1.8"/>`).join("")}
+          ${[48,62,90,104,118].map(x=>`<rect x="${x}" y="64" width="8" height="20" fill="#162320"/>`).join("")}
+          <circle cx="62" cy="48" r="6" fill="#2563eb"/><path d="M68,48 L68,30 L82,34" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+          <circle cx="114" cy="44" r="6" fill="#1b4d3e"/><path d="M120,44 L120,26 L132,30" fill="none" stroke="#1b4d3e" stroke-width="3.2"/>`,
+        computer_room: `<rect x="24" y="20" width="132" height="90" rx="10" fill="#e8f0fe" stroke="#162320" stroke-width="2.8"/>
+          <rect x="38" y="42" width="46" height="34" rx="4" fill="#1e293b" stroke="#162320" stroke-width="2.5"/>
+          <rect x="43" y="47" width="36" height="24" fill="#60a5fa"/>
+          <rect x="54" y="76" width="14" height="10" fill="#64748b"/>
+          <rect x="42" y="86" width="38" height="6" rx="2" fill="#94a3b8" stroke="#162320" stroke-width="1.8"/>
+          <rect x="96" y="42" width="46" height="34" rx="4" fill="#1e293b" stroke="#162320" stroke-width="2.5"/>
+          <rect x="101" y="47" width="36" height="24" fill="#34d399"/>
+          <rect x="112" y="76" width="14" height="10" fill="#64748b"/>
+          <rect x="100" y="86" width="38" height="6" rx="2" fill="#94a3b8" stroke="#162320" stroke-width="1.8"/>`,
+        gym: `<rect x="24" y="20" width="132" height="90" rx="10" fill="#e7f7ed" stroke="#162320" stroke-width="2.8"/>
+          <rect x="40" y="34" width="38" height="26" rx="3" fill="#ffffff" stroke="#162320" stroke-width="2.5"/>
+          <rect x="50" y="46" width="18" height="12" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <path d="M48,60 L70,60 L66,76 L52,76 Z" fill="none" stroke="#f97316" stroke-width="2.4"/>
+          <circle cx="116" cy="74" r="20" fill="#f97316" stroke="#162320" stroke-width="2.6"/>
+          <path d="M96,74 L136,74 M116,54 L116,94" stroke="#162320" stroke-width="2"/>`,
+        classroom: `<rect x="24" y="20" width="132" height="54" rx="6" fill="#1b4d3e" stroke="#8b4513" stroke-width="5"/>
+          <text x="90" y="55" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="22" font-weight="800" fill="#ffffff">A  B  C</text>
+          <rect x="42" y="86" width="96" height="18" rx="4" fill="#d97706" stroke="#162320" stroke-width="2.5"/>`,
+        playground: `<rect x="16" y="88" width="148" height="24" rx="8" fill="#86efac" stroke="#162320" stroke-width="2"/>
+          <path d="M44,88 L44,44 L76,44 L108,88" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="44" y1="58" x2="62" y2="58" stroke="#162320" stroke-width="3"/>
+          <line x1="44" y1="72" x2="62" y2="72" stroke="#162320" stroke-width="3"/>
+          <circle cx="136" cy="52" r="20" fill="#22c55e" stroke="#162320" stroke-width="2.5"/>
+          <rect x="131" y="70" width="10" height="20" fill="#8b4513" stroke="#162320" stroke-width="2"/>`,
+        school: `<rect x="16" y="92" width="148" height="20" rx="6" fill="#86efac"/>
+          <polygon points="36,54 90,22 144,54" fill="#dc2626" stroke="#162320" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="44" y="54" width="92" height="42" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <rect x="80" y="68" width="20" height="28" rx="3" fill="#8b4513" stroke="#162320" stroke-width="2.4"/>
+          <rect x="54" y="64" width="16" height="16" rx="2" fill="#bae6fd" stroke="#162320" stroke-width="2"/>
+          <rect x="110" y="64" width="16" height="16" rx="2" fill="#bae6fd" stroke="#162320" stroke-width="2"/>
+          <line x1="90" y1="22" x2="90" y2="10" stroke="#162320" stroke-width="2.5"/>
+          <rect x="90" y="10" width="16" height="10" fill="#dc2626"/>`
       };
-      return wrapSvg(scenes[spec.name] || `<text x="90" y="82" text-anchor="middle" font-size="56">🏫</text>`);
+      return wrapSvg(scenes[spec.name] || scenes.school);
     }
 
     if (spec.type === "action") {
       const scenes = {
-        stand_up: `<text x="72" y="88" text-anchor="middle" font-size="54">🧍</text>
-          <path d="M126,90 L126,38 M126,38 L112,54 M126,38 L140,54" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
-        sit_down: `<text x="72" y="88" text-anchor="middle" font-size="54">🪑</text>
-          <path d="M126,38 L126,90 M126,90 L112,74 M126,90 L140,74" fill="none" stroke="#0284c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
-        open_book: `<text x="90" y="84" text-anchor="middle" font-size="64">📖</text>
-          <path d="M34,34 L18,22 M146,34 L162,22" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>`,
-        close_book: `<text x="90" y="84" text-anchor="middle" font-size="64">📕</text>`,
-        come_in: `<rect x="36" y="22" width="52" height="88" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="4"/>
-          <circle cx="76" cy="68" r="4" fill="#78350f"/>
-          <path d="M148,66 L98,66 M98,66 L114,50 M98,66 L114,82" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
-        go_out: `<rect x="92" y="22" width="52" height="88" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="4"/>
-          <path d="M32,66 L82,66 M82,66 L66,50 M82,66 L66,82" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
-        speak_english: `<text x="58" y="86" text-anchor="middle" font-size="48">🗣️</text>
-          <rect x="94" y="26" width="66" height="40" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-          <text x="127" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#0369a1">ABC</text>`
+        stand_up: `<circle cx="72" cy="34" r="12" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <rect x="58" y="48" width="28" height="34" rx="8" fill="#1e4fd6" stroke="#162320" stroke-width="2.6"/>
+          <path d="M66,82 L64,104 M78,82 L80,104" stroke="#162320" stroke-width="5" stroke-linecap="round"/>
+          <path d="M126,94 L126,38 M126,38 L112,54 M126,38 L140,54" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        sit_down: `<rect x="44" y="74" width="44" height="8" rx="3" fill="#d97706" stroke="#162320" stroke-width="2.4"/>
+          <line x1="50" y1="82" x2="50" y2="104" stroke="#162320" stroke-width="4"/><line x1="82" y1="82" x2="82" y2="104" stroke="#162320" stroke-width="4"/>
+          <circle cx="62" cy="38" r="12" fill="#fed7aa" stroke="#162320" stroke-width="2.6"/>
+          <path d="M52,52 L74,52 L78,74 L56,74 Z" fill="#1e4fd6" stroke="#162320" stroke-width="2.4"/>
+          <path d="M126,38 L126,94 M126,94 L112,78 M126,94 L140,78" fill="none" stroke="#1e4fd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        open_book: `<path d="M32,38 L90,46 L90,98 L32,90 Z" fill="#ffffff" stroke="#162320" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M148,38 L90,46 L90,98 L148,90 Z" fill="#ffffff" stroke="#162320" stroke-width="2.8" stroke-linejoin="round"/>
+          <line x1="44" y1="54" x2="78" y2="59" stroke="#64748b" stroke-width="2.8"/><line x1="44" y1="68" x2="78" y2="73" stroke="#64748b" stroke-width="2.8"/>
+          <line x1="102" y1="59" x2="136" y2="54" stroke="#64748b" stroke-width="2.8"/><line x1="102" y1="73" x2="136" y2="68" stroke="#64748b" stroke-width="2.8"/>
+          <path d="M58,28 L44,18 M122,28 L136,18" stroke="#1e4fd6" stroke-width="4" stroke-linecap="round"/>`,
+        close_book: `<rect x="54" y="24" width="72" height="82" rx="6" fill="#dc2626" stroke="#162320" stroke-width="3"/>
+          <rect x="54" y="24" width="16" height="82" rx="4" fill="#991b1b" stroke="#162320" stroke-width="2.4"/>
+          <rect x="78" y="42" width="36" height="18" rx="3" fill="#ffffff" stroke="#162320" stroke-width="2"/>`,
+        come_in: `<rect x="34" y="20" width="52" height="90" rx="4" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="74" cy="66" r="4.5" fill="#8b4513" stroke="#162320" stroke-width="1.5"/>
+          <path d="M148,66 L98,66 M98,66 L114,50 M98,66 L114,82" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        go_out: `<rect x="94" y="20" width="52" height="90" rx="4" fill="#fde68a" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="106" cy="66" r="4.5" fill="#8b4513" stroke="#162320" stroke-width="1.5"/>
+          <path d="M32,66 L82,66 M82,66 L66,50 M82,66 L66,82" fill="none" stroke="#c96a1b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+        speak_english: `<circle cx="56" cy="62" r="24" fill="#fed7aa" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="50" cy="56" r="3.5" fill="#162320"/><circle cx="66" cy="56" r="3.5" fill="#162320"/>
+          <ellipse cx="62" cy="70" rx="7" ry="5" fill="#dc2626"/>
+          <rect x="88" y="26" width="70" height="44" rx="12" fill="#e8f0fe" stroke="#1e4fd6" stroke-width="2.8"/>
+          <text x="123" y="54" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="18" font-weight="800" fill="#1e4fd6">ABC</text>`
       };
-      return wrapSvg(scenes[spec.name] || `<text x="90" y="84" text-anchor="middle" font-size="56">✨</text>`, "#f8fafc");
+      return wrapSvg(scenes[spec.name] || scenes.open_book);
     }
 
     if (spec.type === "break_time") {
-      const emoji = {
-        football: "⚽",
-        badminton: "🏸",
-        basketball: "🏀",
-        chess: "♟️",
-        table_tennis: "🏓",
-        volleyball: "🏐",
-        word_puzzles: "🔤",
-        chat: "💬"
+      const map = {
+        football: `<circle cx="90" cy="65" r="36" fill="#ffffff" stroke="#162320" stroke-width="3"/>
+          <polygon points="90,48 104,59 98,76 82,76 76,59" fill="#162320"/>
+          <line x1="90" y1="48" x2="90" y2="29" stroke="#162320" stroke-width="3"/>
+          <line x1="104" y1="59" x2="123" y2="52" stroke="#162320" stroke-width="3"/>
+          <line x1="98" y1="76" x2="112" y2="94" stroke="#162320" stroke-width="3"/>
+          <line x1="82" y1="76" x2="68" y2="94" stroke="#162320" stroke-width="3"/>
+          <line x1="76" y1="59" x2="57" y2="52" stroke="#162320" stroke-width="3"/>`,
+        badminton: `<ellipse cx="72" cy="48" rx="22" ry="28" transform="rotate(-24 72 48)" fill="#e8f0fe" stroke="#1e4fd6" stroke-width="3.2"/>
+          <line x1="83" y1="72" x2="98" y2="104" stroke="#162320" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="122,48 136,24 148,32" fill="#ffffff" stroke="#162320" stroke-width="2.4"/>
+          <circle cx="122" cy="48" r="7" fill="#dc2626" stroke="#162320" stroke-width="2"/>`,
+        basketball: `<circle cx="90" cy="65" r="36" fill="#f97316" stroke="#162320" stroke-width="3"/>
+          <line x1="54" y1="65" x2="126" y2="65" stroke="#162320" stroke-width="2.6"/>
+          <line x1="90" y1="29" x2="90" y2="101" stroke="#162320" stroke-width="2.6"/>
+          <path d="M64,39 Q82,65 64,91 M116,39 Q98,65 116,91" fill="none" stroke="#162320" stroke-width="2.4"/>`,
+        chess: `<rect x="44" y="20" width="92" height="90" rx="6" fill="#ffffff" stroke="#162320" stroke-width="3"/>
+          ${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${46+c*22}" y="${22+r*21.5}" width="22" height="21.5" fill="${(r+c)%2===0?'#1e293b':'#f8fafc'}"/>`).join("")).join("")}
+          <circle cx="90" cy="56" r="10" fill="#facc15" stroke="#162320" stroke-width="2.2"/>
+          <rect x="78" y="66" width="24" height="14" rx="4" fill="#facc15" stroke="#162320" stroke-width="2.2"/>`,
+        table_tennis: `<ellipse cx="82" cy="58" rx="28" ry="26" fill="#dc2626" stroke="#162320" stroke-width="2.8"/>
+          <rect x="76" y="82" width="12" height="26" rx="4" fill="#d97706" stroke="#162320" stroke-width="2.4"/>
+          <circle cx="132" cy="48" r="11" fill="#ffffff" stroke="#162320" stroke-width="2.6"/>`,
+        volleyball: `<circle cx="90" cy="65" r="36" fill="#fef08a" stroke="#162320" stroke-width="3"/>
+          <path d="M62,42 Q90,68 124,52 M56,74 Q90,56 122,82 M90,29 Q80,68 94,101" fill="none" stroke="#1e4fd6" stroke-width="3"/>`,
+        word_puzzles: `<rect x="44" y="20" width="92" height="90" rx="8" fill="#ffffff" stroke="#1b4d3e" stroke-width="2.8"/>
+          ${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${50+c*27}" y="${26+r*27}" width="24" height="24" rx="3" fill="${(r+c)%2===0?'#e8f0fe':'#fef4db'}" stroke="#94a3b8" stroke-width="1.5"/>`).join("")).join("")}
+          <text x="62" y="44" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="16" font-weight="800" fill="#1e4fd6">C</text>
+          <text x="89" y="44" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="16" font-weight="800" fill="#1e4fd6">A</text>
+          <text x="116" y="44" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="16" font-weight="800" fill="#1e4fd6">T</text>
+          <text x="89" y="71" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="16" font-weight="800" fill="#c97f0a">R</text>
+          <text x="89" y="98" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="16" font-weight="800" fill="#c97f0a">T</text>`,
+        chat: `<rect x="28" y="26" width="68" height="40" rx="12" fill="#e8f0fe" stroke="#162320" stroke-width="2.5"/>
+          <circle cx="48" cy="46" r="4" fill="#1e4fd6"/><circle cx="62" cy="46" r="4" fill="#1e4fd6"/><circle cx="76" cy="46" r="4" fill="#1e4fd6"/>
+          <rect x="84" y="62" width="68" height="40" rx="12" fill="#e7f7ed" stroke="#162320" stroke-width="2.5"/>
+          <circle cx="104" cy="82" r="4" fill="#15803d"/><circle cx="118" cy="82" r="4" fill="#15803d"/><circle cx="132" cy="82" r="4" fill="#15803d"/>`
       };
-      if (spec.name === "word_puzzles") {
-        return wrapSvg(`
-          <rect x="44" y="20" width="92" height="90" rx="8" fill="#fff" stroke="#0284c7" stroke-width="3"/>
-          ${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${50+c*27}" y="${26+r*27}" width="24" height="24" rx="3" fill="${(r+c)%2===0?'#e0f2fe':'#fef3c7'}" stroke="#94a3b8" stroke-width="1.5"/>`).join("")).join("")}
-          <text x="62" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">C</text>
-          <text x="89" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">A</text>
-          <text x="116" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">T</text>
-          <text x="89" y="71" text-anchor="middle" font-size="15" font-weight="900" fill="#b45309">R</text>
-          <text x="89" y="98" text-anchor="middle" font-size="15" font-weight="900" fill="#b45309">T</text>
-        `, "#f0f9ff");
-      }
-      if (spec.name === "chat") {
-        return wrapSvg(`<text x="60" y="84" text-anchor="middle" font-size="44">🧒</text>
-          <text x="122" y="84" text-anchor="middle" font-size="44">👧</text>
-          <text x="90" y="48" text-anchor="middle" font-size="32">💬</text>`, "#fefce8");
-      }
-      return wrapSvg(`<text x="90" y="88" text-anchor="middle" font-size="68">${emoji[spec.name] || "🎯"}</text>`, "#f0fdf4");
+      return wrapSvg(map[spec.name] || map.football, "#f4fbf6");
     }
 
     if (spec.type === "character") {
       const map = {
-        teacher_ms_hoa: `<text x="90" y="86" text-anchor="middle" font-size="64">👩‍🏫</text>`,
-        teacher_mr_long: `<text x="90" y="86" text-anchor="middle" font-size="64">👨‍🏫</text>`,
-        boy_wave: `<text x="90" y="86" text-anchor="middle" font-size="64">👦</text>`,
-        girl_wave: `<text x="90" y="86" text-anchor="middle" font-size="64">👧</text>`,
-        friends_greet: `<text x="66" y="84" text-anchor="middle" font-size="48">👦</text><text x="116" y="84" text-anchor="middle" font-size="48">👧</text>`
+        teacher_ms_hoa: `<circle cx="90" cy="46" r="22" fill="#fed7aa" stroke="#162320" stroke-width="2.8"/>
+          <path d="M68,46 C68,18 112,18 112,46 C106,32 74,32 68,46 Z" fill="#1e293b"/>
+          <path d="M56,110 C56,78 124,78 124,110 Z" fill="#1b4d3e" stroke="#162320" stroke-width="2.8"/>
+          <circle cx="82" cy="44" r="3" fill="#162320"/><circle cx="98" cy="44" r="3" fill="#162320"/>
+          <path d="M82,56 Q90,62 98,56" fill="none" stroke="#162320" stroke-width="2.5" stroke-linecap="round"/>`,
+        teacher_mr_long: `<circle cx="90" cy="46" r="22" fill="#fed7aa" stroke="#162320" stroke-width="2.8"/>
+          <path d="M68,42 C72,22 108,22 112,42 C104,34 76,34 68,42 Z" fill="#334155"/>
+          <rect x="75" y="39" width="12" height="9" rx="2" fill="none" stroke="#162320" stroke-width="2"/>
+          <rect x="93" y="39" width="12" height="9" rx="2" fill="none" stroke="#162320" stroke-width="2"/>
+          <path d="M56,110 C56,78 124,78 124,110 Z" fill="#1e4fd6" stroke="#162320" stroke-width="2.8"/>
+          <polygon points="84,78 96,78 92,102 88,102" fill="#dc2626"/>`,
+        boy_wave: `<circle cx="90" cy="48" r="22" fill="#fed7aa" stroke="#162320" stroke-width="2.8"/>
+          <path d="M68,42 C72,24 108,24 112,42 C102,34 78,34 68,42 Z" fill="#451a03"/>
+          <circle cx="82" cy="47" r="3" fill="#162320"/><circle cx="98" cy="47" r="3" fill="#162320"/>
+          <path d="M82,58 Q90,64 98,58" fill="none" stroke="#162320" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M58,110 C58,80 122,80 122,110 Z" fill="#f97316" stroke="#162320" stroke-width="2.8"/>`,
+        girl_wave: `<circle cx="90" cy="48" r="22" fill="#fed7aa" stroke="#162320" stroke-width="2.8"/>
+          <path d="M64,52 C64,20 116,20 116,52 C110,34 70,34 64,52 Z" fill="#451a03"/>
+          <circle cx="66" cy="36" r="8" fill="#451a03"/><circle cx="114" cy="36" r="8" fill="#451a03"/>
+          <circle cx="82" cy="47" r="3" fill="#162320"/><circle cx="98" cy="47" r="3" fill="#162320"/>
+          <path d="M82,58 Q90,64 98,58" fill="none" stroke="#162320" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M58,110 C58,80 122,80 122,110 Z" fill="#ec4899" stroke="#162320" stroke-width="2.8"/>`
       };
-      return wrapSvg(map[spec.name] || `<text x="90" y="86" text-anchor="middle" font-size="60">🙂</text>`, "#f0f9ff");
+      return wrapSvg(map[spec.name] || map.boy_wave, "#f6faf7");
     }
 
-    return wrapSvg(`<text x="90" y="80" text-anchor="middle" font-size="48">🖼️</text>`);
+    return wrapSvg(`<rect x="52" y="34" width="76" height="62" rx="8" fill="#e2e8f0" stroke="#162320" stroke-width="2.5"/>`);
   }
 
   /* -------------------------------------------------------------
      Audio + Web Speech API Fallback
   ------------------------------------------------------------- */
   function stopSpeech() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     speechState = { key: null, playing: false };
   }
 
@@ -1116,7 +1541,7 @@
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
     if (!voices.length) return null;
-    const femaleHints = ["zira", "samantha", "aria", "jenny", "sonia", "libby", "female", "google uk english female", "google us english"];
+    const femaleHints = ["zira", "samantha", "aria", "jenny", "sonia", "libby", "female", "google uk english female"];
     const maleHints = ["david", "guy", "ryan", "george", "daniel", "male", "google uk english male"];
     const findBy = (hints) => voices.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
     if (role === "boy" || role === "male") return findBy(maleHints) || voices[1 % voices.length] || voices[0];
@@ -1127,13 +1552,12 @@
   function speakLines(key, lines, onDone) {
     stopSpeech();
     if (!("speechSynthesis" in window)) {
-      alert("Trình duyệt không hỗ trợ đọc giọng nói tự động. Hãy chạy generate_audio.py để tạo file .mp3.");
+      alert("Trình duyệt không hỗ trợ đọc tự động. Hãy kiểm tra file âm thanh MP3.");
       if (onDone) onDone();
       return;
     }
     speechState = { key, playing: true };
     let idx = 0;
-
     function next() {
       if (!speechState.playing || speechState.key !== key) return;
       if (idx >= lines.length) {
@@ -1147,8 +1571,8 @@
       u.rate = 0.82;
       const v = pickEnglishVoice(item.voice || "narrator");
       if (v) u.voice = v;
-      u.onend = () => { setTimeout(next, 450); };
-      u.onerror = () => { next(); };
+      u.onend = () => setTimeout(next, 450);
+      u.onerror = () => next();
       window.speechSynthesis.speak(u);
     }
     next();
@@ -1156,11 +1580,7 @@
 
   function stopAllAudio() {
     stopSpeech();
-    Object.values(audioEls).forEach(rec => {
-      if (rec && rec.el) {
-        rec.el.pause();
-      }
-    });
+    Object.values(audioEls).forEach(rec => { if (rec && rec.el) rec.el.pause(); });
   }
 
   function ensureAudioEntry(key, src) {
@@ -1183,9 +1603,7 @@
         const tm = document.getElementById(`atime-${key}`);
         if (tm) tm.textContent = `${fmtTime(el.currentTime)} / ${fmtTime(el.duration || 0)}`;
       });
-      el.addEventListener("ended", () => {
-        updateAudioStatusUI(key);
-      });
+      el.addEventListener("ended", () => updateAudioStatusUI(key));
     }
     return audioEls[key];
   }
@@ -1198,34 +1616,30 @@
     const isExam = state && state.mode === "exam" && !state.submitted;
     const maxed = isExam && plays >= 2;
     if (st && rec) {
-      const srcLabel = rec.useFallback ? "🔊 Chế độ giọng đọc trình duyệt (chưa có file .mp3)" : "🎵 File âm thanh MP3";
-      const playLabel = isExam ? ` · Đã nghe: ${plays}/2 lần` : ` · Đã nghe: ${plays} lần`;
+      const srcLabel = rec.useFallback ? "Giọng đọc trình duyệt (không tìm thấy file MP3)" : "Bản thu MP3";
+      const playLabel = isExam ? ` (đã nghe ${plays}/2 lần)` : ` (đã nghe ${plays} lần)`;
       st.textContent = srcLabel + playLabel;
     }
     if (btn) {
       btn.disabled = maxed;
-      btn.textContent = maxed ? "⛔ Đã hết 2 lần nghe" : "▶ Phát audio";
+      btn.textContent = maxed ? "Đã hết 2 lần nghe" : "Phát audio";
     }
   }
 
   window.__playPartAudio = function(partId, src) {
     const part = currentExam.sections.listening.parts.find(p => p.partId === partId);
     if (!part) return;
-    const plays = (state.audioPlays[partId] || 0);
+    const plays = state.audioPlays[partId] || 0;
     if (state.mode === "exam" && !state.submitted && plays >= 2) return;
-
     stopAllAudio();
     state.audioPlays[partId] = plays + 1;
     saveState();
-
     const rec = ensureAudioEntry(partId, src);
     updateAudioStatusUI(partId);
-
     if (rec.useFallback) {
       speakLines(partId, part.transcript || [], () => updateAudioStatusUI(partId));
       return;
     }
-
     rec.el.currentTime = 0;
     rec.el.play().catch(() => {
       rec.useFallback = true;
@@ -1270,18 +1684,16 @@
   };
 
   /* -------------------------------------------------------------
-     Speaking Recording (MediaRecorder)
+     Speaking Recorder (MediaRecorder)
   ------------------------------------------------------------- */
   window.__toggleRecord = async function(qId) {
     if (activeRecorder && activeRecorder.qId === qId) {
       activeRecorder.recorder.stop();
       return;
     }
-    if (activeRecorder) {
-      activeRecorder.recorder.stop();
-    }
+    if (activeRecorder) activeRecorder.recorder.stop();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-      recordingMap[qId] = { blobUrl: null, error: "Trình duyệt hoặc kết nối không hỗ trợ ghi âm (MediaRecorder)." };
+      recordingMap[qId] = { blobUrl: null, error: "Trình duyệt chưa hỗ trợ ghi âm tại chỗ. Con có thể nói trực tiếp rồi tự chấm." };
       renderCurrentView();
       return;
     }
@@ -1315,13 +1727,13 @@
       recorder.start();
       renderCurrentView();
     } catch {
-      recordingMap[qId] = { blobUrl: null, error: "Không thể truy cập micro. Hãy cấp quyền micro cho trình duyệt hoặc luyện nói trực tiếp." };
+      recordingMap[qId] = { blobUrl: null, error: "Không mở được micro. Hãy cấp quyền micro cho trình duyệt rồi thử lại." };
       renderCurrentView();
     }
   };
 
   /* -------------------------------------------------------------
-     Timer
+     Timer & Grading
   ------------------------------------------------------------- */
   function startTimer() {
     clearInterval(timerHandle);
@@ -1338,7 +1750,7 @@
         if (state.remainingSeconds === 0) {
           clearInterval(timerHandle);
           saveState();
-          if (confirm("Đã hết 35 phút làm bài! Bấm OK để nộp bài ngay.")) {
+          if (confirm("Đã hết 35 phút làm bài. Bấm OK để nộp bài ngay.")) {
             window.__submitExam(true);
           }
         }
@@ -1351,20 +1763,18 @@
   }
 
   function updateTimerUI() {
-    const el = document.getElementById("timer-box");
+    const el = document.getElementById("timer-val");
+    const wrap = document.getElementById("timer-wrap");
     if (!el || !state) return;
     if (state.mode === "exam") {
       el.textContent = fmtTime(state.remainingSeconds);
-      el.classList.toggle("warning", state.remainingSeconds <= 300 && !state.submitted);
+      if (wrap) wrap.classList.toggle("warning", state.remainingSeconds <= 300 && !state.submitted);
     } else {
       el.textContent = fmtTime(state.elapsedSeconds || 0);
-      el.classList.remove("warning");
+      if (wrap) wrap.classList.remove("warning");
     }
   }
 
-  /* -------------------------------------------------------------
-     Grading Engine
-  ------------------------------------------------------------- */
   function isWritingAutoCorrect(q, userVal) {
     const norm = normalizeText(userVal);
     if (!norm) return false;
@@ -1376,26 +1786,23 @@
     if (sectionKey === "listening" || sectionKey === "reading") {
       const hasAns = val !== undefined && val !== null && String(val).trim() !== "";
       const ok = hasAns && normalizeText(val) === normalizeText(q.answer);
-      return { status: ok ? "correct" : "wrong", earned: ok ? q.points : 0, max: q.points, auto: true };
+      return { status: ok ? "correct" : "wrong", earned: ok ? q.points : 0, max: q.points };
     }
     if (sectionKey === "writing") {
       const manual = state.writingOverrides[q.id];
-      if (manual === true) return { status: "correct", earned: q.points, max: q.points, auto: false };
-      if (manual === false) return { status: "wrong", earned: 0, max: q.points, auto: false };
-      const autoOk = isWritingAutoCorrect(q, val);
-      if (autoOk) return { status: "correct", earned: q.points, max: q.points, auto: true };
-      if (q.isOpenEnded && String(val || "").trim().length > 0) {
-        return { status: "pending", earned: 0, max: q.points, auto: false };
-      }
-      return { status: "wrong", earned: 0, max: q.points, auto: true };
+      if (manual === true) return { status: "correct", earned: q.points, max: q.points };
+      if (manual === false) return { status: "wrong", earned: 0, max: q.points };
+      if (isWritingAutoCorrect(q, val)) return { status: "correct", earned: q.points, max: q.points };
+      if (q.isOpenEnded && String(val || "").trim().length > 0) return { status: "pending", earned: 0, max: q.points };
+      return { status: "wrong", earned: 0, max: q.points };
     }
     if (sectionKey === "speaking") {
       const g = state.speakingGrades[q.id];
-      if (g === true) return { status: "correct", earned: q.points, max: q.points, auto: false };
-      if (g === false) return { status: "wrong", earned: 0, max: q.points, auto: false };
-      return { status: "pending", earned: 0, max: q.points, auto: false };
+      if (g === true) return { status: "correct", earned: q.points, max: q.points };
+      if (g === false) return { status: "wrong", earned: 0, max: q.points };
+      return { status: "pending", earned: 0, max: q.points };
     }
-    return { status: "pending", earned: 0, max: q.points, auto: false };
+    return { status: "pending", earned: 0, max: q.points };
   }
 
   function computeTotals() {
@@ -1417,12 +1824,7 @@
       totals.totalEarned += g.earned;
       totals.totalMax += g.max;
       if (g.status === "pending") totals.pendingCount++;
-
-      const ans = state.answers[question.id];
-      const spDone = section === "speaking" && (state.speakingGrades[question.id] === true || state.speakingGrades[question.id] === false);
-      if ((ans !== undefined && ans !== null && String(ans).trim() !== "") || spDone) {
-        totals.answered++;
-      }
+      if (isQuestionAnswered(section, question)) totals.answered++;
     }
     return totals;
   }
@@ -1436,7 +1838,7 @@
   }
 
   /* -------------------------------------------------------------
-     Actions exposed to inline HTML handlers
+     Global Actions
   ------------------------------------------------------------- */
   window.__setMode = function(mode) {
     currentMode = mode;
@@ -1459,32 +1861,29 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       currentExam = await res.json();
     } catch (err) {
-      appEl.innerHTML = `<div class="panel error-banner">
-        <strong>Không tải được file đề (${escapeHtml(meta.file)}).</strong>
-        <p>${escapeHtml(err.message)}. Hãy mở web qua server nội bộ (<code>python -m http.server 8000</code>) hoặc GitHub Pages.</p>
-        <button class="btn btn-soft" onclick="__goHome()">← Quay lại</button>
+      appEl.innerHTML = `<div class="error-panel">
+        <h2 style="margin-top:0;">Không tải được file đề (${escapeHtml(meta.file)})</h2>
+        <p>${escapeHtml(err.message)}. Mở ứng dụng qua máy chủ HTTP cục bộ hoặc GitHub Pages để tải dữ liệu.</p>
+        <button class="btn" onclick="__goHome()">Quay lại chọn đề</button>
       </div>`;
       return;
     }
 
     const saved = !forceReset ? loadSavedState(examId, currentMode) : null;
-    if (saved) {
-      state = saved;
-    } else {
-      state = {
-        examId,
-        mode: currentMode,
-        answers: {},
-        flags: {},
-        audioPlays: {},
-        speakingGrades: {},
-        writingOverrides: {},
-        remainingSeconds: (currentExam.durationMinutes || 35) * 60,
-        elapsedSeconds: 0,
-        submitted: false
-      };
-      saveState();
-    }
+    state = saved || {
+      examId,
+      mode: currentMode,
+      answers: {},
+      flags: {},
+      audioPlays: {},
+      speakingGrades: {},
+      writingOverrides: {},
+      remainingSeconds: (currentExam.durationMinutes || 35) * 60,
+      elapsedSeconds: 0,
+      submitted: false
+    };
+    if (!saved) saveState();
+
     audioEls = {};
     showHintsMap = {};
     showSampleMap = {};
@@ -1519,14 +1918,15 @@
     if (state.submitted) return;
     state.answers[qId] = value;
     saveState();
-    updateTopProgress();
+    const t = computeTotals();
+    const pill = document.getElementById("rail-answered");
+    if (pill) pill.textContent = `${t.answered}/${currentExam.totalQuestions}`;
   };
 
   window.__appendWordChip = function(qId, word) {
     if (state.submitted) return;
     const cur = String(state.answers[qId] || "").trim();
-    const next = cur ? `${cur} ${word}` : word;
-    state.answers[qId] = next;
+    state.answers[qId] = cur ? `${cur} ${word}` : word;
     saveState();
     renderCurrentView();
   };
@@ -1580,8 +1980,8 @@
       const totals = computeTotals();
       const missing = (currentExam.totalQuestions || 36) - totals.answered;
       const msg = missing > 0
-        ? `Con còn ${missing} câu chưa trả lời (hoặc chưa chấm phần Nói). Vẫn nộp bài?`
-        : "Nộp bài và xem điểm ngay?";
+        ? `Còn ${missing} câu chưa làm hoặc chưa chấm phần Speaking. Vẫn nộp bài?`
+        : "Nộp bài và xem kết quả ngay?";
       if (!confirm(msg)) return;
     }
     stopAllAudio();
@@ -1599,125 +1999,101 @@
     window.__startExam(currentExam.id, true);
   };
 
-  function updateTopProgress() {
-    const t = computeTotals();
-    const el = document.getElementById("answered-pill");
-    if (el) el.textContent = `Đã làm: ${t.answered}/${currentExam.totalQuestions}`;
-  }
-
   /* -------------------------------------------------------------
      Render Home Screen
   ------------------------------------------------------------- */
   function renderHome() {
-    const cardsHtml = manifest.map(item => {
-      const savedExam = loadSavedState(item.id, currentMode);
-      let statusBadge = "";
-      if (savedExam) {
-        statusBadge = savedExam.submitted
-          ? `<span class="pill green">✓ Đã nộp bài</span>`
-          : `<span class="pill amber">⏳ Đang làm dở</span>`;
+    const modeDesc = currentMode === "exam"
+      ? "Chế độ thi thật đếm ngược 35 phút, giới hạn nghe 2 lần cho mỗi bài Listening, khóa tua audio và ẩn gợi ý cho đến khi nộp bài."
+      : "Chế độ luyện tập không giới hạn thời gian, nghe tự do có tua 5 giây, có thể xem gợi ý tiếng Việt và đáp án mẫu phần Speaking.";
+
+    const bookletsHtml = manifest.map((item, idx) => {
+      const saved = loadSavedState(item.id, currentMode);
+      const spine = SPINE_COLORS[idx % SPINE_COLORS.length];
+      let statusHtml = "";
+      let mainLabel = "Mở đề";
+      if (saved) {
+        if (saved.submitted) {
+          statusHtml = `<span class="stamp stamp-ok">Đã nộp</span>`;
+          mainLabel = "Xem kết quả";
+        } else {
+          statusHtml = `<span class="stamp stamp-progress">Đang làm</span>`;
+          mainLabel = "Tiếp tục làm";
+        }
       }
       return `
-        <div class="exam-card">
+        <article class="booklet" style="--spine-color:${spine};">
+          <div class="booklet-spine" aria-hidden="true"></div>
           <div>
-            <h3>${escapeHtml(item.title)}</h3>
+            <div class="booklet-top">
+              <h3>${escapeHtml(item.title)}</h3>
+              ${statusHtml}
+            </div>
             <p>${escapeHtml(item.subtitle)}</p>
-            <div class="meta-pills">
-              <span class="pill blue">⏱ ${item.durationMinutes} phút</span>
-              <span class="pill blue">📝 ${item.totalQuestions} câu</span>
-              <span class="pill blue">🎯 ${fmtPts(item.totalPoints)} điểm</span>
-              ${statusBadge}
+            <div class="booklet-meta">
+              <span>${item.totalQuestions} câu</span>
+              <span>${fmtPts(item.totalPoints)} điểm</span>
+              <span>${item.durationMinutes} phút</span>
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary" style="flex:1;" onclick="__startExam('${escapeHtml(item.id)}', false)">
-              ${savedExam ? (savedExam.submitted ? "👀 Xem lại bài" : "▶ Tiếp tục làm") : "🚀 Bắt đầu làm bài"}
-            </button>
-            ${savedExam ? `<button class="btn btn-soft btn-sm" onclick="__startExam('${escapeHtml(item.id)}', true)">↺ Làm lại</button>` : ""}
+          <div class="booklet-actions">
+            <button class="btn btn-board btn-main" onclick="__startExam('${escapeHtml(item.id)}', false)">${mainLabel}</button>
+            ${saved ? `<button class="btn btn-quiet btn-sm" onclick="__startExam('${escapeHtml(item.id)}', true)">Làm lại</button>` : ""}
           </div>
-        </div>
+        </article>
       `;
     }).join("");
 
     appEl.innerHTML = `
-      <div class="hero">
-        <div class="hero-badge">Tiếng Anh 3 – Global Success (Tập 1 · HK1) · 2026–2027</div>
-        <h1>🎯 Luyện thi Tiếng Anh lớp 3 — Cuối học kì 1</h1>
-        <p>Bộ 3 đề kiểm tra chuẩn ma trận 36 câu · 10,0 điểm · 35 phút (Listening 3,0 · Reading 2,5 · Writing 2,5 · Speaking 2,0).</p>
-      </div>
+      <div class="view-enter">
+        <header class="chalkboard-header">
+          <div class="chalkboard-copy">
+            <h1>Phiếu luyện thi Tiếng Anh lớp 3 cuối học kì 1</h1>
+            <p>Bộ đề bám sát sách Tiếng Anh 3 Global Success tập 1, đủ 4 kỹ năng nghe, đọc, viết và nói với bản thu MP3 và hình minh họa SVG.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Chọn chế độ làm bài">
+            <button class="mode-opt ${currentMode === "practice" ? "active" : ""}" onclick="__setMode('practice')">Luyện tập</button>
+            <button class="mode-opt ${currentMode === "exam" ? "active" : ""}" onclick="__setMode('exam')">Thi thật</button>
+          </div>
+        </header>
 
-      <div class="panel">
-        <h2 style="margin:0 0 6px;font-size:21px;">1. Chọn chế độ làm bài</h2>
-        <div class="mode-grid">
-          <button class="mode-card ${currentMode === "exam" ? "active" : ""}" onclick="__setMode('exam')">
-            <div class="mode-title">🏁 Thi thật</div>
-            <p class="mode-desc">Đếm ngược 35 phút. Nghe tối đa 2 lần/bài, tắt tua audio, ẩn transcript và gợi ý cho tới khi nộp bài.</p>
-          </button>
-          <button class="mode-card ${currentMode === "practice" ? "active" : ""}" onclick="__setMode('practice')">
-            <div class="mode-title">🌱 Luyện tập</div>
-            <p class="mode-desc">Không giới hạn thời gian. Nghe tự do, có nút tua ±5 giây, xem gợi ý tiếng Việt và đáp án mẫu.</p>
-          </button>
+        <div class="mode-strip">${modeDesc}</div>
+
+        <div class="shelf-heading">
+          <h2 style="margin:0;">Chọn đề để làm bài</h2>
+          <span>${manifest.length} đề chuẩn 36 câu, thang điểm 10,0</span>
         </div>
-      </div>
 
-      <div class="panel">
-        <h2 style="margin:0 0 6px;font-size:21px;">2. Chọn đề thi (${manifest.length} đề)</h2>
-        <div class="exam-grid">${cardsHtml}</div>
+        <section class="workbook-shelf">${bookletsHtml}</section>
       </div>
     `;
   }
 
   /* -------------------------------------------------------------
-     Render Exam Screen
+     Render Exam Workspace
   ------------------------------------------------------------- */
-  function renderScoreboard(totals) {
-    return `
-      <div class="score-hero">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
-          <div>
-            <div style="font-weight:700;opacity:0.92;margin-bottom:4px;">KẾT QUẢ BÀI THI (THANG ĐIỂM 10,0)</div>
-            <div class="score-big">${fmtScore10(totals.totalEarned)} / 10,0 điểm</div>
-            ${totals.pendingCount > 0 ? `<div style="margin-top:6px;background:rgba(255,255,255,0.22);display:inline-block;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;">⚠️ Còn ${totals.pendingCount} câu mở/Nói chờ chấm Đạt hoặc Chưa đạt</div>` : `<div style="margin-top:6px;font-size:15px;font-weight:700;">✅ Tất cả các câu đã được tính điểm!</div>`}
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-soft" onclick="__resetCurrentExam()">↺ Làm lại đề này</button>
-            <button class="btn btn-outline" style="background:#fff;" onclick="__goHome()">🏠 Chọn đề khác</button>
-          </div>
-        </div>
-        <div class="score-skills">
-          ${SECTION_META.map(s => `
-            <div class="skill-tile">
-              <div class="lbl">${s.icon} ${s.label}</div>
-              <div class="val">${fmtScore10(totals[s.key].earned)} / ${fmtScore10(totals[s.key].max)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    `;
-  }
-
-  function renderAudioPlayer(part) {
+  function renderAudioBar(part) {
     const k = part.partId;
     const plays = state.audioPlays[k] || 0;
     const isExam = state.mode === "exam" && !state.submitted;
     const maxed = isExam && plays >= 2;
     const rec = ensureAudioEntry(k, part.audio);
-    const srcLabel = rec.useFallback ? "🔊 Chế độ giọng đọc trình duyệt (chưa có file .mp3)" : "🎵 File âm thanh MP3";
-    const playLabel = isExam ? ` · Đã nghe: ${plays}/2 lần` : ` · Đã nghe: ${plays} lần`;
+    const srcLabel = rec.useFallback ? "Giọng đọc trình duyệt (không tìm thấy file MP3)" : "Bản thu MP3";
+    const playLabel = isExam ? ` (đã nghe ${plays}/2 lần)` : ` (đã nghe ${plays} lần)`;
 
     return `
-      <div class="audio-box">
+      <div class="audio-bar">
         <div class="audio-row">
-          <button id="aplay-${k}" class="btn btn-primary btn-sm" ${maxed ? "disabled" : ""} onclick="__playPartAudio('${k}', '${escapeHtml(part.audio)}')">
-            ${maxed ? "⛔ Đã hết 2 lần nghe" : "▶ Phát audio"}
+          <button id="aplay-${k}" class="btn btn-board btn-sm" ${maxed ? "disabled" : ""} onclick="__playPartAudio('${k}', '${escapeHtml(part.audio)}')">
+            ${maxed ? "Đã hết 2 lần nghe" : "Phát audio"}
           </button>
-          <button class="btn btn-soft btn-sm" onclick="__stopPartAudio('${k}')">⏹ Dừng</button>
+          <button class="btn btn-quiet btn-sm" onclick="__stopPartAudio('${k}')">Dừng</button>
           ${!isExam ? `
-            <button class="btn btn-outline btn-sm" onclick="__seekPartAudio('${k}', -5)">⏪ -5s</button>
-            <button class="btn btn-outline btn-sm" onclick="__seekPartAudio('${k}', 5)">⏩ +5s</button>
-            <input id="seek-${k}" type="range" min="0" max="100" value="0" class="audio-progress" oninput="__scrubPartAudio('${k}', this.value)">
-            <span id="atime-${k}" style="font-size:14px;font-weight:700;color:#0369a1;">00:00 / 00:00</span>
-          ` : `<span style="font-size:14px;color:#0369a1;font-weight:700;">🔒 Chế độ Thi thật: nghe tối đa 2 lần, không tua</span>`}
+            <button class="btn btn-quiet btn-sm" onclick="__seekPartAudio('${k}', -5)">Lùi 5s</button>
+            <button class="btn btn-quiet btn-sm" onclick="__seekPartAudio('${k}', 5)">Tiến 5s</button>
+            <input id="seek-${k}" type="range" min="0" max="100" value="0" class="audio-scrub" aria-label="Tua âm thanh" oninput="__scrubPartAudio('${k}', this.value)">
+            <span id="atime-${k}" class="audio-time">00:00 / 00:00</span>
+          ` : `<span style="font-size:13px;font-weight:600;color:var(--muted);">Nghe tối đa 2 lần, không tua</span>`}
         </div>
         <div id="astatus-${k}" class="audio-status">${srcLabel}${playLabel}</div>
       </div>
@@ -1727,35 +2103,31 @@
   function renderTranscript(part) {
     if (!state.submitted || !part.transcript) return "";
     return `
-      <div class="transcript-box">
-        <div style="font-weight:800;color:#92400e;margin-bottom:6px;">📜 Transcript (đã mở sau khi nộp bài)</div>
+      <div class="transcript-clip">
+        <div style="font-weight:800;margin-bottom:6px;color:#804f04;">Nội dung bài nghe (đã mở sau khi nộp bài)</div>
         ${part.transcript.map(line => `
-          <div style="margin-bottom:4px;">
-            <strong style="color:#b45309;">${escapeHtml(line.speaker)}:</strong>
-            <span>${escapeHtml(line.text)}</span>
+          <div class="transcript-line">
+            <strong>${escapeHtml(line.speaker)}:</strong> ${escapeHtml(line.text)}
           </div>
         `).join("")}
       </div>
     `;
   }
 
-  function renderQuestionCard(sectionKey, part, q) {
+  function renderQuestionRow(sectionKey, part, q) {
     const val = state.answers[q.id];
     const flagged = !!state.flags[q.id];
     const isSubmitted = !!state.submitted;
     const g = isSubmitted ? gradeQuestion(sectionKey, q) : null;
-    const cardCls = isSubmitted ? g.status : "";
+    const rowCls = isSubmitted ? g.status : "";
     const isPractice = state.mode === "practice";
-    const showHint = (isPractice && showHintsMap[q.id]);
+    const showHint = isPractice && showHintsMap[q.id];
 
     let bodyHtml = "";
-
-    // Optional illustration
     if (q.illustration) {
       bodyHtml += `<div class="svg-frame">${renderIllustration(q.illustration)}</div>`;
     }
 
-    // Listening / Reading question body
     if (sectionKey === "listening" || sectionKey === "reading") {
       if (part.partType === "number") {
         bodyHtml += `<div class="num-row">
@@ -1764,9 +2136,7 @@
             if (isSubmitted) {
               if (String(num) === String(q.answer)) cls += " is-correct";
               else if (String(val) === String(num)) cls += " is-wrong";
-            } else if (String(val) === String(num)) {
-              cls += " selected";
-            }
+            } else if (String(val) === String(num)) cls += " selected";
             return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(num)}')">${escapeHtml(num)}</button>`;
           }).join("")}
         </div>`;
@@ -1778,9 +2148,7 @@
             if (isSubmitted) {
               if (String(optKey) === String(q.answer)) cls += " is-correct";
               else if (String(val) === String(optKey)) cls += " is-wrong";
-            } else if (String(val) === String(optKey)) {
-              cls += " selected";
-            }
+            } else if (String(val) === String(optKey)) cls += " selected";
             return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(optKey)}')">
               <span class="opt-key">${escapeHtml(optKey)}</span>
               <span>${escapeHtml(matchObj ? matchObj.text : optKey)}</span>
@@ -1794,19 +2162,15 @@
             if (isSubmitted) {
               if (normalizeText(optWord) === normalizeText(q.answer)) cls += " is-correct";
               else if (normalizeText(val) === normalizeText(optWord)) cls += " is-wrong";
-            } else if (normalizeText(val) === normalizeText(optWord)) {
-              cls += " selected";
-            }
+            } else if (normalizeText(val) === normalizeText(optWord)) cls += " selected";
             return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(optWord)}')">
               <span>${escapeHtml(optWord)}</span>
             </button>`;
           }).join("")}
         </div>`;
       } else {
-        // mcq or tf
         const hasPics = (q.options || []).some(o => typeof o === "object" && o.illustration);
-        const gridCls = hasPics ? "opt-grid-pics" : "opt-list";
-        bodyHtml += `<div class="${gridCls}">
+        bodyHtml += `<div class="${hasPics ? "opt-grid-pics" : "opt-list"}">
           ${(q.options || []).map(opt => {
             const key = typeof opt === "object" ? opt.key : opt;
             const lbl = typeof opt === "object" ? opt.label : opt;
@@ -1815,9 +2179,7 @@
             if (isSubmitted) {
               if (String(key) === String(q.answer)) cls += " is-correct";
               else if (String(val) === String(key)) cls += " is-wrong";
-            } else if (String(val) === String(key)) {
-              cls += " selected";
-            }
+            } else if (String(val) === String(key)) cls += " selected";
             return `<button class="${cls}" ${isSubmitted ? "disabled" : ""} onclick="__setAnswer('${q.id}', '${escapeHtml(key)}')">
               <span class="opt-key">${escapeHtml(key)}</span>
               ${ill ? renderIllustration(ill) : `<span>${escapeHtml(lbl)}</span>`}
@@ -1827,7 +2189,6 @@
       }
     }
 
-    // Writing body
     if (sectionKey === "writing") {
       if (q.wordChips && q.wordChips.length) {
         const curTokens = String(val || "").trim().split(/\s+/).filter(Boolean);
@@ -1837,95 +2198,124 @@
             return `<button class="word-chip ${used ? "used" : ""}" ${isSubmitted ? "disabled" : ""} onclick="__appendWordChip('${q.id}', ${JSON.stringify(chip).replace(/"/g, '&quot;')})">${escapeHtml(chip)}</button>`;
           }).join("")}
           ${!isSubmitted ? `
-            <button class="btn btn-soft btn-sm" onclick="__undoWord('${q.id}')">⌫ Xóa từ cuối</button>
-            <button class="btn btn-soft btn-sm" onclick="__clearTextAnswer('${q.id}')">↺ Làm lại</button>
+            <button class="btn btn-quiet btn-sm" onclick="__undoWord('${q.id}')">Xóa từ cuối</button>
+            <button class="btn btn-quiet btn-sm" onclick="__clearTextAnswer('${q.id}')">Xóa hết</button>
           ` : ""}
         </div>`;
       }
       if (q.isOpenEnded) {
-        bodyHtml += `<textarea class="text-area" rows="2" ${isSubmitted ? "disabled" : ""} placeholder="${escapeHtml(q.placeholder || 'Nhập câu trả lời của con...')}" oninput="__setTextAnswer('${q.id}', this.value)">${escapeHtml(val || "")}</textarea>`;
+        bodyHtml += `<textarea class="text-area" rows="2" ${isSubmitted ? "disabled" : ""} placeholder="${escapeHtml(q.placeholder || 'Nhập câu trả lời...')}" oninput="__setTextAnswer('${q.id}', this.value)">${escapeHtml(val || "")}</textarea>`;
       } else {
         bodyHtml += `<input type="text" class="text-input" ${isSubmitted ? "disabled" : ""} value="${escapeHtml(val || "")}" placeholder="${escapeHtml(q.placeholder || 'Nhập đáp án...')}" oninput="__setTextAnswer('${q.id}', this.value)">`;
       }
       if (isSubmitted) {
         bodyHtml += `
-          <div class="sample-box">
-            <div><strong>✅ Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
-            <div><strong>📏 Tiêu chí chấm:</strong> ${escapeHtml(q.rubric || "")}</div>
+          <div class="note-box note-sample">
+            <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+            <div><strong>Tiêu chí chấm:</strong> ${escapeHtml(q.rubric || "")}</div>
           </div>
           ${q.isOpenEnded ? `
             <div class="manual-grade">
-              <span style="font-weight:700;font-size:15px;">Chấm tay câu mở:</span>
-              <button class="btn btn-sm ${g.status === 'correct' ? 'btn-success' : 'btn-outline'}" onclick="__gradeWriting('${q.id}', true)">✅ Đạt (+${fmtPts(q.points)} đ)</button>
-              <button class="btn btn-sm ${g.status === 'wrong' ? 'btn-danger' : 'btn-soft'}" onclick="__gradeWriting('${q.id}', false)">❌ Chưa đạt (0 đ)</button>
+              <span style="font-size:14px;font-weight:700;">Chấm câu mở:</span>
+              <button class="btn btn-sm ${g.status === 'correct' ? 'btn-ok' : 'btn-quiet'}" onclick="__gradeWriting('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
+              <button class="btn btn-sm ${g.status === 'wrong' ? 'btn-err' : 'btn-quiet'}" onclick="__gradeWriting('${q.id}', false)">Chưa đạt (0 đ)</button>
             </div>
           ` : ""}
         `;
       }
     }
 
-    // Speaking body
     if (sectionKey === "speaking") {
       const isRec = activeRecorder && activeRecorder.qId === q.id;
       const recInfo = recordingMap[q.id];
       const spGrade = state.speakingGrades[q.id];
       bodyHtml += `
-        <div class="rec-box">
-          <div class="rec-controls">
-            <button class="btn btn-primary btn-sm" onclick="__playSpeakingPrompt('${q.id}', '${escapeHtml(q.audio || '')}', ${JSON.stringify(q.prompt).replace(/"/g, '&quot;')})">
-              🔊 Nghe câu hỏi mẫu
-            </button>
-            <button class="btn ${isRec ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="__toggleRecord('${q.id}')">
-              ${isRec ? `<span class="rec-dot"></span> Dừng ghi âm (<span id="rectime-${q.id}">${fmtTime(activeRecorder.sec)}</span>)` : "🎙️ Ghi âm trả lời"}
-            </button>
-            ${isPractice ? `<button class="btn btn-soft btn-sm" onclick="__toggleSample('${q.id}')">${showSampleMap[q.id] ? "🙈 Ẩn đáp án mẫu" : "👀 Xem đáp án mẫu"}</button>` : ""}
-          </div>
-          ${recInfo?.blobUrl ? `<div style="margin-top:10px;"><audio controls src="${recInfo.blobUrl}" style="width:100%;max-width:420px;"></audio></div>` : ""}
-          ${recInfo?.error ? `<div style="margin-top:8px;color:#b91c1c;font-size:14px;font-weight:700;">⚠️ ${escapeHtml(recInfo.error)}</div>` : ""}
+        <div class="rec-bar">
+          <button class="btn btn-board btn-sm" onclick="__playSpeakingPrompt('${q.id}', '${escapeHtml(q.audio || '')}', ${JSON.stringify(q.prompt).replace(/"/g, '&quot;')})">
+            Nghe câu hỏi mẫu
+          </button>
+          <button class="btn ${isRec ? 'btn-err' : 'btn-pen'} btn-sm" onclick="__toggleRecord('${q.id}')">
+            ${isRec ? `<span class="rec-dot"></span> Dừng ghi âm (<span id="rectime-${q.id}">${fmtTime(activeRecorder.sec)}</span>)` : "Ghi âm trả lời"}
+          </button>
+          ${isPractice ? `<button class="btn btn-quiet btn-sm" onclick="__toggleSample('${q.id}')">${showSampleMap[q.id] ? "Ẩn đáp án mẫu" : "Xem đáp án mẫu"}</button>` : ""}
         </div>
-
+        ${recInfo?.blobUrl ? `<div style="margin-top:8px;"><audio controls src="${recInfo.blobUrl}" style="width:100%;max-width:420px;"></audio></div>` : ""}
+        ${recInfo?.error ? `<div class="note-box note-explain" style="border-left-color:var(--stamp-err);background:var(--err-soft);color:#7f1822;">${escapeHtml(recInfo.error)}</div>` : ""}
         ${(isSubmitted || (isPractice && showSampleMap[q.id])) ? `
-          <div class="sample-box">
-            <div><strong>🗣️ Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
-            <div><strong>📏 Tiêu chí chấm:</strong> ${escapeHtml(q.rubric || "")}</div>
+          <div class="note-box note-sample">
+            <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+            <div><strong>Tiêu chí chấm:</strong> ${escapeHtml(q.rubric || "")}</div>
           </div>
         ` : ""}
-
         <div class="manual-grade">
-          <span style="font-weight:700;font-size:15px;">Tự chấm Speaking:</span>
-          <button class="btn btn-sm ${spGrade === true ? 'btn-success' : 'btn-outline'}" onclick="__gradeSpeaking('${q.id}', true)">✅ Đạt (+${fmtPts(q.points)} đ)</button>
-          <button class="btn btn-sm ${spGrade === false ? 'btn-danger' : 'btn-soft'}" onclick="__gradeSpeaking('${q.id}', false)">❌ Chưa đạt (0 đ)</button>
+          <span style="font-size:14px;font-weight:700;">Chấm phần nói:</span>
+          <button class="btn btn-sm ${spGrade === true ? 'btn-ok' : 'btn-quiet'}" onclick="__gradeSpeaking('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
+          <button class="btn btn-sm ${spGrade === false ? 'btn-err' : 'btn-quiet'}" onclick="__gradeSpeaking('${q.id}', false)">Chưa đạt (0 đ)</button>
         </div>
       `;
     }
 
-    // Hint (practice mode) & Explanation (post-submit)
     if (showHint && q.hintVi) {
-      bodyHtml += `<div class="hint-box">💡 <strong>Gợi ý:</strong> ${escapeHtml(q.hintVi)}</div>`;
+      bodyHtml += `<div class="note-box note-hint"><strong>Gợi ý:</strong> ${escapeHtml(q.hintVi)}</div>`;
     }
     if (isSubmitted && q.explanationVi) {
-      bodyHtml += `<div class="explain-box">📝 <strong>Giải thích:</strong> ${escapeHtml(q.explanationVi)}</div>`;
+      bodyHtml += `<div class="note-box note-explain"><strong>Giải thích:</strong> ${escapeHtml(q.explanationVi)}</div>`;
+    }
+
+    let statusStamp = "";
+    if (isSubmitted) {
+      const cls = g.status === "correct" ? "stamp-ok" : g.status === "wrong" ? "stamp-err" : "stamp-progress";
+      const lbl = g.status === "correct" ? "Đúng" : g.status === "wrong" ? "Chưa đúng" : "Chờ chấm";
+      statusStamp = `<span class="stamp ${cls}">${lbl} (${fmtPts(g.earned)}/${fmtPts(g.max)})</span>`;
     }
 
     return `
-      <div class="q-card ${cardCls}" id="card-${q.id}">
+      <div class="q-row ${rowCls}" id="card-${q.id}">
         <div class="q-head">
           <div>
-            <div class="meta-pills">
-              <span class="pill blue">Câu ${q.number}</span>
-              <span class="pill">${escapeHtml(q.level)}</span>
-              <span class="pill">${fmtPts(q.points)} đ</span>
-              <span class="pill">${escapeHtml(q.unit || "")}</span>
-              ${isSubmitted ? `<span class="pill ${g.status === 'correct' ? 'green' : g.status === 'wrong' ? 'red' : 'amber'}">${g.status === 'correct' ? '✓ Đúng' : g.status === 'wrong' ? '✗ Chưa đúng' : '⏳ Chờ chấm'} (${fmtPts(g.earned)}/${fmtPts(g.max)})</span>` : ""}
+            <div class="q-meta">
+              <span class="q-num">Câu ${q.number}</span>
+              <span class="stamp stamp-muted">${escapeHtml(q.level)}</span>
+              <span class="stamp stamp-muted">${fmtPts(q.points)} đ</span>
+              <span class="stamp stamp-muted">${escapeHtml(q.unit || "")}</span>
+              ${statusStamp}
             </div>
-            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+            <p class="q-prompt">${escapeHtml(q.prompt)}</p>
           </div>
-          <div class="q-actions">
-            ${(isPractice && q.hintVi) ? `<button class="btn btn-soft btn-sm" onclick="__toggleHint('${q.id}')">💡 Gợi ý</button>` : ""}
-            <button class="btn ${flagged ? 'btn-danger' : 'btn-soft'} btn-sm" onclick="__toggleFlag('${q.id}')">${flagged ? "🚩 Đã gắn cờ" : "🏳 Đánh dấu"}</button>
+          <div class="q-tools">
+            ${(isPractice && q.hintVi) ? `<button class="btn btn-quiet btn-sm" onclick="__toggleHint('${q.id}')">${showHint ? "Ẩn gợi ý" : "Gợi ý"}</button>` : ""}
+            <button class="btn btn-sm ${flagged ? "btn-pen" : "btn-quiet"}" onclick="__toggleFlag('${q.id}')">${flagged ? "Đã đánh dấu" : "Đánh dấu"}</button>
           </div>
         </div>
         ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function renderResultBanner(totals) {
+    return `
+      <div class="result-banner">
+        <div class="result-top">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.88);">Điểm tổng kết trên thang 10,0</div>
+            <div class="result-score">${fmtScore10(totals.totalEarned)} / 10,0</div>
+            <div style="font-size:15px;color:rgba(255,255,255,0.92);">
+              ${totals.pendingCount > 0 ? `Còn ${totals.pendingCount} câu mở hoặc Speaking chờ chấm Đạt hoặc Chưa đạt.` : "Tất cả các câu đã được tính điểm."}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="__resetCurrentExam()">Làm lại đề này</button>
+            <button class="btn btn-quiet" onclick="__goHome()">Chọn đề khác</button>
+          </div>
+        </div>
+        <div class="result-skills">
+          ${SECTION_META.map(s => `
+            <div class="result-skill">
+              <div class="result-skill-name">${s.label} (${s.labelVi})</div>
+              <div class="result-skill-val">${fmtScore10(totals[s.key].earned)} / ${fmtScore10(totals[s.key].max)}</div>
+            </div>
+          `).join("")}
+        </div>
       </div>
     `;
   }
@@ -1940,98 +2330,117 @@
     const secIdx = SECTION_META.findIndex(s => s.key === currentSection);
     const secObj = currentExam.sections[currentSection];
 
-    const navDots = getAllQuestions(currentExam).map(item => {
-      const q = item.question;
-      let cls = "q-dot";
-      if (state.submitted) {
-        const g = gradeQuestion(item.section, q);
-        cls += ` ${g.status}`;
-      } else {
-        if (state.flags[q.id]) cls += " flagged";
-        else if (isQuestionAnswered(item.section, q)) cls += " done";
-      }
-      return `<button class="${cls}" title="Câu ${q.number} (${item.section})" onclick="__jumpTo('${item.section}', '${q.id}')">${q.number}</button>`;
-    }).join("");
-
-    const tabsHtml = SECTION_META.map(s => {
+    const railTabs = SECTION_META.map(s => {
       const qs = getAllQuestions(currentExam).filter(x => x.section === s.key);
       const done = qs.filter(x => isQuestionAnswered(x.section, x.question)).length;
       return `
-        <button class="tab-btn ${currentSection === s.key ? "active" : ""}" onclick="__switchSection('${s.key}')">
-          <span>${s.icon} ${s.label}</span>
-          <span class="tab-sub">${done}/${qs.length} câu · ${fmtPts(currentExam.sections[s.key].totalPoints)} đ</span>
+        <button class="rail-tab ${currentSection === s.key ? "active" : ""}" onclick="__switchSection('${s.key}')">
+          <span>${s.label} (${s.labelVi})</span>
+          <span class="rail-tab-count">${done}/${qs.length}</span>
         </button>
       `;
     }).join("");
 
+    const navDots = getAllQuestions(currentExam).map(item => {
+      const q = item.question;
+      let cls = "q-dot";
+      if (state.submitted) {
+        cls += ` ${gradeQuestion(item.section, q).status}`;
+      } else if (state.flags[q.id]) {
+        cls += " flagged";
+      } else if (isQuestionAnswered(item.section, q)) {
+        cls += " done";
+      }
+      return `<button class="${cls}" title="Câu ${q.number}" onclick="__jumpTo('${item.section}', '${q.id}')">${q.number}</button>`;
+    }).join("");
+
     const partsHtml = (secObj.parts || []).map(part => `
-      <div class="part-card">
+      <section class="part-block">
         <h2 class="part-title">${escapeHtml(part.title)}</h2>
         <p class="part-inst">${escapeHtml(part.instructionVi || "")}</p>
-        ${currentSection === "listening" ? renderAudioPlayer(part) : ""}
+        ${currentSection === "listening" ? renderAudioBar(part) : ""}
         ${part.matchBank ? `
-          <div class="bank-box">
-            <strong>📋 Hộp đáp án (Match Bank):</strong>
-            <div class="bank-items">
-              ${part.matchBank.map(b => `<span class="bank-chip"><strong>${escapeHtml(b.key)}.</strong> ${escapeHtml(b.text)}</span>`).join("")}
+          <div class="bank-clip">
+            <strong>Hộp đáp án:</strong>
+            <div class="bank-list">
+              ${part.matchBank.map(b => `<span class="bank-item"><strong>${escapeHtml(b.key)}.</strong> ${escapeHtml(b.text)}</span>`).join("")}
             </div>
           </div>
         ` : ""}
         ${part.passage ? `
-          <div class="passage-box">
-            ${part.passageTitle ? `<div style="font-weight:900;color:#166534;margin-bottom:6px;">${escapeHtml(part.passageTitle)}</div>` : ""}
+          <div class="passage-clip">
+            ${part.passageTitle ? `<h3 class="passage-title">${escapeHtml(part.passageTitle)}</h3>` : ""}
             <div>${escapeHtml(part.passage)}</div>
           </div>
         ` : ""}
         ${part.wordBank ? `
-          <div class="bank-box">
-            <strong>🗂️ Ngân hàng từ (Word Bank):</strong>
-            <div class="bank-items">
-              ${part.wordBank.map(w => `<span class="bank-chip">${escapeHtml(w)}</span>`).join("")}
+          <div class="bank-clip">
+            <strong>Ngân hàng từ:</strong>
+            <div class="bank-list">
+              ${part.wordBank.map(w => `<span class="bank-item">${escapeHtml(w)}</span>`).join("")}
             </div>
           </div>
         ` : ""}
-        ${(part.questions || []).map(q => renderQuestionCard(currentSection, part, q)).join("")}
+        ${(part.questions || []).map(q => renderQuestionRow(currentSection, part, q)).join("")}
         ${currentSection === "listening" ? renderTranscript(part) : ""}
-      </div>
+      </section>
     `).join("");
 
     const prevSec = secIdx > 0 ? SECTION_META[secIdx - 1] : null;
     const nextSec = secIdx < SECTION_META.length - 1 ? SECTION_META[secIdx + 1] : null;
 
     appEl.innerHTML = `
-      <div class="topbar">
-        <div class="topbar-left">
-          <button class="btn btn-soft btn-sm" onclick="__goHome()">← Trang chủ</button>
-          <span class="topbar-title">${escapeHtml(currentExam.title)}</span>
-          <span class="pill ${state.mode === 'exam' ? 'red' : 'green'}">${state.mode === 'exam' ? '🏁 Thi thật' : '🌱 Luyện tập'}</span>
-          <span id="answered-pill" class="pill blue">Đã làm: ${totals.answered}/${currentExam.totalQuestions}</span>
-        </div>
-        <div class="topbar-right">
-          <div id="timer-box" class="timer-box ${state.mode === 'exam' && state.remainingSeconds <= 300 && !state.submitted ? 'warning' : ''}">
-            ${state.mode === 'exam' ? fmtTime(state.remainingSeconds) : fmtTime(state.elapsedSeconds || 0)}
+      <div class="workspace view-enter">
+        <main class="sheet">
+          ${state.submitted ? renderResultBanner(totals) : ""}
+          <div class="sheet-head">
+            <div>
+              <h1>${escapeHtml(currentExam.title)}</h1>
+              <p class="sheet-sub">${escapeHtml(secObj.title)} (${escapeHtml(secObj.titleVi)}), tối đa ${fmtPts(secObj.totalPoints)} điểm</p>
+            </div>
+            <button class="btn btn-quiet btn-sm" onclick="__goHome()">Quay lại chọn đề</button>
           </div>
-          ${!state.submitted ? `<button class="btn btn-success btn-sm" onclick="__submitExam(false)">📤 Nộp bài</button>` : ""}
-        </div>
-      </div>
+          <div class="sheet-body">${partsHtml}</div>
+          <div class="sheet-footer">
+            ${prevSec ? `<button class="btn btn-quiet" onclick="__switchSection('${prevSec.key}')">Quay lại ${prevSec.label}</button>` : `<span></span>`}
+            ${nextSec
+              ? `<button class="btn btn-board" onclick="__switchSection('${nextSec.key}')">Phần tiếp theo: ${nextSec.label}</button>`
+              : (!state.submitted ? `<button class="btn btn-ok" onclick="__submitExam(false)">Nộp bài</button>` : `<span></span>`)}
+          </div>
+        </main>
 
-      ${state.submitted ? renderScoreboard(totals) : ""}
+        <aside class="rail" aria-label="Phiếu làm bài">
+          <div id="timer-wrap" class="rail-clock-wrap ${state.mode === 'exam' && state.remainingSeconds <= 300 && !state.submitted ? 'warning' : ''}">
+            <div>
+              <div class="rail-mode-label">${state.mode === 'exam' ? 'Thi thật' : 'Luyện tập'}</div>
+              <div id="timer-val" class="rail-clock">${state.mode === 'exam' ? fmtTime(state.remainingSeconds) : fmtTime(state.elapsedSeconds || 0)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="rail-mode-label">Đã làm</div>
+              <div id="rail-answered" class="display-font" style="font-size:20px;font-weight:800;">${totals.answered}/${currentExam.totalQuestions}</div>
+            </div>
+          </div>
 
-      <div class="tabs">${tabsHtml}</div>
+          <div class="rail-sections">${railTabs}</div>
 
-      <div class="nav-panel">
-        <div class="nav-header">
-          <span>Bảng điều hướng câu hỏi (1–${currentExam.totalQuestions})</span>
-          <span>${state.submitted ? "🟩 Đúng · 🟥 Chưa đúng · 🟨 Chờ chấm" : "⬜ Chưa làm · 🟦 Đã làm · 🚩 Đánh dấu"}</span>
-        </div>
-        <div class="q-grid">${navDots}</div>
-      </div>
+          <div>
+            <div class="rail-grid-label">
+              <span>Bảng câu hỏi</span>
+              <span>1 đến ${currentExam.totalQuestions}</span>
+            </div>
+            <div class="q-grid">${navDots}</div>
+          </div>
 
-      ${partsHtml}
+          <div class="rail-legend">
+            ${state.submitted
+              ? `<span>Xanh lá: đúng</span><span>Đỏ: chưa đúng</span><span>Vàng: chờ chấm</span>`
+              : `<span>Trắng: chưa làm</span><span>Xanh: đã làm</span><span>Vàng: đánh dấu</span>`}
+          </div>
 
-      <div class="section-footer">
-        ${prevSec ? `<button class="btn btn-soft" onclick="__switchSection('${prevSec.key}')">← ${prevSec.icon} ${prevSec.label}</button>` : `<span></span>`}
-        ${nextSec ? `<button class="btn btn-primary" onclick="__switchSection('${nextSec.key}')">Tiếp theo: ${nextSec.icon} ${nextSec.label} →</button>` : (!state.submitted ? `<button class="btn btn-success" onclick="__submitExam(false)">📤 Hoàn thành & Nộp bài</button>` : `<span></span>`)}
+          ${!state.submitted
+            ? `<button class="btn btn-ok" style="width:100%;" onclick="__submitExam(false)">Nộp bài</button>`
+            : `<button class="btn btn-quiet" style="width:100%;" onclick="__resetCurrentExam()">Làm lại đề này</button>`}
+        </aside>
       </div>
     `;
   }
@@ -2046,12 +2455,9 @@
       manifest = await res.json();
       renderHome();
     } catch (err) {
-      appEl.innerHTML = `<div class="panel error-banner">
-        <h2 style="margin-top:0;">Không tải được danh sách đề thi (./data/manifest.json)</h2>
-        <p>Lỗi: ${escapeHtml(err.message)}</p>
-        <p><strong>Mẹo:</strong> Khi chạy trên máy tính cá nhân, trình duyệt chặn <code>fetch()</code> qua đường dẫn <code>file://</code>. Hãy mở terminal trong thư mục <code>web-quiz/</code> và chạy:<br>
-        <code>python -m http.server 8000</code><br>
-        rồi mở <code>http://localhost:8000</code>.</p>
+      appEl.innerHTML = `<div class="error-panel">
+        <h2 style="margin-top:0;">Không tải được danh sách đề thi</h2>
+        <p>${escapeHtml(err.message)}. Khi chạy trên máy cá nhân, mở terminal trong thư mục <code>web-quiz/</code> rồi chạy <code>python -m http.server 8000</code> và mở <code>http://localhost:8000</code>.</p>
       </div>`;
     }
   }

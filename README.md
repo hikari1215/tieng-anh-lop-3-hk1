@@ -9,11 +9,14 @@ web-quiz/
 ├── DAC_TA_HK1.md          # Bản đặc tả đã đối chiếu trực tiếp từ Book map & Wordlist SGK Tập 1
 ├── index.html             # Ứng dụng web tĩnh (HTML + CSS + JS inline + SVG minh họa)
 ├── data/
-│   ├── manifest.json      # Danh sách 3 đề thi
+│   ├── manifest.json      # Danh sách 6 đề thi
 │   ├── de-01.json         # Đề 1 (36 câu · 10,0 điểm · 35 phút)
 │   ├── de-02.json         # Đề 2 (36 câu · 10,0 điểm · 35 phút)
-│   └── de-03.json         # Đề 3 (36 câu · 10,0 điểm · 35 phút)
-├── audio/                 # Nơi lưu file .mp3 sau khi chạy generate_audio.py
+│   ├── de-03.json         # Đề 3 (36 câu · 10,0 điểm · 35 phút)
+│   ├── de-04.json         # Đề 4 (36 câu · 10,0 điểm · 35 phút)
+│   ├── de-05.json         # Đề 5 (36 câu · 10,0 điểm · 35 phút)
+│   └── de-06.json         # Đề 6 (36 câu · 10,0 điểm · 35 phút)
+├── audio/                 # 60 file .mp3 (Listening + Speaking cho cả 6 đề)
 ├── generate_audio.py      # Script Python dùng edge-tts + pydub/ffmpeg tạo audio
 └── README.md              # Hướng dẫn sử dụng và deploy GitHub Pages
 ```

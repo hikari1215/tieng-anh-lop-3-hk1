@@ -101,10 +101,13 @@ Không đưa vào đề bất kỳ từ vựng hoặc cấu trúc nào thuộc H
 
 ---
 
-## 5. Phân bổ chủ đề đều toàn bộ HK1 qua 3 đề
+## 5. Phân bổ chủ đề đều toàn bộ HK1 qua 6 đề
 
 | Đề | Listening (Q1–Q12) | Reading (Q13–Q22) | Writing (Q23–Q29) | Speaking (Q30–Q36) |
 | :---: | :--- | :--- | :--- | :--- |
 | **Đề 1** | U2, U4, U5, U6, U7, U8, U9, U10 | U4, U6, U8, U9, U10 (+ U1/U3/U5/U7 trong match & đoạn văn) | U6 (`library`), U8 (`ruler`), U7, U9, U10 + tình huống cá nhân | U1/U2, U4, U6, U8, U9, U10 (2 ý: đồ dùng + màu sắc) |
 | **Đề 2** | U1, U3, U4, U5, U6, U7, U8, U9, U10 | U5, U6, U7, U8, U9, U10 (+ U2/U3/U4 trong match & đoạn văn) | U4 (`mouth`), U10 (`football`), U6, U8, U9, U10 + sở thích & giờ ra chơi | U1/U2, U5, U7, U8, U9, U10 (2 ý: phòng học + hoạt động) |
 | **Đề 3** | Starter/U2, U3, U4, U5, U6, U7, U8, U9, U10 | U4, U6, U7, U8, U9, U10 (+ U2/U5 trong match & đoạn văn) | U6 (`playground`), U8 (`eraser`), U7, U8, U9, U10 + giới thiệu bản thân/trường | U1/U2, U3, U6, U8, U9, U10 (2 ý: sở thích + giờ ra chơi) |
+| **Đề 4** | U1, U2, U4, U5, U6, U7, U8, U9, U10 | U4, U5, U6, U7, U8, U9, U10 | U8 (`pencil`), U10 (`badminton`), U6, U9, U2/U5 | U2, U4, U6, U8, U9, U10 (2 ý: cặp sách + hộp bút & màu) |
+| **Đề 5** | U3, U4, U5, U6, U7, U8, U9, U10 | Starter/U2, U3, U5, U6, U8, U9, U10 | U6 (`classroom`), U8 (`notebook`), U7, U9, U10 | U1, U4, U5, U6, U8, U9, U10 (2 ý: phòng thể chất + bóng rổ) |
+| **Đề 6** | Starter/U2, U3, U4, U5, U6, U7, U8, U9, U10 | U2, U3, U4, U6, U7, U8, U9, U10 | U4 (`hand`), U8 (`school bag`), U6, U9, U10 | U2, U4, U5, U6, U8, U9, U10 (2 ý: sở thích + bóng đá) |

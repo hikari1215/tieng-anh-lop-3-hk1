@@ -1,8 +1,8 @@
 [
   {
     "id": "de-01",
-    "title": "Đề 1 — Ôn tập cuối HK1",
-    "subtitle": "Global Success 3 Tập 1 · Đầy đủ 4 kỹ năng (Nghe: True/False · Đọc: Nối & True/False)",
+    "title": "Đề 1 — Ôn tập cuối học kì 1",
+    "subtitle": "Nghe Đúng hoặc Sai, đọc nối và đọc hiểu Đúng hoặc Sai",
     "file": "./data/de-01.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
@@ -10,8 +10,8 @@
   },
   {
     "id": "de-02",
-    "title": "Đề 2 — Ôn tập cuối HK1",
-    "subtitle": "Global Success 3 Tập 1 · Đầy đủ 4 kỹ năng (Nghe: Khoanh A/B/C · Đọc: Nối & Điền từ)",
+    "title": "Đề 2 — Ôn tập cuối học kì 1",
+    "subtitle": "Nghe khoanh A, B, C, đọc nối và điền từ vào đoạn văn",
     "file": "./data/de-02.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
@@ -19,9 +19,36 @@
   },
   {
     "id": "de-03",
-    "title": "Đề 3 — Ôn tập cuối HK1",
-    "subtitle": "Global Success 3 Tập 1 · Đầy đủ 4 kỹ năng (Nghe: Chọn chi tiết · Đọc: Nối & Khoanh A/B/C)",
+    "title": "Đề 3 — Ôn tập cuối học kì 1",
+    "subtitle": "Nghe chọn chi tiết, đọc nối và đọc hiểu khoanh A, B, C",
     "file": "./data/de-03.json",
+    "durationMinutes": 35,
+    "totalPoints": 10.0,
+    "totalQuestions": 36
+  },
+  {
+    "id": "de-04",
+    "title": "Đề 4 — Ôn tập cuối học kì 1",
+    "subtitle": "Nghe Đúng hoặc Sai, đọc hiểu về giờ ra chơi và viết câu theo tranh",
+    "file": "./data/de-04.json",
+    "durationMinutes": 35,
+    "totalPoints": 10.0,
+    "totalQuestions": 36
+  },
+  {
+    "id": "de-05",
+    "title": "Đề 5 — Ôn tập cuối học kì 1",
+    "subtitle": "Nghe hội thoại lớp học, đọc điền từ ngân hàng từ và nói tình huống",
+    "file": "./data/de-05.json",
+    "durationMinutes": 35,
+    "totalPoints": 10.0,
+    "totalQuestions": 36
+  },
+  {
+    "id": "de-06",
+    "title": "Đề 6 — Ôn tập cuối học kì 1",
+    "subtitle": "Nghe chọn chi tiết, đọc Đúng hoặc Sai về lớp học và viết hai câu ngắn",
+    "file": "./data/de-06.json",
     "durationMinutes": 35,
     "totalPoints": 10.0,
     "totalQuestions": 36
