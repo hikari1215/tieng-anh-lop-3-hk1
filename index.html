@@ -1960,7 +1960,7 @@
     if (activeRecorder) activeRecorder.recorder.stop();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
       recordingMap[qId] = { blobUrl: null, error: "Trình duyệt chưa hỗ trợ ghi âm tại chỗ. Con có thể nói trực tiếp rồi tự chấm." };
-      renderCurrentView();
+      patchExamQuestion(qId);
       return;
     }
     try {
@@ -1981,7 +1981,7 @@
         if (recordingMap[qId]?.blobUrl) URL.revokeObjectURL(recordingMap[qId].blobUrl);
         recordingMap[qId] = { blob, blobUrl: URL.createObjectURL(blob), mimeType, error: null };
         activeRecorder = null;
-        renderCurrentView();
+        patchExamQuestion(qId);
       };
       activeRecorder = {
         qId,
@@ -1997,10 +1997,10 @@
         }, 1000)
       };
       recorder.start();
-      renderCurrentView();
+      patchExamQuestion(qId);
     } catch {
       recordingMap[qId] = { blobUrl: null, error: "Không mở được micro. Hãy cấp quyền micro cho trình duyệt rồi thử lại." };
-      renderCurrentView();
+      patchExamQuestion(qId);
     }
   };
 
@@ -2125,7 +2125,7 @@
     syncStatus = null;
     showSubmitModal = false;
     viewMode = "home";
-    renderHome();
+    renderHome(true);
   };
 
   window.__updateStudentInfo = function(field, value) {
@@ -2138,7 +2138,7 @@
     clearInterval(timerHandle);
     viewMode = "teacher";
     teacherSaveMsg = "";
-    renderTeacherPortal();
+    renderTeacherPortal(true);
   };
 
   window.__closeSubmitModal = function() {
@@ -2201,38 +2201,87 @@
     currentSection = "listening";
     viewMode = "exam";
     startTimer();
-    renderCurrentView();
+    renderCurrentView(true);
   };
 
+  function patchExamRail() {
+    if (!currentExam || !state) return;
+    const totals = computeTotals();
+    const ansEl = document.getElementById("rail-answered");
+    if (ansEl) ansEl.textContent = `${totals.answered}/${currentExam.totalQuestions}`;
+
+    for (const s of getActiveSections(currentExam)) {
+      const qs = getAllQuestions(currentExam).filter(x => x.section === s.key);
+      const done = qs.filter(x => isQuestionAnswered(x.section, x.question)).length;
+      const cEl = document.getElementById(`rtab-count-${s.key}`);
+      if (cEl) cEl.textContent = `${done}/${qs.length}`;
+    }
+
+    for (const item of getAllQuestions(currentExam)) {
+      const q = item.question;
+      const dot = document.getElementById(`dot-${q.id}`);
+      if (!dot) continue;
+      let cls = "q-dot";
+      if (state.submitted) {
+        cls += ` ${gradeQuestion(item.section, q).status}`;
+      } else if (state.flags[q.id]) {
+        cls += " flagged";
+      } else if (isQuestionAnswered(item.section, q)) {
+        cls += " done";
+      }
+      dot.className = cls;
+    }
+
+    if (state.submitted) {
+      const slot = document.getElementById("result-banner-slot");
+      if (slot) slot.innerHTML = renderResultBanner(totals);
+    }
+  }
+
+  function patchExamQuestion(qId) {
+    if (!currentExam || !state) return;
+    const found = getAllQuestions(currentExam).find(it => it.question.id === qId);
+    if (!found) {
+      renderCurrentView(false);
+      return;
+    }
+    const card = document.getElementById(`card-${qId}`);
+    if (card) {
+      card.outerHTML = renderQuestionRow(found.section, found.part, found.question);
+    }
+    patchExamRail();
+  }
+
   window.__switchSection = function(secKey) {
+    if (currentSection === secKey) return;
     currentSection = secKey;
-    renderCurrentView();
+    renderCurrentView(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   window.__jumpTo = function(secKey, qId) {
-    currentSection = secKey;
-    renderCurrentView();
-    setTimeout(() => {
+    if (currentSection !== secKey) {
+      currentSection = secKey;
+      renderCurrentView(false);
+    }
+    requestAnimationFrame(() => {
       const el = document.getElementById(`card-${qId}`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 30);
+    });
   };
 
   window.__setAnswer = function(qId, value) {
     if (state.submitted) return;
     state.answers[qId] = value;
     saveState();
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__setTextAnswer = function(qId, value) {
     if (state.submitted) return;
     state.answers[qId] = value;
     saveState();
-    const t = computeTotals();
-    const pill = document.getElementById("rail-answered");
-    if (pill) pill.textContent = `${t.answered}/${currentExam.totalQuestions}`;
+    patchExamRail();
   };
 
   window.__appendWordChip = function(qId, word) {
@@ -2240,14 +2289,14 @@
     const cur = String(state.answers[qId] || "").trim();
     state.answers[qId] = cur ? `${cur} ${word}` : word;
     saveState();
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__clearTextAnswer = function(qId) {
     if (state.submitted) return;
     state.answers[qId] = "";
     saveState();
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__undoWord = function(qId) {
@@ -2256,35 +2305,35 @@
     parts.pop();
     state.answers[qId] = parts.join(" ");
     saveState();
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__toggleFlag = function(qId) {
     state.flags[qId] = !state.flags[qId];
     saveState();
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__toggleHint = function(qId) {
     showHintsMap[qId] = !showHintsMap[qId];
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__toggleSample = function(qId) {
     showSampleMap[qId] = !showSampleMap[qId];
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__gradeSpeaking = function(qId, passed) {
     state.speakingGrades[qId] = passed;
     saveState();
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   window.__gradeWriting = function(qId, passed) {
     state.writingOverrides[qId] = passed;
     saveState();
-    renderCurrentView();
+    patchExamQuestion(qId);
   };
 
   async function buildSpeakingAudioPayload() {
@@ -2320,7 +2369,7 @@
         ? "Đang gửi bài làm và file ghi âm Speaking lên Google Sheets..."
         : "Đang gửi bài làm lên Google Sheets..."
     };
-    renderCurrentView();
+    patchExamRail();
     try {
       const totals = computeTotals();
       const { autoScore, manualScore, totalScore } = computeAutoAndManualScores(totals);
@@ -2359,7 +2408,7 @@
         text: `Chưa gửi được lên Google Sheets: ${err.message}. Bài làm vẫn lưu trên máy này.`
       };
     }
-    renderCurrentView();
+    patchExamRail();
   }
 
   window.__retryUpload = function() {
@@ -2444,7 +2493,7 @@
   /* -------------------------------------------------------------
      Render Home Screen
   ------------------------------------------------------------- */
-  function renderHome() {
+  function renderHome(animate = false) {
     const modeDesc = currentMode === "exam"
       ? "Chế độ thi thật đếm ngược 35 phút, giới hạn nghe 2 lần cho mỗi bài Listening, khóa tua audio và ẩn gợi ý cho đến khi nộp bài."
       : "Chế độ luyện tập không giới hạn thời gian, nghe tự do có tua 5 giây, có thể xem gợi ý tiếng Việt và đáp án mẫu phần Speaking.";
@@ -2489,7 +2538,7 @@
     const syncConnected = !!getSyncUrl();
 
     appEl.innerHTML = `
-      <div class="view-enter">
+      <div class="${animate ? "view-enter" : ""}">
         <header class="chalkboard-header">
           <div class="chalkboard-copy">
             <h1>Phiếu luyện thi Tiếng Anh lớp 3 cuối học kì 1</h1>
@@ -2895,7 +2944,7 @@
       teacherAudioCache = {};
       teacherSaveMsg = "";
       viewMode = "teacher_grade";
-      renderTeacherGrading();
+      renderTeacherGrading(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       teacherStatus = `Không tải được đề thi: ${err.message}`;
@@ -2918,7 +2967,7 @@
     Object.values(teacherAudioCache).forEach(v => { if (v && v.blobUrl) URL.revokeObjectURL(v.blobUrl); });
     teacherAudioCache = {};
     viewMode = "teacher";
-    renderTeacherPortal();
+    renderTeacherPortal(true);
   };
 
   function gradeWithSub(sub, sectionKey, q) {
@@ -2953,18 +3002,34 @@
     return t;
   }
 
+  function patchTeacherBanner() {
+    if (!teacherGradingSub || !teacherGradingExam) return;
+    const slot = document.getElementById("tc-banner-slot");
+    if (slot) slot.innerHTML = renderTeacherBannerHtml(teacherGradingSub, teacherGradingExam);
+  }
+
+  function patchTeacherQuestion(qId) {
+    if (!teacherGradingSub || !teacherGradingExam) return;
+    const it = getAllQuestions(teacherGradingExam).find(x => x.question.id === qId);
+    const el = document.getElementById(`tc-card-${qId}`);
+    if (it && el) {
+      el.outerHTML = renderTeacherQuestionRow(teacherGradingSub, it);
+    }
+    patchTeacherBanner();
+  }
+
   window.__teacherGradeWriting = function(qId, passed) {
     if (!teacherGradingSub) return;
     teacherGradingSub.writingOverrides[qId] = passed;
     teacherSaveMsg = "";
-    renderTeacherGrading();
+    patchTeacherQuestion(qId);
   };
 
   window.__teacherGradeSpeaking = function(qId, passed) {
     if (!teacherGradingSub) return;
     teacherGradingSub.speakingGrades[qId] = passed;
     teacherSaveMsg = "";
-    renderTeacherGrading();
+    patchTeacherQuestion(qId);
   };
 
   window.__updateTeacherNote = function(val) {
@@ -2976,18 +3041,18 @@
     const localEmbedded = teacherGradingSub.speakingAudios && teacherGradingSub.speakingAudios[qId];
     if (localEmbedded && localEmbedded.base64) {
       teacherAudioCache[qId] = { blobUrl: base64ToBlobUrl(localEmbedded.base64, localEmbedded.mimeType), loading: false, error: null };
-      renderTeacherGrading();
+      patchTeacherQuestion(qId);
       return;
     }
     const url = getSyncUrl();
     const pin = getTeacherPin();
     if (!url || !pin) {
       teacherAudioCache[qId] = { blobUrl: null, loading: false, error: "Cần có URL Google Apps Script và mã PIN để phát ghi âm từ Drive." };
-      renderTeacherGrading();
+      patchTeacherQuestion(qId);
       return;
     }
     teacherAudioCache[qId] = { blobUrl: null, loading: true, error: null };
-    renderTeacherGrading();
+    patchTeacherQuestion(qId);
     try {
       const sep = url.includes("?") ? "&" : "?";
       const res = await fetch(`${url}${sep}action=audio&pin=${encodeURIComponent(pin)}&fileId=${encodeURIComponent(fileId)}`);
@@ -2997,7 +3062,7 @@
     } catch (err) {
       teacherAudioCache[qId] = { blobUrl: null, loading: false, error: err.message };
     }
-    renderTeacherGrading();
+    patchTeacherQuestion(qId);
   };
 
   window.__saveGradeToCloud = async function() {
@@ -3006,14 +3071,14 @@
     const pin = getTeacherPin();
     if (!url || !pin) {
       teacherSaveMsg = "Chưa có URL Google Apps Script hoặc mã PIN (chỉ đang chấm tạm trên máy).";
-      renderTeacherGrading();
+      patchTeacherBanner();
       return;
     }
     const t = computeSubTotals(teacherGradingSub, teacherGradingExam);
     const manualScore = Math.round(t.speaking * 100) / 100;
     const totalScore = Math.round(t.total * 100) / 100;
     teacherSaveMsg = "Đang lưu điểm lên Google Sheets...";
-    renderTeacherGrading();
+    patchTeacherBanner();
     try {
       const res = await fetch(url, {
         method: "POST",
@@ -3041,10 +3106,10 @@
     } catch (err) {
       teacherSaveMsg = `Lỗi lưu điểm: ${err.message}`;
     }
-    renderTeacherGrading();
+    patchTeacherBanner();
   };
 
-  function renderTeacherPortal() {
+  function renderTeacherPortal(animate = false) {
     const syncUrl = getSyncUrl();
     const pin = getTeacherPin();
     const filtered = teacherSubmissions.filter(s => {
@@ -3054,7 +3119,7 @@
     });
 
     appEl.innerHTML = `
-      <div class="view-enter">
+      <div class="${animate ? "view-enter" : ""}">
         <header class="chalkboard-header">
           <div class="chalkboard-copy">
             <h1>Trang chấm bài cho giáo viên</h1>
@@ -3141,7 +3206,106 @@
     `;
   }
 
-  function renderTeacherGrading() {
+  function renderTeacherBannerHtml(sub, exam) {
+    const t = computeSubTotals(sub, exam);
+    return `
+      <div class="result-banner">
+        <div class="result-top">
+          <div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.88);">${escapeHtml(sub.studentName)} ${sub.studentClass ? `(${escapeHtml(sub.studentClass)})` : ""} — ${escapeHtml(exam.title)}</div>
+            <div class="result-score">${fmtScore10(t.total)} / 10,0</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.92);">
+              ${t.pending > 0 ? `Còn ${t.pending} câu chờ chấm.` : "Đã chấm xong toàn bộ."}
+              ${teacherSaveMsg ? ` — ${escapeHtml(teacherSaveMsg)}` : ""}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ok btn-sm" onclick="__saveGradeToCloud()">Lưu điểm lên Google Sheets</button>
+            <button class="btn btn-quiet btn-sm" onclick="__teacherBackToList()">Quay lại danh sách</button>
+          </div>
+        </div>
+        <div class="result-skills">
+          ${getActiveSections(exam).map(s => `
+            <div class="result-skill">
+              <div class="result-skill-name">${s.label}</div>
+              <div class="result-skill-val">${fmtScore10(t[s.key])} / ${fmtScore10(exam.sections[s.key].totalPoints)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTeacherQuestionRow(sub, it) {
+    const q = it.question;
+    const g = gradeWithSub(sub, it.section, q);
+    const ans = (sub.answers || {})[q.id];
+    const driveLink = (sub.speakingAudioLinks || {})[q.id];
+    const embedded = (sub.speakingAudios || {})[q.id];
+    const cached = teacherAudioCache[q.id];
+
+    let extra = "";
+    if (it.section === "writing") {
+      extra = `
+        <div style="margin-top:8px;"><strong>Bài làm học sinh:</strong> ${escapeHtml(ans || "(bỏ trống)")}</div>
+        <div class="note-box note-sample">
+          <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+          <div><strong>Tiêu chí:</strong> ${escapeHtml(q.rubric || "")}</div>
+        </div>
+        ${q.isOpenEnded ? `
+          <div class="manual-grade">
+            <button class="btn btn-sm ${g.status === "correct" ? "btn-ok" : "btn-quiet"}" onclick="__teacherGradeWriting('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
+            <button class="btn btn-sm ${g.status === "wrong" ? "btn-err" : "btn-quiet"}" onclick="__teacherGradeWriting('${q.id}', false)">Chưa đạt (0 đ)</button>
+          </div>
+        ` : ""}
+      `;
+    } else if (it.section === "speaking") {
+      let audioHtml = `<div style="font-size:14px;color:var(--muted);margin-top:6px;">Học sinh chưa ghi âm câu này.</div>`;
+      if (cached && cached.blobUrl) {
+        audioHtml = `<div style="margin-top:8px;"><audio controls autoplay src="${cached.blobUrl}" style="width:100%;max-width:420px;"></audio></div>`;
+      } else if (cached && cached.loading) {
+        audioHtml = `<div style="font-size:14px;color:var(--pen);margin-top:6px;">Đang tải file ghi âm...</div>`;
+      } else if (cached && cached.error) {
+        audioHtml = `<div style="font-size:14px;color:var(--stamp-err);margin-top:6px;">${escapeHtml(cached.error)}</div>`;
+      } else if (driveLink && driveLink.fileId || (embedded && embedded.base64)) {
+        audioHtml = `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+            <button class="btn btn-pen btn-sm" onclick="__loadDriveAudio('${q.id}', '${escapeHtml((driveLink && driveLink.fileId) || "")}')">Nghe ghi âm của học sinh</button>
+            ${driveLink && driveLink.url ? `<a class="btn btn-quiet btn-sm" style="text-decoration:none;" href="${escapeHtml(driveLink.url)}" target="_blank" rel="noopener">Mở trên Google Drive</a>` : ""}
+          </div>
+        `;
+      }
+      extra = `
+        ${audioHtml}
+        <div class="note-box note-sample">
+          <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
+          <div><strong>Tiêu chí:</strong> ${escapeHtml(q.rubric || "")}</div>
+        </div>
+        <div class="manual-grade">
+          <button class="btn btn-sm ${g.status === "correct" ? "btn-ok" : "btn-quiet"}" onclick="__teacherGradeSpeaking('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
+          <button class="btn btn-sm ${g.status === "wrong" ? "btn-err" : "btn-quiet"}" onclick="__teacherGradeSpeaking('${q.id}', false)">Chưa đạt (0 đ)</button>
+        </div>
+      `;
+    } else {
+      extra = `<div style="margin-top:6px;"><strong>Học sinh chọn:</strong> ${escapeHtml(ans || "(bỏ trống)")} | <strong>Đáp án đúng:</strong> ${escapeHtml(q.answer || "")}</div>`;
+    }
+
+    return `
+      <div class="q-row ${g.status}" id="tc-card-${q.id}">
+        <div class="q-meta">
+          <span class="q-num">Câu ${q.number}</span>
+          <span class="stamp stamp-muted">${escapeHtml(it.section)}</span>
+          <span class="stamp stamp-muted">${fmtPts(q.points)} đ</span>
+          <span class="stamp ${g.status === "correct" ? "stamp-ok" : g.status === "wrong" ? "stamp-err" : "stamp-progress"}">${g.status === "correct" ? "Đúng" : g.status === "wrong" ? "Chưa đúng" : "Chờ chấm"}</span>
+        </div>
+        <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+        ${q.illustration ? `<div class="svg-frame">${renderIllustration(q.illustration)}</div>` : ""}
+        ${extra}
+      </div>
+    `;
+  }
+
+  function renderTeacherGrading(animate = false) {
     const sub = teacherGradingSub;
     const exam = teacherGradingExam;
     if (!sub || !exam) {
@@ -3150,108 +3314,17 @@
       return;
     }
 
-    const t = computeSubTotals(sub, exam);
     const allItems = getAllQuestions(exam);
     const visibleItems = teacherOnlyManual
       ? allItems.filter(it => (it.section === "speaking") || (it.section === "writing" && it.question.isOpenEnded))
       : allItems;
 
-    const rowsHtml = visibleItems.map(it => {
-      const q = it.question;
-      const g = gradeWithSub(sub, it.section, q);
-      const ans = (sub.answers || {})[q.id];
-      const driveLink = (sub.speakingAudioLinks || {})[q.id];
-      const embedded = (sub.speakingAudios || {})[q.id];
-      const cached = teacherAudioCache[q.id];
-
-      let extra = "";
-      if (it.section === "writing") {
-        extra = `
-          <div style="margin-top:8px;"><strong>Bài làm học sinh:</strong> ${escapeHtml(ans || "(bỏ trống)")}</div>
-          <div class="note-box note-sample">
-            <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
-            <div><strong>Tiêu chí:</strong> ${escapeHtml(q.rubric || "")}</div>
-          </div>
-          ${q.isOpenEnded ? `
-            <div class="manual-grade">
-              <button class="btn btn-sm ${g.status === "correct" ? "btn-ok" : "btn-quiet"}" onclick="__teacherGradeWriting('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
-              <button class="btn btn-sm ${g.status === "wrong" ? "btn-err" : "btn-quiet"}" onclick="__teacherGradeWriting('${q.id}', false)">Chưa đạt (0 đ)</button>
-            </div>
-          ` : ""}
-        `;
-      } else if (it.section === "speaking") {
-        let audioHtml = `<div style="font-size:14px;color:var(--muted);margin-top:6px;">Học sinh chưa ghi âm câu này.</div>`;
-        if (cached && cached.blobUrl) {
-          audioHtml = `<div style="margin-top:8px;"><audio controls autoplay src="${cached.blobUrl}" style="width:100%;max-width:420px;"></audio></div>`;
-        } else if (cached && cached.loading) {
-          audioHtml = `<div style="font-size:14px;color:var(--pen);margin-top:6px;">Đang tải file ghi âm...</div>`;
-        } else if (cached && cached.error) {
-          audioHtml = `<div style="font-size:14px;color:var(--stamp-err);margin-top:6px;">${escapeHtml(cached.error)}</div>`;
-        } else if (driveLink && driveLink.fileId || (embedded && embedded.base64)) {
-          audioHtml = `
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
-              <button class="btn btn-pen btn-sm" onclick="__loadDriveAudio('${q.id}', '${escapeHtml((driveLink && driveLink.fileId) || "")}')">Nghe ghi âm của học sinh</button>
-              ${driveLink && driveLink.url ? `<a class="btn btn-quiet btn-sm" style="text-decoration:none;" href="${escapeHtml(driveLink.url)}" target="_blank" rel="noopener">Mở trên Google Drive</a>` : ""}
-            </div>
-          `;
-        }
-        extra = `
-          ${audioHtml}
-          <div class="note-box note-sample">
-            <div><strong>Đáp án mẫu:</strong> ${escapeHtml(q.sampleAnswer || "")}</div>
-            <div><strong>Tiêu chí:</strong> ${escapeHtml(q.rubric || "")}</div>
-          </div>
-          <div class="manual-grade">
-            <button class="btn btn-sm ${g.status === "correct" ? "btn-ok" : "btn-quiet"}" onclick="__teacherGradeSpeaking('${q.id}', true)">Đạt (+${fmtPts(q.points)} đ)</button>
-            <button class="btn btn-sm ${g.status === "wrong" ? "btn-err" : "btn-quiet"}" onclick="__teacherGradeSpeaking('${q.id}', false)">Chưa đạt (0 đ)</button>
-          </div>
-        `;
-      } else {
-        extra = `<div style="margin-top:6px;"><strong>Học sinh chọn:</strong> ${escapeHtml(ans || "(bỏ trống)")} | <strong>Đáp án đúng:</strong> ${escapeHtml(q.answer || "")}</div>`;
-      }
-
-      return `
-        <div class="q-row ${g.status}">
-          <div class="q-meta">
-            <span class="q-num">Câu ${q.number}</span>
-            <span class="stamp stamp-muted">${escapeHtml(it.section)}</span>
-            <span class="stamp stamp-muted">${fmtPts(q.points)} đ</span>
-            <span class="stamp ${g.status === "correct" ? "stamp-ok" : g.status === "wrong" ? "stamp-err" : "stamp-progress"}">${g.status === "correct" ? "Đúng" : g.status === "wrong" ? "Chưa đúng" : "Chờ chấm"}</span>
-          </div>
-          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
-          ${q.illustration ? `<div class="svg-frame">${renderIllustration(q.illustration)}</div>` : ""}
-          ${extra}
-        </div>
-      `;
-    }).join("");
+    const rowsHtml = visibleItems.map(it => renderTeacherQuestionRow(sub, it)).join("");
 
     appEl.innerHTML = `
-      <div class="view-enter">
+      <div class="${animate ? "view-enter" : ""}">
         <div class="sheet">
-          <div class="result-banner">
-            <div class="result-top">
-              <div>
-                <div style="font-size:14px;color:rgba(255,255,255,0.88);">${escapeHtml(sub.studentName)} ${sub.studentClass ? `(${escapeHtml(sub.studentClass)})` : ""} — ${escapeHtml(exam.title)}</div>
-                <div class="result-score">${fmtScore10(t.total)} / 10,0</div>
-                <div style="font-size:14px;color:rgba(255,255,255,0.92);">
-                  ${t.pending > 0 ? `Còn ${t.pending} câu chờ chấm.` : "Đã chấm xong toàn bộ."}
-                  ${teacherSaveMsg ? ` — ${escapeHtml(teacherSaveMsg)}` : ""}
-                </div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-ok btn-sm" onclick="__saveGradeToCloud()">Lưu điểm lên Google Sheets</button>
-                <button class="btn btn-quiet btn-sm" onclick="__teacherBackToList()">Quay lại danh sách</button>
-              </div>
-            </div>
-            <div class="result-skills">
-              ${getActiveSections(exam).map(s => `
-                <div class="result-skill">
-                  <div class="result-skill-name">${s.label}</div>
-                  <div class="result-skill-val">${fmtScore10(t[s.key])} / ${fmtScore10(exam.sections[s.key].totalPoints)}</div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
+          <div id="tc-banner-slot">${renderTeacherBannerHtml(sub, exam)}</div>
 
           <div class="sheet-head">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -3278,11 +3351,11 @@
     `;
   }
 
-  function renderCurrentView() {
-    if (viewMode === "teacher") { renderTeacherPortal(); return; }
-    if (viewMode === "teacher_grade") { renderTeacherGrading(); return; }
+  function renderCurrentView(animate = false) {
+    if (viewMode === "teacher") { renderTeacherPortal(animate); return; }
+    if (viewMode === "teacher_grade") { renderTeacherGrading(animate); return; }
     if (!currentExam || !state) {
-      renderHome();
+      renderHome(animate);
       return;
     }
 
@@ -3300,7 +3373,7 @@
       return `
         <button class="rail-tab ${currentSection === s.key ? "active" : ""}" onclick="__switchSection('${s.key}')">
           <span>${s.label} (${s.labelVi})</span>
-          <span class="rail-tab-count">${done}/${qs.length}</span>
+          <span id="rtab-count-${s.key}" class="rail-tab-count">${done}/${qs.length}</span>
         </button>
       `;
     }).join("");
@@ -3315,7 +3388,7 @@
       } else if (isQuestionAnswered(item.section, q)) {
         cls += " done";
       }
-      return `<button class="${cls}" title="Câu ${q.number}" onclick="__jumpTo('${item.section}', '${q.id}')">${q.number}</button>`;
+      return `<button id="dot-${q.id}" class="${cls}" title="Câu ${q.number}" onclick="__jumpTo('${item.section}', '${q.id}')">${q.number}</button>`;
     }).join("");
 
     const partsHtml = (secObj.parts || []).map(part => `
@@ -3354,9 +3427,9 @@
     const nextSec = secIdx < activeSecs.length - 1 ? activeSecs[secIdx + 1] : null;
 
     appEl.innerHTML = `
-      <div class="workspace view-enter">
+      <div class="workspace ${animate ? "view-enter" : ""}">
         <main class="sheet">
-          ${state.submitted ? renderResultBanner(totals) : ""}
+          <div id="result-banner-slot">${state.submitted ? renderResultBanner(totals) : ""}</div>
           <div class="sheet-head">
             <div>
               <h1>${escapeHtml(currentExam.title)}</h1>
